@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us & Corporate Factsheet | Karthikeya Packaging Technologies</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="kpt-logo.png">
+  
+  <meta name="description" content="Company profile, history, leadership of Proprietor Mr. A. Srinivasu (25+ Years Experience, Formerly with Thermax & Ion Exchange), Quality Policy, Vision, Mission, and Factsheet of Karthikeya Packaging Technologies (KPT), Kakinada.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body class="kpt-dark-bg bg-white text-slate-900 font-sans antialiased selection:bg-[#0066cc] selection:text-white">
+
+  <!-- TOP HEADER -->
+  <div class="bg-[#0a1b3a] text-white text-xs py-2.5 px-4 sm:px-8 border-b border-blue-900/60">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-4 flex-wrap">
+        <span class="flex items-center gap-1.5 text-sky-300 font-semibold">
+          <i data-lucide="award" class="w-4 h-4 text-sky-400"></i>
+          <span>Engineering Purity, Delivering Trust • Estd. 2007</span>
+        </span>
+        <span class="hidden md:inline text-slate-500">|</span>
+        <span class="text-slate-300">Kakinada (Corporate Office & Works), Andhra Pradesh</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="tel:+919652221993" class="flex items-center gap-1.5 text-white hover:text-sky-300 font-bold">
+          <i data-lucide="phone-call" class="w-3.5 h-3.5 text-sky-400"></i>
+          <span>+91 96522 21993</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="kpt-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[72px] sm:h-20 gap-4">
+        <a href="index.html" class="kpt-brand" aria-label="Karthikeya Packaging Technologies — Home">
+          <span class="kpt-brand-chip"><img src="images/kpt_logo.png" alt="Karthikeya Packaging Technologies logo" /></span>
+          <span class="kpt-brand-divider" aria-hidden="true"></span>
+          <span class="kpt-brand-text">
+            <span class="kpt-brand-name">Karthikeya Packaging</span>
+            <span class="kpt-brand-sub">Water &amp; Wastewater Treatment</span>
+          </span>
+        </a>
+
+        <!-- Liquid glass tab bar (desktop) -->
+        <nav class="kpt-tabbar hidden lg:inline-flex" aria-label="Main navigation" data-tabbar>
+          <span class="kpt-tabbar-lamp" aria-hidden="true"></span>
+          <a href="index.html" class="kpt-tab" data-tab="home"><i data-lucide="house"></i><span>Home</span></a>
+          <a href="products.html" class="kpt-tab" data-tab="products"><i data-lucide="layers"></i><span>Products</span></a>
+          <a href="company.html" class="kpt-tab is-active" data-tab="about"><i data-lucide="building-2"></i><span>About</span></a>
+          <a href="clients.html" class="kpt-tab" data-tab="customers"><i data-lucide="users"></i><span>Customers</span></a>
+          <a href="brochure.html" class="kpt-tab" data-tab="profile"><i data-lucide="file-text"></i><span>Profile</span></a>
+          <a href="contact.html" class="kpt-tab" data-tab="contact"><i data-lucide="phone-call"></i><span>Contact</span></a>
+        </nav>
+
+        <div class="hidden sm:flex items-center gap-3">
+          <div id="nav-auth-container" class="flex items-center gap-3"></div>
+          <a href="contact.html#inquiry" class="kpt-cta px-4 py-2.5 rounded-xl text-[13px] font-bold text-white btn-primary-blue flex items-center gap-2 whitespace-nowrap">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>Get Quote</span>
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" class="lg:hidden p-2 text-slate-100 hover:text-sky-300" aria-label="Toggle menu" aria-expanded="false">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Liquid glass tab bar (mobile, scrolls sideways) -->
+      <nav class="kpt-tabbar kpt-tabbar--mobile lg:hidden" aria-label="Main navigation" data-tabbar>
+        <span class="kpt-tabbar-lamp" aria-hidden="true"></span>
+        <a href="index.html" class="kpt-tab" data-tab="home"><span>Home</span></a>
+        <a href="products.html" class="kpt-tab" data-tab="products"><span>Products</span></a>
+        <a href="company.html" class="kpt-tab is-active" data-tab="about"><span>About</span></a>
+        <a href="clients.html" class="kpt-tab" data-tab="customers"><span>Customers</span></a>
+        <a href="brochure.html" class="kpt-tab" data-tab="profile"><span>Profile</span></a>
+        <a href="contact.html" class="kpt-tab" data-tab="contact"><span>Contact</span></a>
+      </nav>
+    </div>
+
+    <!-- Mobile menu sheet -->
+    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-4">
+      <div class="kpt-mobile-sheet">
+        <a href="login.html"><i data-lucide="user"></i><span>Login / My Account</span></a>
+        <a href="brochure.html"><i data-lucide="file-text"></i><span>Company Profile (PDF)</span></a>
+        <a href="tel:+919652221993"><i data-lucide="phone-call"></i><span>Call +91 96522 21993</span></a>
+        <a href="contact.html#inquiry" class="kpt-sheet-primary"><i data-lucide="send"></i><span>Get a Quote</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <section class="kpt-pagehead">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-3">
+        <span class="kpt-eyebrow"><span class="kpt-live-dot"></span><span>Official company profile</span></span>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight">About Us &amp; Corporate Factsheet</h1>
+        <p class="text-sm sm:text-base leading-relaxed">
+          Karthikeya Packaging Technologies (Estd. 2007) – Leading water &amp; wastewater engineering enterprise led by Proprietor Mr. A. Srinivasu with over 25+ years of water treatment industry expertise.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US & PROPRIETOR PROFILE SECTION -->
+  <section class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Left: Company Overview & Vision/Mission -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <div class="space-y-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0066cc]">Company Profile</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-[#0f2b5c]">
+              About Karthikeya Packaging Technologies
+            </h2>
+            <p class="text-slate-700 text-sm leading-relaxed">
+              <strong>Karthikeya Packaging Technologies (KPT)</strong>, established in the year <strong>2007</strong>, is a leading engineering company engaged in the design, supply, installation, commissioning and service of a complete range of Water & Wastewater Treatment Plants and Systems.
+            </p>
+            <p class="text-slate-700 text-sm leading-relaxed">
+              With strong technical expertise, quality products and dedicated service, we deliver reliable and cost-effective solutions to industries across India. Our solutions are built with advanced technology, high-quality materials and an unwavering commitment to excellence.
+            </p>
+          </div>
+
+          <!-- Quality Policy (From Page 3) -->
+          <div class="p-6 rounded-2xl bg-blue-50/50 border border-blue-200 space-y-3">
+            <h3 class="text-base font-black text-[#0f2b5c] flex items-center gap-2">
+              <i data-lucide="award" class="w-5 h-5 text-[#0066cc]"></i>
+              <span>Quality Policy</span>
+            </h3>
+            <p class="text-xs text-slate-700 leading-relaxed italic">
+              "We are committed to provide products and services that consistently meet customer requirements and applicable statutory & regulatory requirements through continual improvement in our processes, systems and people."
+            </p>
+            <div class="grid grid-cols-2 gap-2 text-xs font-bold text-[#0f2b5c] pt-2">
+              <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#0066cc]"></i><span>High Quality Products</span></div>
+              <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#0066cc]"></i><span>Advanced Technology</span></div>
+              <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#0066cc]"></i><span>Timely Delivery</span></div>
+              <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#0066cc]"></i><span>Customer Satisfaction</span></div>
+            </div>
+          </div>
+
+          <!-- Vision, Mission & Core Values Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-bold text-[#0f2b5c] block mb-1 text-sm">Vision</span>
+              <p class="text-slate-600">To be a leading organization in Water & Wastewater Treatment delivering innovative, efficient and sustainable solutions.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-bold text-[#0f2b5c] block mb-1 text-sm">Mission</span>
+              <p class="text-slate-600">To provide high quality products and services focusing on technology, reliability and customer satisfaction.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-bold text-[#0f2b5c] block mb-1 text-sm">Core Values</span>
+              <p class="text-slate-600">• Integrity<br>• Quality<br>• Customer Focus<br>• Innovation<br>• Teamwork</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Proprietor & Leadership Box -->
+        <div class="lg:col-span-5">
+          <div class="kpt-card rounded-3xl p-6 sm:p-8 bg-white border-2 border-[#0f2b5c] space-y-5 shadow-lg">
+            
+            <div class="flex items-center gap-4 border-b border-slate-100 pb-4">
+              <div class="w-24 h-24 rounded-2xl overflow-hidden border-2 border-[#0066cc] flex-shrink-0 bg-slate-100">
+                <img src="images/proprietor_a_srinivasu.png" alt="Mr. A. Srinivasu" class="w-full h-full object-cover" />
+              </div>
+              <div>
+                <span class="text-[11px] font-bold text-[#0066cc] uppercase tracking-wider block">Proprietor & Engineering Head</span>
+                <h3 class="text-xl font-black text-[#0f2b5c]">A. SRINIVASU</h3>
+                <p class="text-xs text-slate-500 mt-0.5">25+ Years Experience in Water Treatment</p>
+              </div>
+            </div>
+
+            <div class="space-y-3 text-xs divide-y divide-slate-100">
+              <div class="flex justify-between items-center pt-2">
+                <span class="text-slate-500 font-medium">Industry Background:</span>
+                <span class="font-bold text-slate-900 text-right">Formerly with Thermax & Ion Exchange Projects</span>
+              </div>
+              <div class="flex justify-between items-center pt-2">
+                <span class="text-slate-500 font-medium">Year Established:</span>
+                <span class="font-bold text-slate-900 font-mono">2007 (19 Yrs Track Record)</span>
+              </div>
+              <div class="flex justify-between items-center pt-2">
+                <span class="text-slate-500 font-medium">Successful Installations:</span>
+                <span class="font-bold text-[#0066cc] font-mono">500+ Water Treatment Plants</span>
+              </div>
+              <div class="flex justify-between items-center pt-2">
+                <span class="text-slate-500 font-medium">Service Personnel:</span>
+                <span class="font-bold text-slate-900">11+ Skilled Engineers & Technicians</span>
+              </div>
+              <div class="flex justify-between items-center pt-2">
+                <span class="text-slate-500 font-medium">Technical Support:</span>
+                <span class="font-bold text-slate-900">24 x 7 Technical Assistance</span>
+              </div>
+              <div class="flex justify-between items-center pt-2">
+                <span class="text-slate-500 font-medium">Direct Phone:</span>
+                <a href="tel:+919652221993" class="font-black text-[#0066cc] hover:underline">+91 96522 21993</a>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <a href="contact.html" class="w-full py-3 rounded-xl bg-[#0066cc] hover:bg-blue-700 text-white font-bold text-xs text-center block transition-colors">
+                Inquire Directly with Mr. A. Srinivasu →
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE KPT? (Page 4) -->
+  <section class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#0066cc] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+          Core Competencies
+        </span>
+        <h2 class="text-3xl font-black text-[#0f2b5c] tracking-tight">
+          Why Choose KPT?
+        </h2>
+        <p class="text-slate-600 text-sm">
+          At Karthikeya Packaging Technologies (KPT), we are committed to delivering reliable, efficient and cost-effective water & wastewater treatment solutions tailored to meet your requirements.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <div class="kpt-card rounded-2xl p-6 bg-white space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-[#0066cc] mb-3">
+            <i data-lucide="star" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-bold text-sm text-[#0f2b5c]">25+ Years Experience</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">Over two decades of expertise in water & wastewater treatment industry.</p>
+        </div>
+
+        <div class="kpt-card rounded-2xl p-6 bg-white space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-[#0066cc] mb-3">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-bold text-sm text-[#0f2b5c]">500+ Installations</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">Proven track record of delivering high performance solutions across India.</p>
+        </div>
+
+        <div class="kpt-card rounded-2xl p-6 bg-white space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-[#0066cc] mb-3">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-bold text-sm text-[#0f2b5c]">Experienced Engineers</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">Skilled and dedicated professionals ensuring quality execution and reliable operations.</p>
+        </div>
+
+        <div class="kpt-card rounded-2xl p-6 bg-white space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-[#0066cc] mb-3">
+            <i data-lucide="headphones" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-bold text-sm text-[#0f2b5c]">24 x 7 Technical Support</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">Round-the-clock technical assistance for uninterrupted plant performance.</p>
+        </div>
+
+        <div class="kpt-card rounded-2xl p-6 bg-white space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-[#0066cc] mb-3">
+            <i data-lucide="wrench" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-bold text-sm text-[#0f2b5c]">AMC & After Sales</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">Comprehensive AMC and after sales service for long term support and peace of mind.</p>
+        </div>
+
+        <div class="kpt-card rounded-2xl p-6 bg-white space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-[#0066cc] mb-3">
+            <i data-lucide="smile" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-bold text-sm text-[#0f2b5c]">Customer Satisfaction</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">Customer-centric approach ensuring complete satisfaction at every step.</p>
+        </div>
+
+        <div class="kpt-card rounded-2xl p-6 bg-white space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-[#0066cc] mb-3">
+            <i data-lucide="badge-percent" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-bold text-sm text-[#0f2b5c]">Cost-Effective Solutions</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">Optimized solutions with best quality materials to deliver maximum value.</p>
+        </div>
+
+        <div class="kpt-card rounded-2xl p-6 bg-white space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-[#0066cc] mb-3">
+            <i data-lucide="check-circle" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-bold text-sm text-[#0f2b5c]">Quality Assured Products</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">High quality equipment and components for superior performance and durability.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AMC & AFTER SALES SERVICE SUPPORT (Page 18) -->
+  <section class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <div class="lg:col-span-7 space-y-6">
+          <div class="space-y-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0066cc]">Reliable Support. Maximum Performance.</span>
+            <h2 class="text-3xl font-black text-[#0f2b5c]">AMC & After Sales Service Support</h2>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              We are committed to the long-term performance of your systems. Our AMC and after sales service programs ensure peace of mind with preventive maintenance, timely support and quick resolution.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-4 rounded-2xl bg-blue-50/50 border border-blue-200 space-y-2">
+              <span class="font-black text-[#0f2b5c] block text-sm">Basic AMC</span>
+              <ul class="space-y-1 text-slate-600">
+                <li>• Quarterly Preventive Visits</li>
+                <li>• Inspection & Performance Check</li>
+                <li>• Basic Service Support</li>
+                <li>• Priority Support</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-blue-100/60 border-2 border-[#0066cc] space-y-2 relative">
+              <span class="font-black text-[#0f2b5c] block text-sm">Standard AMC</span>
+              <ul class="space-y-1 text-slate-700 font-medium">
+                <li>• Monthly Preventive Visits</li>
+                <li>• Inspection & Performance Check</li>
+                <li>• Replacement of Wear Parts</li>
+                <li>• Priority Service Support</li>
+                <li>• Detailed Service Reports</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-blue-50/50 border border-blue-200 space-y-2">
+              <span class="font-black text-[#0f2b5c] block text-sm">Premium AMC</span>
+              <ul class="space-y-1 text-slate-600">
+                <li>• Comprehensive Maintenance</li>
+                <li>• All Wear Parts Included</li>
+                <li>• 24/7 Priority Support</li>
+                <li>• Emergency Call Support</li>
+                <li>• Annual Performance Validation</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-slate-50 p-2">
+            <img src="images/amc_field_engineers.png" alt="KPT Field Engineers on Site" class="w-full h-auto rounded-2xl object-cover" />
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CORPORATE LOCATIONS: OFFICE & WORKS (Page 17) -->
+  <section class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0066cc]">Reach Us</span>
+            <h2 class="text-3xl font-black text-[#0f2b5c] mt-1">Our Corporate Office & Works (Kakinada)</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 space-y-2">
+              <span class="font-black text-sm text-[#0f2b5c] flex items-center gap-1.5">
+                <i data-lucide="building" class="w-4 h-4 text-[#0066cc]"></i>
+                <span>Corporate Office</span>
+              </span>
+              <p class="text-slate-600 leading-relaxed">
+                D.No. 11-1-27, Flat No. A2, Bhanu Buildings,<br>
+                Prakasam Street, Ramarao Peta,<br>
+                Kakinada – 533004, Andhra Pradesh, India.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 space-y-2">
+              <span class="font-black text-sm text-[#0f2b5c] flex items-center gap-1.5">
+                <i data-lucide="factory" class="w-4 h-4 text-[#0066cc]"></i>
+                <span>Works / Factory</span>
+              </span>
+              <p class="text-slate-600 leading-relaxed">
+                Plot No. 6B, D.No. 10-250, LIG-71,<br>
+                APIIC Colony, Ramanayyapeta,<br>
+                Kakinada – 533005, Andhra Pradesh, India.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#0f2b5c] text-white flex flex-wrap items-center justify-between gap-4 text-xs">
+            <div>
+              <p class="text-slate-300">Direct Telephone:</p>
+              <p class="font-black text-base text-sky-300">+91 96522 21993</p>
+            </div>
+            <div>
+              <p class="text-slate-300">Official Email:</p>
+              <p class="font-bold text-white">karthikeyapackaging@gmail.com</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-white p-2">
+            <img src="images/kpt_building_office.png" alt="Karthikeya Packaging Technologies Office Building" class="w-full h-auto rounded-2xl object-cover" />
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CORPORATE FOOTER -->
+  <footer class="bg-[#0a1b3a] text-slate-300 text-xs py-14 border-t-4 border-[#0066cc]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+        <div class="space-y-3">
+          <a href="index.html" class="kpt-brand-chip kpt-brand-chip--sm" aria-label="Karthikeya Packaging Technologies — Home"><img src="images/kpt_logo.png" alt="Karthikeya Packaging Technologies logo" /></a>
+          <p class="text-slate-400">Delivering Pure Water with Trusted Technology.</p>
+          <p class="font-bold text-white">Direct Phone: +91 96522 21993</p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-3 uppercase tracking-wider">Navigation</h4>
+          <ul class="space-y-1.5 text-slate-400">
+            <li><a href="index.html" class="hover:text-sky-300">Home</a></li>
+            <li><a href="products.html" class="hover:text-sky-300">Products & Solutions</a></li>
+            <li><a href="company.html" class="hover:text-sky-300">About Us & Factsheet</a></li>
+            <li><a href="clients.html" class="hover:text-sky-300">24 Major Customers</a></li>
+            <li><a href="brochure.html" class="hover:text-sky-300">Company Profile (PDF)</a></li>
+            <li><a href="contact.html" class="hover:text-sky-300">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-3 uppercase tracking-wider">Corporate Office</h4>
+          <p class="text-slate-400">Bhanu Buildings, Ramarao Peta, Kakinada - 533004</p>
+          <h4 class="text-white font-bold mt-2 mb-1 uppercase tracking-wider">Works / Factory</h4>
+          <p class="text-slate-400">APIIC Colony, Ramanayyapeta, Kakinada - 533005</p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-3 uppercase tracking-wider">Proprietor</h4>
+          <p class="text-slate-300 font-bold">Mr. A. Srinivasu</p>
+          <p class="text-slate-400">Email: karthikeyapackaging@gmail.com</p>
+          <p class="text-slate-400">Web: www.karthikeyapackaging.com</p>
+        </div>
+      </div>
+      <div class="pt-6 border-t border-slate-800 text-center text-slate-400">
+        © 2007–2026 Karthikeya Packaging Technologies. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js?v=1"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>

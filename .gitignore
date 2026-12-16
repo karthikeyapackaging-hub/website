@@ -1,0 +1,8 @@
+# Local tool metadata
+.freebuff/
+.cloud-attachments/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.log

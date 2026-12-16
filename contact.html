@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us & Factory Office | Karthikeya Packaging Technologies</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="kpt-logo.png">
+  
+  <meta name="description" content="Contact Karthikeya Packaging Technologies (KPT), Kakinada. Phone: +91 96522 21993. Corporate Office: Bhanu Buildings, Ramarao Peta. Works: APIIC Colony, Ramanayyapeta, Kakinada, Andhra Pradesh.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body class="kpt-dark-bg bg-white text-slate-900 font-sans antialiased selection:bg-[#0066cc] selection:text-white">
+
+  <!-- TOP HEADER -->
+  <div class="bg-[#0a1b3a] text-white text-xs py-2.5 px-4 sm:px-8 border-b border-blue-900/60">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-4 flex-wrap">
+        <span class="flex items-center gap-1.5 text-sky-300 font-semibold">
+          <i data-lucide="award" class="w-4 h-4 text-sky-400"></i>
+          <span>Engineering Purity, Delivering Trust • Estd. 2007</span>
+        </span>
+        <span class="hidden md:inline text-slate-500">|</span>
+        <span class="text-slate-300">Kakinada, Andhra Pradesh, India</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="tel:+919652221993" class="flex items-center gap-1.5 text-white hover:text-sky-300 font-bold">
+          <i data-lucide="phone-call" class="w-3.5 h-3.5 text-sky-400"></i>
+          <span>+91 96522 21993</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="kpt-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[72px] sm:h-20 gap-4">
+        <a href="index.html" class="kpt-brand" aria-label="Karthikeya Packaging Technologies — Home">
+          <span class="kpt-brand-chip"><img src="images/kpt_logo.png" alt="Karthikeya Packaging Technologies logo" /></span>
+          <span class="kpt-brand-divider" aria-hidden="true"></span>
+          <span class="kpt-brand-text">
+            <span class="kpt-brand-name">Karthikeya Packaging</span>
+            <span class="kpt-brand-sub">Water &amp; Wastewater Treatment</span>
+          </span>
+        </a>
+
+        <!-- Liquid glass tab bar (desktop) -->
+        <nav class="kpt-tabbar hidden lg:inline-flex" aria-label="Main navigation" data-tabbar>
+          <span class="kpt-tabbar-lamp" aria-hidden="true"></span>
+          <a href="index.html" class="kpt-tab" data-tab="home"><i data-lucide="house"></i><span>Home</span></a>
+          <a href="products.html" class="kpt-tab" data-tab="products"><i data-lucide="layers"></i><span>Products</span></a>
+          <a href="company.html" class="kpt-tab" data-tab="about"><i data-lucide="building-2"></i><span>About</span></a>
+          <a href="clients.html" class="kpt-tab" data-tab="customers"><i data-lucide="users"></i><span>Customers</span></a>
+          <a href="brochure.html" class="kpt-tab" data-tab="profile"><i data-lucide="file-text"></i><span>Profile</span></a>
+          <a href="contact.html" class="kpt-tab is-active" data-tab="contact"><i data-lucide="phone-call"></i><span>Contact</span></a>
+        </nav>
+
+        <div class="hidden sm:flex items-center gap-3">
+          <div id="nav-auth-container" class="flex items-center gap-3"></div>
+          <a href="contact.html#inquiry" class="kpt-cta px-4 py-2.5 rounded-xl text-[13px] font-bold text-white btn-primary-blue flex items-center gap-2 whitespace-nowrap">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>Get Quote</span>
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" class="lg:hidden p-2 text-slate-100 hover:text-sky-300" aria-label="Toggle menu" aria-expanded="false">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Liquid glass tab bar (mobile, scrolls sideways) -->
+      <nav class="kpt-tabbar kpt-tabbar--mobile lg:hidden" aria-label="Main navigation" data-tabbar>
+        <span class="kpt-tabbar-lamp" aria-hidden="true"></span>
+        <a href="index.html" class="kpt-tab" data-tab="home"><span>Home</span></a>
+        <a href="products.html" class="kpt-tab" data-tab="products"><span>Products</span></a>
+        <a href="company.html" class="kpt-tab" data-tab="about"><span>About</span></a>
+        <a href="clients.html" class="kpt-tab" data-tab="customers"><span>Customers</span></a>
+        <a href="brochure.html" class="kpt-tab" data-tab="profile"><span>Profile</span></a>
+        <a href="contact.html" class="kpt-tab is-active" data-tab="contact"><span>Contact</span></a>
+      </nav>
+    </div>
+
+    <!-- Mobile menu sheet -->
+    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-4">
+      <div class="kpt-mobile-sheet">
+        <a href="login.html"><i data-lucide="user"></i><span>Login / My Account</span></a>
+        <a href="brochure.html"><i data-lucide="file-text"></i><span>Company Profile (PDF)</span></a>
+        <a href="tel:+919652221993"><i data-lucide="phone-call"></i><span>Call +91 96522 21993</span></a>
+        <a href="contact.html#inquiry" class="kpt-sheet-primary"><i data-lucide="send"></i><span>Get a Quote</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <section class="kpt-pagehead">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-3">
+        <span class="kpt-eyebrow"><span class="kpt-live-dot"></span><span>Official communication channels</span></span>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight">Contact Karthikeya Packaging Technologies</h1>
+        <p class="text-sm sm:text-base leading-relaxed">
+          Reach out directly to Proprietor Mr. A. Srinivasu and our engineering team for technical inquiries, quotations, and turnkey water treatment installations.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT GRID & FORM -->
+  <section class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Left: Official Office & Works Details (Page 17) -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <!-- Building Photo -->
+          <div class="rounded-3xl overflow-hidden shadow-lg border-2 border-slate-200 bg-white p-2">
+            <img src="images/kpt_building_office.png" alt="Karthikeya Packaging Technologies Building" class="w-full h-48 object-cover rounded-2xl" />
+          </div>
+
+          <!-- Corporate Office Card -->
+          <div class="kpt-card rounded-2xl p-6 bg-white space-y-3">
+            <h3 class="text-base font-black text-[#0f2b5c] border-b border-slate-100 pb-3 flex items-center gap-2">
+              <i data-lucide="building" class="w-5 h-5 text-[#0066cc]"></i>
+              <span>Corporate Office (Kakinada)</span>
+            </h3>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              <strong>D.No. 11-1-27, Flat No. A2</strong>,<br>
+              Bhanu Buildings, Prakasam Street,<br>
+              Ramarao Peta, Kakinada – 533004,<br>
+              East Godavari District, Andhra Pradesh, India.
+            </p>
+          </div>
+
+          <!-- Works / Factory Card -->
+          <div class="kpt-card rounded-2xl p-6 bg-white space-y-3">
+            <h3 class="text-base font-black text-[#0f2b5c] border-b border-slate-100 pb-3 flex items-center gap-2">
+              <i data-lucide="factory" class="w-5 h-5 text-[#0066cc]"></i>
+              <span>Works / Factory (Kakinada)</span>
+            </h3>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              <strong>Plot No. 6B, D.No. 10-250, LIG-71</strong>,<br>
+              APIIC Colony, Ramanayyapeta,<br>
+              Kakinada – 533005, Andhra Pradesh, India.
+            </p>
+          </div>
+
+          <!-- Direct Telephones & Emails -->
+          <div class="kpt-card rounded-2xl p-6 bg-white space-y-4">
+            <h3 class="text-base font-black text-[#0f2b5c] border-b border-slate-100 pb-3 flex items-center gap-2">
+              <i data-lucide="phone-call" class="w-5 h-5 text-[#0066cc]"></i>
+              <span>Direct Contacts</span>
+            </h3>
+
+            <div class="space-y-3 text-xs">
+              <div>
+                <span class="text-slate-500 block font-medium">Proprietor Phone & WhatsApp:</span>
+                <a href="tel:+919652221993" class="text-base font-black text-[#0f2b5c] hover:text-[#0066cc]">
+                  +91 96522 21993
+                </a>
+              </div>
+              <div>
+                <span class="text-slate-500 block font-medium">Official Emails:</span>
+                <a href="mailto:karthikeyapackaging@gmail.com" class="font-bold text-[#0066cc] block">karthikeyapackaging@gmail.com</a>
+                <a href="mailto:info@karthikeyapackaging.com" class="text-slate-700 block">info@karthikeyapackaging.com</a>
+              </div>
+              <div>
+                <span class="text-slate-500 block font-medium">Official Website:</span>
+                <span class="font-bold text-slate-900">www.karthikeyapackaging.com</span>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button 
+                id="whatsapp-direct-btn" 
+                type="button" 
+                class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition-colors flex items-center justify-center gap-2 shadow-sm"
+              >
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Direct WhatsApp Inquiries (+91 96522 21993)</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Official Inquiry Form -->
+        <div class="lg:col-span-7">
+          <div id="inquiry" class="kpt-card rounded-3xl p-6 sm:p-10 bg-white space-y-6 border-2 border-[#0f2b5c] shadow-xl scroll-mt-28">
+            
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#0066cc] block">Direct Factory Inquiry</span>
+              <h2 class="text-2xl font-black text-[#0f2b5c] mt-1">Request Technical Proposal & Quote</h2>
+              <p class="text-xs text-slate-600 mt-1">Submit your water parameter or plant capacity requirements to receive engineering design sheets and prices.</p>
+            </div>
+
+            <form id="kpt-contact-form" class="space-y-4 text-xs">
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Your Name *</label>
+                  <input type="text" id="quote-name" required placeholder="e.g. Mr. A. Sharma" class="w-full p-3 rounded-xl border border-slate-300 focus:border-[#0066cc] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Mobile / WhatsApp Number *</label>
+                  <input type="tel" id="quote-phone" required placeholder="e.g. +91 9876543210" class="w-full p-3 rounded-xl border border-slate-300 focus:border-[#0066cc] focus:outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Email Address</label>
+                  <input type="email" id="quote-email" placeholder="e.g. purchase@company.com" class="w-full p-3 rounded-xl border border-slate-300 focus:border-[#0066cc] focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Plant Location / City</label>
+                  <input type="text" id="quote-location" placeholder="e.g. Kakinada / Visakhapatnam / Hyderabad" class="w-full p-3 rounded-xl border border-slate-300 focus:border-[#0066cc] focus:outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Select System / Solution *</label>
+                  <select id="quote-product-select" class="w-full p-3 rounded-xl border border-slate-300 focus:border-[#0066cc] focus:outline-none bg-white">
+                    <option value="Reverse Osmosis (RO) Plants">Reverse Osmosis (RO) Plants</option>
+                    <option value="Ultrafiltration (UF) Systems">Ultrafiltration (UF) Systems</option>
+                    <option value="Demineralization (DM) Plants">Demineralization (DM) Plants</option>
+                    <option value="Industrial & Commercial Water Softeners">Water Softeners</option>
+                    <option value="Pressure Sand Filters (PSF)">Pressure Sand Filters (PSF)</option>
+                    <option value="Activated Carbon Filters (ACF)">Activated Carbon Filters (ACF)</option>
+                    <option value="Iron Removal Plants (IRP)">Iron Removal Plants (IRP)</option>
+                    <option value="Complete Mineral Water Plants & Turnkey Bottling Lines">Mineral Water Plants</option>
+                    <option value="Wastewater Treatment Plants (ETP / STP / ZLD)">Wastewater Treatment (ETP / STP / ZLD)</option>
+                    <option value="Water Treatment Chemicals & Consumables">Chemicals & Consumables</option>
+                    <option value="Authorised Distributor: ASTRAL PIPES & Fittings">ASTRAL PIPES & Fittings</option>
+                    <option value="AMC & After Sales Support Plans">AMC & After Sales Support</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Required Capacity / Flow Rate</label>
+                  <input type="text" id="quote-capacity" placeholder="e.g. 5000 LPH / 10 m³/hr" class="w-full p-3 rounded-xl border border-slate-300 focus:border-[#0066cc] focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Specific Requirements / Water Parameters (TDS, Hardness, Iron etc.)</label>
+                <textarea rows="3" id="quote-message" placeholder="Describe your requirement, borehole water quality, or application..." class="w-full p-3 rounded-xl border border-slate-300 focus:border-[#0066cc] focus:outline-none"></textarea>
+              </div>
+
+              <div class="pt-2">
+                <button type="submit" class="w-full py-4 rounded-xl font-bold text-white btn-primary-blue text-sm flex items-center justify-center gap-2 shadow-md">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Submit Requirement to Mr. A. Srinivasu</span>
+                </button>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CORPORATE FOOTER -->
+  <footer class="bg-[#0a1b3a] text-slate-300 text-xs py-14 border-t-4 border-[#0066cc]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+        <div class="space-y-3">
+          <a href="index.html" class="kpt-brand-chip kpt-brand-chip--sm" aria-label="Karthikeya Packaging Technologies — Home"><img src="images/kpt_logo.png" alt="Karthikeya Packaging Technologies logo" /></a>
+          <p class="text-slate-400">Delivering Pure Water with Trusted Technology.</p>
+          <p class="font-bold text-white">Direct Phone: +91 96522 21993</p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-3 uppercase tracking-wider">Navigation</h4>
+          <ul class="space-y-1.5 text-slate-400">
+            <li><a href="index.html" class="hover:text-sky-300">Home</a></li>
+            <li><a href="products.html" class="hover:text-sky-300">Products & Solutions</a></li>
+            <li><a href="company.html" class="hover:text-sky-300">About Us & Factsheet</a></li>
+            <li><a href="clients.html" class="hover:text-sky-300">24 Major Customers</a></li>
+            <li><a href="brochure.html" class="hover:text-sky-300">Company Profile (PDF)</a></li>
+            <li><a href="contact.html" class="hover:text-sky-300">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-3 uppercase tracking-wider">Locations</h4>
+          <p class="text-slate-400">Corporate Office: Ramarao Peta, Kakinada - 533004</p>
+          <p class="text-slate-400 mt-2">Works: APIIC Colony, Ramanayyapeta, Kakinada - 533005</p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-3 uppercase tracking-wider">Proprietor</h4>
+          <p class="text-slate-300 font-bold">Mr. A. Srinivasu</p>
+          <p class="text-slate-400">Email: karthikeyapackaging@gmail.com</p>
+          <p class="text-slate-400">Phone: +91 96522 21993</p>
+        </div>
+      </div>
+      <div class="pt-6 border-t border-slate-800 text-center text-slate-400">
+        © 2007–2026 Karthikeya Packaging Technologies. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js?v=1"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>

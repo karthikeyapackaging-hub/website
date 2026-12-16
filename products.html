@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Products & Solutions | Karthikeya Packaging Technologies</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="kpt-logo.png">
+  
+  <meta name="description" content="Official catalog of products and solutions manufactured and supplied by Karthikeya Packaging Technologies (KPT). Reverse Osmosis (RO) Plants, Ultrafiltration (UF), Demineralization (DM) Plants, Water Softeners, Pressure Sand Filters, Activated Carbon Filters, Iron Removal Plants, Wastewater ETP/STP, Industrial Chemicals, and Astral Pipes.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body class="kpt-dark-bg bg-white text-slate-900 font-sans antialiased selection:bg-[#0066cc] selection:text-white">
+
+  <!-- TOP HEADER -->
+  <div class="bg-[#0a1b3a] text-white text-xs py-2.5 px-4 sm:px-8 border-b border-blue-900/60">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-4 flex-wrap">
+        <span class="flex items-center gap-1.5 text-sky-300 font-semibold">
+          <i data-lucide="award" class="w-4 h-4 text-sky-400"></i>
+          <span>Engineering Purity, Delivering Trust • Estd. 2007</span>
+        </span>
+        <span class="hidden md:inline text-slate-500">|</span>
+        <span class="text-slate-300">Kakinada (Corporate Office & Works), Andhra Pradesh</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="tel:+919652221993" class="flex items-center gap-1.5 text-white hover:text-sky-300 font-bold">
+          <i data-lucide="phone-call" class="w-3.5 h-3.5 text-sky-400"></i>
+          <span>+91 96522 21993</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="kpt-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[72px] sm:h-20 gap-4">
+        <a href="index.html" class="kpt-brand" aria-label="Karthikeya Packaging Technologies — Home">
+          <span class="kpt-brand-chip"><img src="images/kpt_logo.png" alt="Karthikeya Packaging Technologies logo" /></span>
+          <span class="kpt-brand-divider" aria-hidden="true"></span>
+          <span class="kpt-brand-text">
+            <span class="kpt-brand-name">Karthikeya Packaging</span>
+            <span class="kpt-brand-sub">Water &amp; Wastewater Treatment</span>
+          </span>
+        </a>
+
+        <!-- Liquid glass tab bar (desktop) -->
+        <nav class="kpt-tabbar hidden lg:inline-flex" aria-label="Main navigation" data-tabbar>
+          <span class="kpt-tabbar-lamp" aria-hidden="true"></span>
+          <a href="index.html" class="kpt-tab" data-tab="home"><i data-lucide="house"></i><span>Home</span></a>
+          <a href="products.html" class="kpt-tab is-active" data-tab="products"><i data-lucide="layers"></i><span>Products</span></a>
+          <a href="company.html" class="kpt-tab" data-tab="about"><i data-lucide="building-2"></i><span>About</span></a>
+          <a href="clients.html" class="kpt-tab" data-tab="customers"><i data-lucide="users"></i><span>Customers</span></a>
+          <a href="brochure.html" class="kpt-tab" data-tab="profile"><i data-lucide="file-text"></i><span>Profile</span></a>
+          <a href="contact.html" class="kpt-tab" data-tab="contact"><i data-lucide="phone-call"></i><span>Contact</span></a>
+        </nav>
+
+        <div class="hidden sm:flex items-center gap-3">
+          <div id="nav-auth-container" class="flex items-center gap-3"></div>
+          <a href="contact.html#inquiry" class="kpt-cta px-4 py-2.5 rounded-xl text-[13px] font-bold text-white btn-primary-blue flex items-center gap-2 whitespace-nowrap">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>Get Quote</span>
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" class="lg:hidden p-2 text-slate-100 hover:text-sky-300" aria-label="Toggle menu" aria-expanded="false">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Liquid glass tab bar (mobile, scrolls sideways) -->
+      <nav class="kpt-tabbar kpt-tabbar--mobile lg:hidden" aria-label="Main navigation" data-tabbar>
+        <span class="kpt-tabbar-lamp" aria-hidden="true"></span>
+        <a href="index.html" class="kpt-tab" data-tab="home"><span>Home</span></a>
+        <a href="products.html" class="kpt-tab is-active" data-tab="products"><span>Products</span></a>
+        <a href="company.html" class="kpt-tab" data-tab="about"><span>About</span></a>
+        <a href="clients.html" class="kpt-tab" data-tab="customers"><span>Customers</span></a>
+        <a href="brochure.html" class="kpt-tab" data-tab="profile"><span>Profile</span></a>
+        <a href="contact.html" class="kpt-tab" data-tab="contact"><span>Contact</span></a>
+      </nav>
+    </div>
+
+    <!-- Mobile menu sheet -->
+    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-4">
+      <div class="kpt-mobile-sheet">
+        <a href="login.html"><i data-lucide="user"></i><span>Login / My Account</span></a>
+        <a href="brochure.html"><i data-lucide="file-text"></i><span>Company Profile (PDF)</span></a>
+        <a href="tel:+919652221993"><i data-lucide="phone-call"></i><span>Call +91 96522 21993</span></a>
+        <a href="contact.html#inquiry" class="kpt-sheet-primary"><i data-lucide="send"></i><span>Get a Quote</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <section class="kpt-pagehead">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-3">
+        <span class="kpt-eyebrow"><span class="kpt-live-dot"></span><span>Complete catalog portfolio</span></span>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight">Our Products &amp; Solutions</h1>
+        <p class="text-sm sm:text-base leading-relaxed">
+          Comprehensive range of high performance, reliable and cost-effective Water &amp; Wastewater Treatment Systems and equipment engineered to exact industry specifications.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS GRID SECTION -->
+  <section class="py-12 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="mb-8">
+        <h2 class="text-2xl font-black text-[#0f2b5c]">Water Treatment Systems (Catalog Scope)</h2>
+        <p class="text-xs text-slate-600 mt-1">Click on "View Full Specs" for complete technical matrix, operating pressures, capacity ranges, and process flow diagrams.</p>
+      </div>
+
+      <div id="products-page-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WASTEWATER & TURNKEY SOLUTIONS (From Page 3) -->
+  <section class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#0066cc] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+          Turnkey Engineering
+        </span>
+        <h2 class="text-3xl font-black text-[#0f2b5c] tracking-tight">
+          Wastewater Treatment & Turnkey Projects
+        </h2>
+        <p class="text-slate-600 text-sm">
+          From Concept to Commissioning – Complete turnkey solutions with high performance, regulatory compliance, and maximum reliability.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <div class="kpt-card rounded-2xl overflow-hidden bg-white border border-slate-200">
+          <div class="h-48 bg-slate-100 border-b border-slate-200 flex items-center justify-center overflow-hidden">
+            <img src="images/expertise_water_plant.png" alt="Water Treatment Plants" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6 space-y-2">
+            <h3 class="font-black text-lg text-[#0f2b5c]">Water Treatment Plants</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Complete range of RO, UF, DM, Softening, Filtration and Disinfection systems for pure and safe process and drinking water.
+            </p>
+          </div>
+        </div>
+
+        <div class="kpt-card rounded-2xl overflow-hidden bg-white border border-slate-200">
+          <div class="h-48 bg-slate-100 border-b border-slate-200 flex items-center justify-center overflow-hidden">
+            <img src="images/expertise_wastewater_stp.png" alt="Wastewater Treatment Plants" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6 space-y-2">
+            <h3 class="font-black text-lg text-[#0f2b5c]">Wastewater Treatment Plants</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Effluent Treatment Plants (ETP), Sewage Treatment Plants (STP), and Zero Liquid Discharge (ZLD) systems for compliance and recycling.
+            </p>
+          </div>
+        </div>
+
+        <div class="kpt-card rounded-2xl overflow-hidden bg-white border border-slate-200">
+          <div class="h-48 bg-slate-100 border-b border-slate-200 flex items-center justify-center overflow-hidden">
+            <img src="images/expertise_turnkey_skid.png" alt="Turnkey Projects" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6 space-y-2">
+            <h3 class="font-black text-lg text-[#0f2b5c]">Turnkey Projects Execution</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              From Concept to Commissioning – Complete plant design, skid fabrication, piping, civil layout, automation, and testing.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INDUSTRIAL CHEMICALS & CONSUMABLES (From Page 15) -->
+  <section class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#0066cc] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+          Specialty Chemicals & Spares
+        </span>
+        <h2 class="text-3xl font-black text-[#0f2b5c] tracking-tight">
+          Industrial Chemicals & Consumables
+        </h2>
+        <p class="text-slate-600 text-sm">
+          We supply high quality industrial chemicals and consumables for Water & Wastewater Treatment Plants and various industrial applications.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        
+        <!-- Chemicals Box -->
+        <div class="kpt-card rounded-3xl p-6 sm:p-8 bg-white border border-slate-200 space-y-4">
+          <h3 class="font-black text-lg text-[#0f2b5c] border-b border-slate-100 pb-3 flex items-center gap-2">
+            <i data-lucide="flask-conical" class="w-5 h-5 text-[#0066cc]"></i>
+            <span>Water Treatment Chemicals</span>
+          </h3>
+          <div class="rounded-xl overflow-hidden bg-slate-50 border border-slate-200 p-2">
+            <img src="images/water_treatment_chemicals.png" alt="Water Treatment Chemicals" class="w-full h-auto object-contain rounded" />
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-2.5 bg-blue-50/50 rounded-lg border border-blue-100"><strong class="text-[#0f2b5c] block">Antiscalants</strong>Prevent scaling & improve RO efficiency</div>
+            <div class="p-2.5 bg-blue-50/50 rounded-lg border border-blue-100"><strong class="text-[#0f2b5c] block">Coagulants & Flocculants</strong>Clarification & solid settling</div>
+            <div class="p-2.5 bg-blue-50/50 rounded-lg border border-blue-100"><strong class="text-[#0f2b5c] block">pH Adjusters</strong>For pH control & stability</div>
+            <div class="p-2.5 bg-blue-50/50 rounded-lg border border-blue-100"><strong class="text-[#0f2b5c] block">Biocides</strong>Control microbial fouling</div>
+            <div class="p-2.5 bg-blue-50/50 rounded-lg border border-blue-100"><strong class="text-[#0f2b5c] block">Cleaning CIP Chemicals</strong>For RO & UF membrane wash</div>
+            <div class="p-2.5 bg-blue-50/50 rounded-lg border border-blue-100"><strong class="text-[#0f2b5c] block">Resins</strong>Cation, Anion & Mixed Bed Resins</div>
+          </div>
+        </div>
+
+        <!-- Consumables Box -->
+        <div class="kpt-card rounded-3xl p-6 sm:p-8 bg-white border border-slate-200 space-y-4">
+          <h3 class="font-black text-lg text-[#0f2b5c] border-b border-slate-100 pb-3 flex items-center gap-2">
+            <i data-lucide="layers" class="w-5 h-5 text-[#0066cc]"></i>
+            <span>Consumables & Spare Parts</span>
+          </h3>
+          <div class="rounded-xl overflow-hidden bg-slate-50 border border-slate-200 p-2">
+            <img src="images/consumables_membranes_spares.png" alt="Consumables & Spares" class="w-full h-auto object-contain rounded" />
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200"><strong class="text-[#0f2b5c] block">Micron Cartridges</strong>Wound & Spun PP elements</div>
+            <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200"><strong class="text-[#0f2b5c] block">RO Membranes</strong>High rejection 4040 & 8040</div>
+            <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200"><strong class="text-[#0f2b5c] block">UF Modules</strong>Reliable hollow fiber modules</div>
+            <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200"><strong class="text-[#0f2b5c] block">Dosing Pumps</strong>Accurate chemical metering</div>
+            <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200"><strong class="text-[#0f2b5c] block">Quartz Sand Media</strong>Graded sand & silex gravel</div>
+            <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200"><strong class="text-[#0f2b5c] block">Gaskets & O-Rings</strong>Spares for leak-free operations</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INDUSTRIAL HARDWARE & PIPES (From Page 19 - Authorised Distributor: Astral Pipes) -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="p-8 sm:p-12 rounded-3xl bg-[#0f2b5c] text-white border-2 border-blue-400 space-y-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-blue-800 pb-4">
+          <div>
+            <span class="text-xs font-bold text-sky-300 uppercase tracking-widest">Authorised Distributor</span>
+            <h2 class="text-2xl sm:text-3xl font-black">Industrial Hardware & Pipe Solutions</h2>
+            <p class="text-xs text-slate-300 mt-1">Authorised Distributor of ASTRAL PIPES, Gokul Valves, and Poonam Brand Valves.</p>
+          </div>
+          <span class="px-4 py-1.5 bg-white text-[#0f2b5c] font-black text-xs rounded-xl shadow">
+            ASTRAL PIPES AUTHORISED
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-blue-950/70 p-4 rounded-2xl border border-blue-800 space-y-3">
+            <h4 class="font-bold text-sm text-sky-300">Piping & Fitting Systems</h4>
+            <div class="bg-white p-2 rounded-xl">
+              <img src="images/astral_pipes_fittings.png" alt="Astral Pipes & Fittings" class="w-full h-auto rounded" />
+            </div>
+            <p class="text-xs text-slate-300">
+              • <strong>UPVC Pipes & Fittings:</strong> Corrosion resistant, lightweight, easy installation, long life.<br>
+              • <strong>CPVC Pipes & Fittings:</strong> High temperature resistant, corrosion proof, durable.<br>
+              • <strong>PVC Pipes & Fittings:</strong> Durable, reliable, cost effective, wide range.
+            </p>
+          </div>
+
+          <div class="bg-blue-950/70 p-4 rounded-2xl border border-blue-800 space-y-3">
+            <h4 class="font-bold text-sm text-sky-300">Valves & Fasteners</h4>
+            <div class="bg-white p-2 rounded-xl">
+              <img src="images/valves_hardware_fittings.png" alt="Valves & Hardware" class="w-full h-auto rounded" />
+            </div>
+            <p class="text-xs text-slate-300">
+              • <strong>Gokul Poly Valves:</strong> PP Foot Valves (Flanged End), Gate, Ball, Butterfly, Check & Strainers.<br>
+              • <strong>Poonam Brand:</strong> PVC Butterfly Valves (2", 2.5", 3", 4").<br>
+              • <strong>Fasteners:</strong> Bolts & Nuts in all MOC (SS 304/316, MS, High Tensile, Brass, GI).
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TECHNICAL SPECIFICATION MODAL -->
+  <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 modal-hidden">
+    <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm modal-overlay"></div>
+    <div class="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white border-2 border-[#0f2b5c] rounded-3xl p-6 sm:p-8 shadow-2xl modal-box">
+      <button id="modal-close-btn" class="absolute top-6 right-6 p-2 rounded-full bg-slate-100 text-slate-600 hover:text-[#0066cc] transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="mb-4 pr-8">
+        <span id="modal-badge" class="badge-blue px-2.5 py-0.5 rounded text-xs font-bold">Category</span>
+        <span id="modal-price" class="text-xs px-2.5 py-0.5 rounded bg-[#0f2b5c] text-white font-bold ml-2">Capacity</span>
+        <h3 id="modal-title" class="text-2xl font-black text-[#0f2b5c] mt-2">Machine Specification Sheet</h3>
+      </div>
+
+      <div class="space-y-5 text-xs">
+        <div class="h-64 rounded-xl overflow-hidden bg-slate-50 border border-slate-200 flex items-center justify-center p-4">
+          <img id="modal-image" src="" alt="Equipment Illustration" class="max-h-full max-w-full object-contain" />
+        </div>
+
+        <div>
+          <h4 class="font-bold text-[#0f2b5c] uppercase text-sm">System Overview</h4>
+          <p id="modal-overview" class="text-slate-600 mt-1 leading-relaxed text-xs"></p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-[#0f2b5c] uppercase mb-1.5 text-sm">Key Features</h4>
+          <ul id="modal-highlights" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></ul>
+        </div>
+
+        <!-- Process Diagram Box -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50">
+          <h4 class="font-bold text-[#0f2b5c] uppercase mb-2 text-xs">Process Flow Diagram</h4>
+          <img id="modal-diagram" src="" alt="Process Flow Diagram" class="w-full h-auto rounded" />
+        </div>
+
+        <div>
+          <h4 class="font-bold text-[#0f2b5c] uppercase mb-1.5 text-sm">Technical Specifications</h4>
+          <table class="w-full border border-slate-200 rounded-lg overflow-hidden">
+            <tbody id="modal-specs-table"></tbody>
+          </table>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-[#0f2b5c] uppercase text-sm">Typical Applications</h4>
+          <p id="modal-applications" class="text-slate-600 mt-1"></p>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 flex justify-end">
+          <button id="modal-inquire-btn" class="px-6 py-2.5 bg-[#0066cc] text-white font-bold rounded-xl hover:bg-blue-700">
+            Inquire for this System →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CORPORATE FOOTER -->
+  <footer class="bg-[#0a1b3a] text-slate-300 text-xs py-14 border-t-4 border-[#0066cc]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+        <div class="space-y-3">
+          <a href="index.html" class="kpt-brand-chip kpt-brand-chip--sm" aria-label="Karthikeya Packaging Technologies — Home"><img src="images/kpt_logo.png" alt="Karthikeya Packaging Technologies logo" /></a>
+          <p class="text-slate-400">Head Office & Works: Kakinada, Andhra Pradesh.</p>
+          <p class="font-bold text-white">Direct Phone: +91 96522 21993</p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-3 uppercase tracking-wider">Navigation</h4>
+          <ul class="space-y-1.5 text-slate-400">
+            <li><a href="index.html" class="hover:text-sky-300">Home</a></li>
+            <li><a href="products.html" class="hover:text-sky-300">Our Products & Solutions</a></li>
+            <li><a href="company.html" class="hover:text-sky-300">About Us & Factsheet</a></li>
+            <li><a href="clients.html" class="hover:text-sky-300">24 Major Customers</a></li>
+            <li><a href="brochure.html" class="hover:text-sky-300">Company Profile (PDF)</a></li>
+            <li><a href="contact.html" class="hover:text-sky-300">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-3 uppercase tracking-wider">Core Systems</h4>
+          <ul class="space-y-1 text-slate-400">
+            <li>Reverse Osmosis (RO) Plants</li>
+            <li>Ultrafiltration (UF) Systems</li>
+            <li>Demineralization (DM) Plants</li>
+            <li>Water Softeners & Filters</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-3 uppercase tracking-wider">Proprietor</h4>
+          <p class="text-slate-300 font-bold">Mr. A. Srinivasu</p>
+          <p class="text-slate-400">Phone: +91 96522 21993</p>
+          <p class="text-slate-400">Email: karthikeyapackaging@gmail.com</p>
+        </div>
+      </div>
+      <div class="pt-6 border-t border-slate-800 text-center text-slate-400">
+        © 2007–2026 Karthikeya Packaging Technologies. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js?v=1"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>

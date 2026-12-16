@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karthikeya Packaging Technologies | Complete Water & Wastewater Treatment Solutions</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="kpt-logo.png">
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Karthikeya Packaging Technologies (KPT) - Complete Water & Wastewater Treatment Solutions. Established in 2007 by Mr. A. Srinivasu (25+ Yrs Industry Experience, Formerly with Thermax & Ion Exchange). Reverse Osmosis (RO) Plants, Ultrafiltration (UF), Demineralization (DM) Plants, Softeners, Sand & Carbon Filters, Iron Removal, and ETP/STP Solutions.">
+  <meta name="keywords" content="Karthikeya Packaging Technologies, KPT Kakinada, A. Srinivasu, Reverse Osmosis RO Plants, Ultrafiltration UF Systems, Demineralization DM Plants, Water Softeners, Pressure Sand Filters, Activated Carbon Filters, Iron Removal Plants, Mineral Water Plants, Wastewater Treatment ETP STP, Kakinada, Andhra Pradesh">
+  <meta name="author" content="Karthikeya Packaging Technologies">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body class="kpt-home kpt-dark-bg bg-white text-slate-900 font-sans antialiased selection:bg-[#0066cc] selection:text-white">
+
+  <!-- TOP OFFICIAL ANNOUNCEMENT BAR -->
+  <div class="bg-[#0a1b3a] text-white text-xs py-2 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-4 flex-wrap">
+        <span class="flex items-center gap-1.5 text-sky-300 font-semibold">
+          <i data-lucide="award" class="w-4 h-4 text-sky-400"></i>
+          <span>Engineering Purity, Delivering Trust • Estd. 2007</span>
+        </span>
+        <span class="hidden md:inline text-slate-500">|</span>
+        <span class="hidden md:flex items-center gap-1.5 text-slate-300">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-400"></i>
+          <span>Kakinada, Andhra Pradesh, India</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="tel:+919652221993" class="flex items-center gap-1.5 text-white hover:text-sky-300 font-bold">
+          <i data-lucide="phone-call" class="w-3.5 h-3.5 text-sky-400"></i>
+          <span>+91 96522 21993</span>
+        </a>
+        <span class="text-slate-500 hidden sm:inline">|</span>
+        <a href="mailto:karthikeyapackaging@gmail.com" class="hidden sm:flex items-center gap-1.5 text-slate-300 hover:text-white">
+          <i data-lucide="mail" class="w-3.5 h-3.5 text-sky-400"></i>
+          <span>karthikeyapackaging@gmail.com</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION -->
+  <header class="kpt-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[72px] sm:h-20 gap-4">
+
+        <!-- Brand lockup -->
+        <a href="index.html" class="kpt-brand" aria-label="Karthikeya Packaging Technologies — Home">
+          <span class="kpt-brand-chip"><img src="images/kpt_logo.png" alt="Karthikeya Packaging Technologies logo" /></span>
+          <span class="kpt-brand-divider" aria-hidden="true"></span>
+          <span class="kpt-brand-text">
+            <span class="kpt-brand-name">Karthikeya Packaging</span>
+            <span class="kpt-brand-sub">Water &amp; Wastewater Treatment</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <!-- Liquid glass tab bar (desktop) -->
+        <nav class="kpt-tabbar hidden lg:inline-flex" aria-label="Page sections" data-tabbar>
+          <span class="kpt-tabbar-lamp" aria-hidden="true"></span>
+          <a href="#top" class="kpt-tab is-active" data-tab="home"><i data-lucide="house"></i><span>Home</span></a>
+          <a href="#systems" class="kpt-tab" data-tab="products"><i data-lucide="layers"></i><span>Products</span></a>
+          <a href="#why-kpt" class="kpt-tab" data-tab="about"><i data-lucide="building-2"></i><span>About</span></a>
+          <a href="#customers" class="kpt-tab" data-tab="customers"><i data-lucide="users"></i><span>Customers</span></a>
+          <a href="brochure.html" class="kpt-tab" data-tab="profile"><i data-lucide="file-text"></i><span>Profile</span></a>
+          <a href="#contact" class="kpt-tab" data-tab="contact"><i data-lucide="phone-call"></i><span>Contact</span></a>
+        </nav>
+
+        <!-- CTA & Account -->
+        <div class="hidden sm:flex items-center gap-3">
+          <div id="nav-auth-container" class="flex items-center gap-3"></div>
+          <a href="#contact" class="kpt-cta px-4 py-2.5 rounded-xl text-[13px] font-bold text-white btn-primary-blue flex items-center gap-2 whitespace-nowrap">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>Get Quote</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" class="lg:hidden p-2 text-slate-100 hover:text-sky-300" aria-label="Toggle menu" aria-expanded="false">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Liquid glass tab bar (mobile, scrolls sideways) -->
+      <nav class="kpt-tabbar kpt-tabbar--mobile lg:hidden" aria-label="Page sections" data-tabbar>
+        <span class="kpt-tabbar-lamp" aria-hidden="true"></span>
+        <a href="#top" class="kpt-tab is-active" data-tab="home"><span>Home</span></a>
+        <a href="#systems" class="kpt-tab" data-tab="products"><span>Products</span></a>
+        <a href="#why-kpt" class="kpt-tab" data-tab="about"><span>About</span></a>
+        <a href="#customers" class="kpt-tab" data-tab="customers"><span>Customers</span></a>
+        <a href="brochure.html" class="kpt-tab" data-tab="profile"><span>Profile</span></a>
+        <a href="#contact" class="kpt-tab" data-tab="contact"><span>Contact</span></a>
+      </nav>
+    </div>
+
+    <!-- Mobile menu sheet -->
+    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-4">
+      <div class="kpt-mobile-sheet">
+        <a href="login.html"><i data-lucide="user"></i><span>Login / My Account</span></a>
+        <a href="brochure.html"><i data-lucide="file-text"></i><span>Company Profile (PDF)</span></a>
+        <a href="tel:+919652221993"><i data-lucide="phone-call"></i><span>Call +91 96522 21993</span></a>
+        <a href="contact.html#inquiry" class="kpt-sheet-primary"><i data-lucide="send"></i><span>Get a Quote</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO INTRO -->
+  <section id="top" class="kpt-hero">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
+
+        <!-- Left: animated message -->
+        <div class="lg:col-span-6">
+          <p class="kpt-eyebrow intro-fade" style="animation-delay:.0s;">
+            <span class="kpt-live-dot"></span>
+            <span>Estd. 2007 · Kakinada, India</span>
+          </p>
+
+          <h1 class="kpt-hero-title">
+            <span class="intro-line"><span style="animation-delay:.05s;">Pure water.</span></span>
+            <span class="intro-line"><span style="animation-delay:.18s;">Built around</span></span>
+            <span class="intro-line"><span style="animation-delay:.31s;" class="kpt-grad-text">your plant.</span></span>
+          </h1>
+
+          <p class="kpt-rotator-row intro-fade" style="animation-delay:.58s;">
+            <span>Water treatment for</span>
+            <span id="kpt-rotator" class="kpt-rotator">seafood processors</span><span class="kpt-caret" aria-hidden="true"></span>
+          </p>
+
+          <p class="kpt-hero-lead intro-fade" style="animation-delay:.68s;">
+            KPT designs, builds, installs and services RO, UF, DM and wastewater plants across India. 500+ installations since 2007, backed by round-the-clock service.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-7 intro-fade" style="animation-delay:.8s;">
+            <a href="contact.html#inquiry" class="kpt-cta px-7 py-4 rounded-xl text-sm sm:text-[15px] font-bold text-white btn-primary-blue flex items-center justify-center gap-2">
+              <span>Talk to an engineer</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#find-system" class="px-7 py-4 rounded-xl text-sm sm:text-[15px] font-bold kpt-btn-ghost flex items-center justify-center gap-2">
+              <i data-lucide="compass" class="w-4 h-4 text-[#0066cc]"></i>
+              <span>Find my system</span>
+            </a>
+          </div>
+
+          <div class="flex items-center gap-3 mt-7 intro-fade" style="animation-delay:.92s;">
+            <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-white/70 border border-white/90 text-[#0066cc] shadow-sm">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </span>
+            <p class="text-xs sm:text-[13px] font-semibold text-slate-700 leading-snug">
+              Trusted by 24 major customers across India
+              <span class="block text-[11px] font-medium text-slate-500">Design · Supply · Installation · Commissioning · AMC</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: plant visual + live process rail -->
+        <div class="lg:col-span-6 intro-visual">
+          <div class="relative">
+            <div class="glass rounded-[2rem] p-2.5">
+              <img src="images/hero_water_plant.png" alt="KPT complete water and wastewater treatment plant" class="w-full h-auto rounded-[1.55rem] object-cover" />
+            </div>
+
+            <div class="kpt-float-chip -left-4 top-7 hidden md:flex">
+              <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-[#e0f2fe] text-[#0066cc]">
+                <i data-lucide="droplets" class="w-4 h-4"></i>
+              </span>
+              <span>500+ plants installed<small>Across India since 2007</small></span>
+            </div>
+
+            <div class="kpt-float-chip -right-4 top-1/2 -translate-y-1/2 hidden md:flex" style="animation-delay:1.4s;">
+              <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-[#e0f2fe] text-[#0066cc]">
+                <i data-lucide="headphones" class="w-4 h-4"></i>
+              </span>
+              <span>24×7 service<small>11+ field engineers</small></span>
+            </div>
+          </div>
+
+          <!-- Process rail -->
+          <div class="glass rounded-2xl mt-4 p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0f2b5c]">How a KPT plant works</span>
+              <span id="kpt-flow-status" class="text-[11px] font-bold text-[#0066cc] whitespace-nowrap">Raw water intake</span>
+            </div>
+            <div class="mt-4">
+              <div class="kpt-flow-track"><span class="kpt-flow-dot"></span></div>
+              <div class="grid grid-cols-4 gap-2 mt-3">
+                <button type="button" class="kpt-flow-step is-active" data-flow="0" data-label="Raw water intake">
+                  <span class="kpt-flow-num">01</span><span>Raw water</span>
+                </button>
+                <button type="button" class="kpt-flow-step" data-flow="1" data-label="Pre-filtration">
+                  <span class="kpt-flow-num">02</span><span>Pre-filtration</span>
+                </button>
+                <button type="button" class="kpt-flow-step" data-flow="2" data-label="RO / UF / DM treatment">
+                  <span class="kpt-flow-num">03</span><span>RO / UF / DM</span>
+                </button>
+                <button type="button" class="kpt-flow-step" data-flow="3" data-label="Pure water to your process">
+                  <span class="kpt-flow-num">04</span><span>Pure water</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF: STATS + CUSTOMER MARQUEE -->
+  <section class="pt-1 pb-12 sm:pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass rounded-[1.75rem] kpt-stats reveal">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+          <div class="kpt-stat">
+            <span class="kpt-stat-num" data-count="500" data-suffix="+">500+</span>
+            <span class="kpt-stat-label">Installations</span>
+          </div>
+          <div class="kpt-stat">
+            <span class="kpt-stat-num" data-count="25" data-suffix="+">25+</span>
+            <span class="kpt-stat-label">Years expertise</span>
+          </div>
+          <div class="kpt-stat">
+            <span class="kpt-stat-num" data-count="24" data-suffix="">24</span>
+            <span class="kpt-stat-label">Major customers</span>
+          </div>
+          <div class="kpt-stat">
+            <span class="kpt-stat-num" data-count="11" data-suffix="+">11+</span>
+            <span class="kpt-stat-label">Service engineers</span>
+          </div>
+          <div class="kpt-stat">
+            <span class="kpt-stat-num">24×7</span>
+            <span class="kpt-stat-label">Technical support</span>
+          </div>
+          <div class="kpt-stat">
+            <span class="kpt-stat-num">PAN</span>
+            <span class="kpt-stat-label">India reach</span>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-900/10 px-4 pt-4 pb-2">
+          <p class="text-center text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-500 mb-3">Trusted by leading companies</p>
+          <div class="kpt-marquee" aria-label="A few of our 24 major customers">
+            <div class="kpt-marquee-track" id="kpt-marquee-track">
+              <span class="kpt-marquee-item">Avanthi Frozen Foods</span>
+              <span class="kpt-marquee-item">Devi Sea Foods</span>
+              <span class="kpt-marquee-item">Nekkanti Sea Foods</span>
+              <span class="kpt-marquee-item">Penver Products</span>
+              <span class="kpt-marquee-item">Nekkanti Mega Food Park</span>
+              <span class="kpt-marquee-item">Synthite Industries</span>
+              <span class="kpt-marquee-item">Paramesu Biotech</span>
+              <span class="kpt-marquee-item">Ritwik Projects</span>
+              <span class="kpt-marquee-item">Malabar Gold &amp; Diamonds</span>
+              <span class="kpt-marquee-item">Vidya Herbs</span>
+              <span class="kpt-marquee-item">Highland Agro</span>
+              <span class="kpt-marquee-item">Udayum Hotels</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SYSTEM FINDER -->
+  <section id="find-system" class="py-12 sm:py-16 scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10 reveal">
+        <span class="kpt-eyebrow"><span class="kpt-live-dot"></span><span>Interactive tool</span></span>
+        <h2 class="mt-4 text-3xl sm:text-4xl font-black text-[#071b3a] tracking-tight">Find the right system in 10 seconds.</h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed">Start with your water problem. We will show the KPT system that solves it.</p>
+      </div>
+
+      <div class="glass rounded-[2rem] p-4 sm:p-6 lg:p-8 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+          <!-- Goal picker -->
+          <div class="lg:col-span-5 space-y-2.5" role="group" aria-label="Choose your water goal">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 px-1">What do you need from your water?</p>
+
+            <button type="button" class="kpt-goal is-active" data-goal="pure" aria-pressed="true">
+              <span class="kpt-goal-icon"><i data-lucide="droplet" class="w-4 h-4"></i></span>
+              <span>
+                <span class="kpt-goal-title block">Clean water for process or drinking</span>
+                <span class="kpt-goal-sub block">Remove salts, TDS and contaminants</span>
+              </span>
+            </button>
+
+            <button type="button" class="kpt-goal" data-goal="hard" aria-pressed="false">
+              <span class="kpt-goal-icon"><i data-lucide="shield-check" class="w-4 h-4"></i></span>
+              <span>
+                <span class="kpt-goal-title block">Hard water is scaling my equipment</span>
+                <span class="kpt-goal-sub block">Protect boilers, pipes and cooling towers</span>
+              </span>
+            </button>
+
+            <button type="button" class="kpt-goal" data-goal="iron" aria-pressed="false">
+              <span class="kpt-goal-icon"><i data-lucide="waves" class="w-4 h-4"></i></span>
+              <span>
+                <span class="kpt-goal-title block">Iron, smell or turbidity in borewell water</span>
+                <span class="kpt-goal-sub block">Clear, odour-free water from the source</span>
+              </span>
+            </button>
+
+            <button type="button" class="kpt-goal" data-goal="purity" aria-pressed="false">
+              <span class="kpt-goal-icon"><i data-lucide="sparkles" class="w-4 h-4"></i></span>
+              <span>
+                <span class="kpt-goal-title block">Ultra-pure water for boilers or process</span>
+                <span class="kpt-goal-sub block">Low-conductivity demineralized water</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Recommendation -->
+          <div class="lg:col-span-7 lg:border-l lg:border-slate-900/10 lg:pl-8">
+            <div id="kpt-reco" class="kpt-reco grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+              <div class="sm:col-span-5 rounded-2xl bg-white/60 border border-white/80 p-3 flex items-center justify-center h-56 sm:h-64 overflow-hidden">
+                <img id="reco-image" src="images/product_ro_plant_main.png" alt="Reverse Osmosis (RO) Plants" class="max-h-full max-w-full object-contain" loading="lazy" />
+              </div>
+              <div class="sm:col-span-7 space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="kpt-chip">Recommended system</span>
+                  <span id="reco-capacity" class="text-[11px] font-bold text-slate-600">250 LPH to 1000 m³/hr</span>
+                </div>
+                <h3 id="reco-name" class="text-xl font-black text-[#0f2b5c] leading-tight">Reverse Osmosis (RO) Plants</h3>
+                <p id="reco-overview" class="text-xs text-slate-600 leading-relaxed">Our RO Plants are engineered using advanced technology and premium components to deliver safe, pure and contaminant-free water for various industrial and commercial applications.</p>
+                <ul class="space-y-1.5 text-xs text-slate-700">
+                  <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-[#0066cc] mt-0.5 flex-shrink-0"></i><span id="reco-f1">High Quality RO Membranes with high salt rejection</span></li>
+                  <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-[#0066cc] mt-0.5 flex-shrink-0"></i><span id="reco-f2">High Recovery &amp; Low Energy Consumption</span></li>
+                  <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-[#0066cc] mt-0.5 flex-shrink-0"></i><span id="reco-f3">SS 304 / SS 316 / FRP Skid Construction</span></li>
+                </ul>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" id="reco-quote-btn" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white btn-primary-blue flex items-center gap-1.5">
+                    <span>Get quote for this</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button type="button" id="reco-specs-btn" class="px-4 py-2.5 rounded-xl text-xs font-bold kpt-btn-soft">View full specs</button>
+                </div>
+              </div>
+            </div>
+
+            <p class="mt-5 text-[11px] text-slate-600 leading-relaxed">
+              Not sure which one fits? Send your water test report and required capacity.
+              <a href="contact.html#inquiry" class="font-bold text-[#0066cc] hover:underline">Our engineers will size it for you →</a>
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE SYSTEMS -->
+  <section id="systems" class="py-12 sm:py-16 scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8 reveal">
+        <div class="max-w-2xl">
+          <span class="kpt-eyebrow">Our products &amp; solutions</span>
+          <h2 class="mt-4 text-3xl sm:text-4xl font-black text-[#071b3a] tracking-tight">Complete range of water &amp; wastewater systems.</h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed">High performance, reliable and cost-effective systems built for industries and institutions.</p>
+        </div>
+        <a href="products.html" class="text-sm font-bold text-[#0066cc] hover:underline whitespace-nowrap">Explore full catalog →</a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <!-- 1. RO Plant -->
+        <article class="kpt-card kpt-product-card glass-card rounded-2xl overflow-hidden flex flex-col reveal">
+          <div class="kpt-product-media relative h-44 flex items-center justify-center p-4">
+            <img src="images/thumb_ro_plant.png" alt="Reverse Osmosis (RO) Plants" class="max-h-full max-w-full object-contain" loading="lazy" />
+            <span class="kpt-chip absolute top-3 left-3">Core solution</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="font-extrabold text-base text-[#0f2b5c] leading-snug">Reverse Osmosis (RO) Plants</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mt-2">High efficiency RO systems (250 LPH to 1000 m³/hr) for safe, pure and contaminant-free water.</p>
+            <div class="mt-auto pt-4 flex items-center gap-2">
+              <button type="button" onclick="openProductModal('reverse-osmosis-ro-plants')" class="kpt-btn-soft flex-1 py-2.5 px-3 rounded-xl text-xs font-bold" aria-label="View specifications for Reverse Osmosis plants">Specs</button>
+              <button type="button" onclick="redirectToQuote('reverse-osmosis-ro-plants')" class="py-2.5 px-3.5 rounded-xl text-xs font-bold text-white btn-primary-blue" aria-label="Get a quote for Reverse Osmosis plants">Get quote</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. UF System -->
+        <article class="kpt-card kpt-product-card glass-card rounded-2xl overflow-hidden flex flex-col reveal" style="--reveal-delay:60ms;">
+          <div class="kpt-product-media relative h-44 flex items-center justify-center p-4">
+            <img src="images/thumb_uf_system.png" alt="Ultrafiltration (UF) Systems" class="max-h-full max-w-full object-contain" loading="lazy" />
+            <span class="kpt-chip absolute top-3 left-3">Advanced membrane</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="font-extrabold text-base text-[#0f2b5c] leading-snug">Ultrafiltration (UF) Systems</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mt-2">Advanced UF systems that remove suspended solids, colloids, bacteria and viruses (0.01 to 0.1 micron).</p>
+            <div class="mt-auto pt-4 flex items-center gap-2">
+              <button type="button" onclick="openProductModal('ultrafiltration-uf-systems')" class="kpt-btn-soft flex-1 py-2.5 px-3 rounded-xl text-xs font-bold" aria-label="View specifications for Ultrafiltration systems">Specs</button>
+              <button type="button" onclick="redirectToQuote('ultrafiltration-uf-systems')" class="py-2.5 px-3.5 rounded-xl text-xs font-bold text-white btn-primary-blue" aria-label="Get a quote for Ultrafiltration systems">Get quote</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. DM Plant -->
+        <article class="kpt-card kpt-product-card glass-card rounded-2xl overflow-hidden flex flex-col reveal" style="--reveal-delay:120ms;">
+          <div class="kpt-product-media relative h-44 flex items-center justify-center p-4">
+            <img src="images/thumb_dm_plant.png" alt="Demineralization (DM) Plants" class="max-h-full max-w-full object-contain" loading="lazy" />
+            <span class="kpt-chip absolute top-3 left-3">High purity</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="font-extrabold text-base text-[#0f2b5c] leading-snug">Demineralization (DM) Plants</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mt-2">SAC, SBA columns and Mixed Bed polishers that deliver conductivity below 0.1 µS/cm.</p>
+            <div class="mt-auto pt-4 flex items-center gap-2">
+              <button type="button" onclick="openProductModal('demineralization-dm-plants')" class="kpt-btn-soft flex-1 py-2.5 px-3 rounded-xl text-xs font-bold" aria-label="View specifications for Demineralization plants">Specs</button>
+              <button type="button" onclick="redirectToQuote('demineralization-dm-plants')" class="py-2.5 px-3.5 rounded-xl text-xs font-bold text-white btn-primary-blue" aria-label="Get a quote for Demineralization plants">Get quote</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Water Softeners -->
+        <article class="kpt-card kpt-product-card glass-card rounded-2xl overflow-hidden flex flex-col reveal" style="--reveal-delay:180ms;">
+          <div class="kpt-product-media relative h-44 flex items-center justify-center p-4">
+            <img src="images/thumb_water_softener.png" alt="Water Softeners" class="max-h-full max-w-full object-contain" loading="lazy" />
+            <span class="kpt-chip absolute top-3 left-3">Zero hardness</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="font-extrabold text-base text-[#0f2b5c] leading-snug">Water Softeners</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mt-2">Removes hardness-causing calcium and magnesium ions to protect boilers, pipes and cooling systems.</p>
+            <div class="mt-auto pt-4 flex items-center gap-2">
+              <button type="button" onclick="openProductModal('water-softeners')" class="kpt-btn-soft flex-1 py-2.5 px-3 rounded-xl text-xs font-bold" aria-label="View specifications for Water Softeners">Specs</button>
+              <button type="button" onclick="redirectToQuote('water-softeners')" class="py-2.5 px-3.5 rounded-xl text-xs font-bold text-white btn-primary-blue" aria-label="Get a quote for Water Softeners">Get quote</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Pressure Sand Filters -->
+        <article class="kpt-card kpt-product-card glass-card rounded-2xl overflow-hidden flex flex-col reveal">
+          <div class="kpt-product-media relative h-44 flex items-center justify-center p-4">
+            <img src="images/thumb_sand_filter.png" alt="Pressure Sand Filters" class="max-h-full max-w-full object-contain" loading="lazy" />
+            <span class="kpt-chip absolute top-3 left-3">High dirt holding</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="font-extrabold text-base text-[#0f2b5c] leading-snug">Pressure Sand Filters (PSF)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mt-2">Robust PSF systems that remove suspended solids, turbidity and impurities with high dirt holding capacity.</p>
+            <div class="mt-auto pt-4 flex items-center gap-2">
+              <button type="button" onclick="openProductModal('pressure-sand-filters')" class="kpt-btn-soft flex-1 py-2.5 px-3 rounded-xl text-xs font-bold" aria-label="View specifications for Pressure Sand Filters">Specs</button>
+              <button type="button" onclick="redirectToQuote('pressure-sand-filters')" class="py-2.5 px-3.5 rounded-xl text-xs font-bold text-white btn-primary-blue" aria-label="Get a quote for Pressure Sand Filters">Get quote</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Activated Carbon Filters -->
+        <article class="kpt-card kpt-product-card glass-card rounded-2xl overflow-hidden flex flex-col reveal" style="--reveal-delay:60ms;">
+          <div class="kpt-product-media relative h-44 flex items-center justify-center p-4">
+            <img src="images/thumb_carbon_filter.png" alt="Activated Carbon Filters" class="max-h-full max-w-full object-contain" loading="lazy" />
+            <span class="kpt-chip absolute top-3 left-3">Odour &amp; chlorine removal</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="font-extrabold text-base text-[#0f2b5c] leading-snug">Activated Carbon Filters (ACF)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mt-2">ACF systems that remove chlorine, odour, colour and organic compounds to improve water taste.</p>
+            <div class="mt-auto pt-4 flex items-center gap-2">
+              <button type="button" onclick="openProductModal('activated-carbon-filters')" class="kpt-btn-soft flex-1 py-2.5 px-3 rounded-xl text-xs font-bold" aria-label="View specifications for Activated Carbon Filters">Specs</button>
+              <button type="button" onclick="redirectToQuote('activated-carbon-filters')" class="py-2.5 px-3.5 rounded-xl text-xs font-bold text-white btn-primary-blue" aria-label="Get a quote for Activated Carbon Filters">Get quote</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. Iron Removal Plants -->
+        <article class="kpt-card kpt-product-card glass-card rounded-2xl overflow-hidden flex flex-col reveal" style="--reveal-delay:120ms;">
+          <div class="kpt-product-media relative h-44 flex items-center justify-center p-4">
+            <img src="images/thumb_iron_removal.png" alt="Iron Removal Plants" class="max-h-full max-w-full object-contain" loading="lazy" />
+            <span class="kpt-chip absolute top-3 left-3">Borewell specialist</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="font-extrabold text-base text-[#0f2b5c] leading-snug">Iron Removal Plants (IRP)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mt-2">Specially designed systems that remove dissolved iron, manganese and H2S from borewell water.</p>
+            <div class="mt-auto pt-4 flex items-center gap-2">
+              <button type="button" onclick="openProductModal('iron-removal-plants')" class="kpt-btn-soft flex-1 py-2.5 px-3 rounded-xl text-xs font-bold" aria-label="View specifications for Iron Removal Plants">Specs</button>
+              <button type="button" onclick="redirectToQuote('iron-removal-plants')" class="py-2.5 px-3.5 rounded-xl text-xs font-bold text-white btn-primary-blue" aria-label="Get a quote for Iron Removal Plants">Get quote</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. Mineral Water Plants -->
+        <article class="kpt-card kpt-product-card glass-card rounded-2xl overflow-hidden flex flex-col reveal" style="--reveal-delay:180ms;">
+          <div class="kpt-product-media relative h-44 flex items-center justify-center p-4">
+            <img src="images/thumb_mineral_water.png" alt="Mineral Water Plants" class="max-h-full max-w-full object-contain" loading="lazy" />
+            <span class="kpt-chip absolute top-3 left-3">Turnkey bottling</span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="font-extrabold text-base text-[#0f2b5c] leading-snug">Mineral Water Plants</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mt-2">Turnkey packaged drinking water plants with RO, UV and ozone technology, from 50 to 200 BPM.</p>
+            <div class="mt-auto pt-4 flex items-center gap-2">
+              <button type="button" onclick="openProductModal('mineral-water-plants')" class="kpt-btn-soft flex-1 py-2.5 px-3 rounded-xl text-xs font-bold" aria-label="View specifications for Mineral Water Plants">Specs</button>
+              <button type="button" onclick="redirectToQuote('mineral-water-plants')" class="py-2.5 px-3.5 rounded-xl text-xs font-bold text-white btn-primary-blue" aria-label="Get a quote for Mineral Water Plants">Get quote</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="text-center mt-8 reveal">
+        <a href="products.html" class="px-7 py-3.5 bg-[#0f2b5c] text-white font-bold rounded-xl text-sm hover:bg-[#0066cc] transition-colors inline-flex items-center gap-2">
+          <span>See all systems, specs &amp; process diagrams</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY KPT / LEADERSHIP -->
+  <section id="why-kpt" class="py-12 sm:py-16 scroll-mt-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
+
+        <div class="lg:col-span-5 reveal">
+          <div class="glass rounded-[2rem] p-6 sm:p-8 h-full flex flex-col sm:flex-row lg:flex-col gap-6 items-start">
+            <div class="w-36 h-36 rounded-2xl overflow-hidden border-2 border-white shadow-lg flex-shrink-0 bg-slate-100">
+              <img src="images/proprietor_a_srinivasu.png" alt="Mr. A. Srinivasu, Proprietor and Engineering Head" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div class="space-y-3">
+              <div>
+                <h3 class="text-2xl font-black text-[#0f2b5c] leading-tight">A. Srinivasu</h3>
+                <p class="text-sm font-bold text-[#0066cc] mt-0.5">Proprietor &amp; Engineering Head</p>
+              </div>
+              <ul class="space-y-2 text-xs text-slate-700">
+                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] mt-0.5 flex-shrink-0"></i><span class="font-semibold">25+ years in the water treatment industry</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] mt-0.5 flex-shrink-0"></i><span class="font-semibold">Formerly with Thermax &amp; Ion Exchange projects</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] mt-0.5 flex-shrink-0"></i><span class="font-semibold">Leads design, execution and service from Kakinada</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 reveal" style="--reveal-delay:100ms;">
+          <div class="glass rounded-[2rem] p-6 sm:p-8 lg:p-10 h-full">
+            <span class="kpt-eyebrow">The KPT standard</span>
+            <h2 class="mt-4 text-2xl sm:text-3xl font-black text-[#071b3a] tracking-tight leading-tight">25 years of water engineering, behind every plant.</h2>
+            <p class="mt-4 text-sm text-slate-700 leading-relaxed">
+              Our commitment to quality, timely delivery and customer satisfaction has helped us build strong relationships with our clients and become a trusted partner in their growth. We continuously strive to innovate, improve and provide the best solutions for a better tomorrow.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 mt-6">
+              <div class="flex items-start gap-3">
+                <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-[#e0f2fe] text-[#0066cc] flex-shrink-0"><i data-lucide="wrench" class="w-4 h-4"></i></span>
+                <div>
+                  <h4 class="text-sm font-extrabold text-[#0f2b5c]">In-house design &amp; build</h4>
+                  <p class="text-xs text-slate-600 leading-relaxed mt-0.5">Skid fabrication, piping and automation under one team.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-[#e0f2fe] text-[#0066cc] flex-shrink-0"><i data-lucide="gauge" class="w-4 h-4"></i></span>
+                <div>
+                  <h4 class="text-sm font-extrabold text-[#0f2b5c]">Right-sized for your water</h4>
+                  <p class="text-xs text-slate-600 leading-relaxed mt-0.5">System sizing based on your source and end use, not guesswork.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-[#e0f2fe] text-[#0066cc] flex-shrink-0"><i data-lucide="headphones" class="w-4 h-4"></i></span>
+                <div>
+                  <h4 class="text-sm font-extrabold text-[#0f2b5c]">24×7 service &amp; AMC</h4>
+                  <p class="text-xs text-slate-600 leading-relaxed mt-0.5">11+ engineers for planned maintenance and quick response.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-[#e0f2fe] text-[#0066cc] flex-shrink-0"><i data-lucide="factory" class="w-4 h-4"></i></span>
+                <div>
+                  <h4 class="text-sm font-extrabold text-[#0f2b5c]">Pan-India reach</h4>
+                  <p class="text-xs text-slate-600 leading-relaxed mt-0.5">500+ installations for industry, hotels, hospitals and institutions.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <a href="company.html" class="text-sm font-bold text-[#0066cc] hover:underline">Read our story &amp; factsheet →</a>
+              <a href="brochure.html" class="text-sm font-bold text-[#0f2b5c] hover:text-[#0066cc] inline-flex items-center gap-1.5"><i data-lucide="download" class="w-4 h-4 text-[#0066cc]"></i><span>Download company profile</span></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMERS -->
+  <section id="customers" class="py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 reveal">
+        <div class="max-w-2xl">
+          <span class="kpt-eyebrow">Proof, not promises</span>
+          <h2 class="mt-4 text-3xl sm:text-4xl font-black text-[#071b3a] tracking-tight">24 major customers. One standard of water.</h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed">From seafood exporters in Kakinada to food parks, biotech, infrastructure and hospitality groups across India.</p>
+        </div>
+        <a href="clients.html" class="text-sm font-bold text-[#0066cc] hover:underline whitespace-nowrap">Explore client sectors →</a>
+      </div>
+
+      <div class="glass rounded-[2rem] p-5 sm:p-8 reveal">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4">
+
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Avanthi Frozen Foods Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Seafood &amp; aquaculture</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Devi Sea Foods Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Seafood processing &amp; export</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Nekkanti Sea Foods Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Seafood &amp; cold chain</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Sai Marine Exports Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Marine food processing</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Penver Products Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Food &amp; seafood export</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">NK Marine Exports LLP<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Marine processing</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Gayatri Marine Exports Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Marine &amp; aqua processing</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Sandhya Aqua Exports Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Aquaculture &amp; seafood</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Nekkanti Mega Food Park Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Mega food park &amp; processing</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Neeli Aqua Exports Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Seafood processing</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Sathish Marine Exports Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Aqua &amp; marine products</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Cristal Sea Foods Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Marine exports</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Rajyalakshmi Marine Exports Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Seafood processing</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Siva Sai Charan Marine Exports Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Marine products</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Highland Agro Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Agro &amp; food processing</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Paramesu Biotech Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Biotechnology &amp; starch</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Navabharat Agro<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Agro industries</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Ritwik Projects Limited<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Infrastructure &amp; heavy engineering</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Virbac Animal Feed Limited<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Animal health &amp; feed processing</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Udayum Hotels (All Branches)<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Hotels &amp; hospitality</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Synthite Industries Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Bio-ingredients &amp; spices</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Vidya Herbs Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Herbal extracts &amp; pharmaceuticals</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">NK Agro Exports Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Agro export products</span></p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
+            <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Malabar Gold &amp; Diamonds<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Commercial &amp; retail infrastructure</span></p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEXT STEP CTA -->
+  <section id="contact" class="py-12 sm:py-16 scroll-mt-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-dark kpt-cta-panel rounded-[2rem] p-7 sm:p-10 lg:p-14 reveal">
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <span class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-sky-300">Your next step</span>
+            <h2 class="text-2xl sm:text-4xl font-black leading-tight tracking-tight">Tell us about your water.<br class="hidden sm:block"> We will design the plant.</h2>
+            <p class="text-sm sm:text-[15px] text-slate-300 leading-relaxed max-w-2xl">
+              Share your source, required capacity and end use. Our engineers in Kakinada will send a sizing note and commercial proposal. Official response within 24 hours.
+            </p>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs text-slate-300">
+              <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-300"></i>No obligation quote</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-300"></i>Direct line to the proprietor</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-300"></i>Pan-India service</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-3 w-full">
+            <a href="contact.html#inquiry" class="kpt-btn-white w-full px-6 py-4 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2">
+              <span>Request a quote</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="https://api.whatsapp.com/send?phone=919652221993&amp;text=Hello%20KPT%2C%20I%20would%20like%20to%20discuss%20a%20water%20treatment%20requirement." target="_blank" rel="noopener" class="kpt-btn-ghost-light w-full px-6 py-4 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Chat on WhatsApp</span>
+            </a>
+            <a href="tel:+919652221993" class="text-center text-xs font-bold text-sky-200 hover:text-white py-1">
+              Or call Mr. A. Srinivasu: +91 96522 21993
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNICAL SPECIFICATION MODAL -->
+  <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 modal-hidden">
+    <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm modal-overlay"></div>
+    <div class="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white border-2 border-[#0f2b5c] rounded-3xl p-6 sm:p-8 shadow-2xl modal-box">
+      <button id="modal-close-btn" class="absolute top-6 right-6 p-2 rounded-full bg-slate-100 text-slate-600 hover:text-[#0066cc] transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="mb-4 pr-8">
+        <span id="modal-badge" class="badge-blue px-2.5 py-0.5 rounded text-xs font-bold">Category</span>
+        <span id="modal-price" class="text-xs px-2.5 py-0.5 rounded bg-[#0f2b5c] text-white font-bold ml-2">Capacity</span>
+        <h3 id="modal-title" class="text-2xl font-black text-[#0f2b5c] mt-2">Machine Specification Sheet</h3>
+      </div>
+
+      <div class="space-y-5 text-xs">
+        <div class="h-64 rounded-xl overflow-hidden bg-slate-50 border border-slate-200 flex items-center justify-center p-4">
+          <img id="modal-image" src="" alt="Equipment Illustration" class="max-h-full max-w-full object-contain" />
+        </div>
+
+        <div>
+          <h4 class="font-bold text-[#0f2b5c] uppercase text-sm">System Overview</h4>
+          <p id="modal-overview" class="text-slate-600 mt-1 leading-relaxed text-xs"></p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-[#0f2b5c] uppercase mb-1.5 text-sm">Key Features</h4>
+          <ul id="modal-highlights" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></ul>
+        </div>
+
+        <!-- Process Diagram Box -->
+        <div class="hidden border border-slate-200 rounded-xl p-4 bg-slate-50">
+          <h4 class="font-bold text-[#0f2b5c] uppercase mb-2 text-xs">Process Flow Diagram</h4>
+          <img id="modal-diagram" src="" alt="Process Flow Diagram" class="w-full h-auto rounded" />
+        </div>
+
+        <div>
+          <h4 class="font-bold text-[#0f2b5c] uppercase mb-1.5 text-sm">Technical Specifications</h4>
+          <table class="w-full border border-slate-200 rounded-lg overflow-hidden">
+            <tbody id="modal-specs-table"></tbody>
+          </table>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-[#0f2b5c] uppercase text-sm">Typical Applications</h4>
+          <p id="modal-applications" class="text-slate-600 mt-1"></p>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 flex justify-end">
+          <button id="modal-inquire-btn" class="px-6 py-2.5 bg-[#0066cc] text-white font-bold rounded-xl hover:bg-blue-700">
+            Inquire for this System →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CORPORATE FOOTER -->
+  <footer class="bg-[#0a1b3a] text-slate-300 text-xs py-14 border-t-4 border-[#0066cc]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+        <div class="space-y-3">
+          <a href="index.html" class="kpt-brand-chip kpt-brand-chip--sm" aria-label="Karthikeya Packaging Technologies — Home"><img src="images/kpt_logo.png" alt="Karthikeya Packaging Technologies logo" /></a>
+          <p class="text-slate-400 leading-relaxed">
+            Leading engineering company engaged in design, supply, installation and service of complete range of Water &amp; Wastewater Treatment Plants since 2007.
+          </p>
+          <p class="font-bold text-white">Phone: +91 96522 21993</p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-3 uppercase tracking-wider">Navigation</h4>
+          <ul class="space-y-1.5 text-slate-400">
+            <li><a href="index.html" class="hover:text-sky-300">Home</a></li>
+            <li><a href="products.html" class="hover:text-sky-300">Products &amp; Solutions</a></li>
+            <li><a href="company.html" class="hover:text-sky-300">About Us &amp; Factsheet</a></li>
+            <li><a href="clients.html" class="hover:text-sky-300">24 Major Customers</a></li>
+            <li><a href="brochure.html" class="hover:text-sky-300">Company Profile (PDF)</a></li>
+            <li><a href="contact.html" class="hover:text-sky-300">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-3 uppercase tracking-wider">Corporate Office</h4>
+          <p class="text-slate-400 leading-relaxed">
+            D.No. 11-1-27, Flat No. A2, Bhanu Buildings, Prakasam Street, Ramarao Peta, Kakinada – 533004, Andhra Pradesh.
+          </p>
+          <h4 class="text-white font-bold mt-3 mb-1 uppercase tracking-wider">Works / Factory</h4>
+          <p class="text-slate-400 leading-relaxed">
+            Plot No. 6B, D.No. 10-250, LIG-71, APIIC Colony, Ramanayyapeta, Kakinada – 533005, Andhra Pradesh.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold mb-3 uppercase tracking-wider">Proprietor</h4>
+          <p class="text-slate-300 font-bold">Mr. A. Srinivasu</p>
+          <p class="text-slate-400">25+ Years Experience</p>
+          <p class="text-slate-400">Email: karthikeyapackaging@gmail.com</p>
+          <p class="text-slate-400">Web: www.karthikeyapackaging.com</p>
+        </div>
+      </div>
+      <div class="pt-6 border-t border-slate-800 text-center text-slate-400">
+        © 2007–2026 Karthikeya Packaging Technologies. All Rights Reserved. • Delivering Pure Water with Trusted Technology
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js?v=1"></script>
+  <script src="app.js?v=5"></script>
+  <script src="home.js?v=2"></script>
+</body>
+</html>

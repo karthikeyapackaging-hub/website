@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal - Product & Inquiry Management | Karthikeya Packaging Technologies</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="kpt-logo.png">
+  
+  <meta name="description" content="Official Admin Control Center for Karthikeya Packaging Technologies (KPT). Manage catalog products, upload machinery, and view customer requirement queries.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans antialiased selection:bg-[#0066cc] selection:text-white min-h-screen flex flex-col">
+
+  <!-- ADMIN AUTH GATE CHECK (Verified asynchronously via Supabase Auth) -->
+  <div id="admin-auth-gate" class="fixed inset-0 z-[60] bg-slate-100 flex items-center justify-center p-6">
+    <div class="bg-white rounded-2xl border border-slate-200 px-6 py-5 shadow-lg text-center space-y-2">
+      <p class="text-sm font-extrabold text-[#0f2b5c]">Verifying Administrator Session...</p>
+      <p class="text-xs text-slate-500">Checking credentials with Supabase Auth</p>
+    </div>
+  </div>
+
+  <!-- ADMIN TOP BAR -->
+  <header class="bg-[#0a1b3a] text-white py-3 px-4 sm:px-8 border-b-2 border-[#0066cc] sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="flex items-center gap-2">
+          <img src="images/kpt_logo.png" alt="KPT Logo" class="h-10 w-auto bg-white p-1 rounded" />
+        </a>
+        <div class="hidden sm:block border-l border-slate-700 pl-3">
+          <span class="text-xs font-black tracking-wider text-sky-400 block uppercase">Admin Control Panel</span>
+          <span class="text-[11px] text-slate-300">Mr. A. Srinivasu (Proprietor)</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 text-xs">
+        <a href="index.html" target="_blank" class="px-3.5 py-1.5 rounded-lg bg-blue-900/80 hover:bg-blue-800 text-sky-200 flex items-center gap-1.5 transition-colors">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          <span>View Live Website</span>
+        </a>
+        <button onclick="handleAdminLogout()" class="px-3.5 py-1.5 rounded-lg bg-red-600/90 hover:bg-red-700 text-white font-bold flex items-center gap-1.5 transition-colors">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ADMIN CONTENT WRAPPER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-8">
+    
+    <!-- DASHBOARD WELCOME & STATS BANNER -->
+    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#0066cc] text-xs font-bold mb-2">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span>Authenticated as karthikeyapackaging@gmail.com</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black text-[#0f2b5c]">
+          KPT Product & Customer Query Manager
+        </h1>
+        <p class="text-xs text-slate-600 mt-1">
+          Add new machinery products with images and technical parameters, or review incoming client requirements sent to your email.
+        </p>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="flex items-center gap-3">
+        <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 text-center min-w-[110px]">
+          <span id="stat-products-count" class="text-2xl font-black text-[#0f2b5c] block font-mono">8</span>
+          <span class="text-[10px] font-bold uppercase text-slate-500">Live Products</span>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 text-center min-w-[110px]">
+          <span id="stat-inquiries-count" class="text-2xl font-black text-[#0066cc] block font-mono">0</span>
+          <span class="text-[10px] font-bold uppercase text-slate-500">Client Inquiries</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN ADMIN TABS -->
+    <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
+      <button 
+        id="admin-tab-products-btn" 
+        onclick="switchAdminSection('products')"
+        class="px-5 py-2.5 rounded-xl text-xs font-bold bg-[#0f2b5c] text-white transition-all flex items-center gap-2 shadow-sm"
+      >
+        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+        <span>Add & Manage Products</span>
+      </button>
+      <button 
+        id="admin-tab-inquiries-btn" 
+        onclick="switchAdminSection('inquiries')"
+        class="px-5 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 hover:text-[#0f2b5c] border border-slate-300 transition-all flex items-center gap-2"
+      >
+        <i data-lucide="inbox" class="w-4 h-4"></i>
+        <span>Customer Inquiries Inbox</span>
+        <span id="inquiry-badge-counter" class="px-2 py-0.2 bg-blue-600 text-white rounded-full text-[10px] hidden">0</span>
+      </button>
+    </div>
+
+    <!-- SECTION 1: ADD & MANAGE PRODUCTS (ADMIN ONLY FEATURE) -->
+    <div id="section-products" class="space-y-8">
+      
+      <!-- ADD NEW PRODUCT FORM -->
+      <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-md border-2 border-blue-200 space-y-6">
+        
+        <div class="border-b border-slate-100 pb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0066cc] block">Admin Exclusive Capability</span>
+          <h2 class="text-xl font-black text-[#0f2b5c] mt-0.5">Add New Product to Official Catalog</h2>
+          <p class="text-xs text-slate-500">
+            Uploaded products will immediately appear across <strong>products.html</strong> and the live website catalog with full technical specifications and modals.
+          </p>
+        </div>
+
+        <form id="admin-add-product-form" onsubmit="handleAddNewProduct(event)" class="space-y-6 text-xs">
+          
+          <!-- Basic Info Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block font-bold text-slate-700 mb-1">Product Title / Machine Name *</label>
+              <input 
+                type="text" 
+                id="new-prod-name" 
+                required 
+                placeholder="e.g. 20,000 LPH High Recovery Industrial RO Skid" 
+                class="w-full p-3 rounded-xl border border-slate-300 focus:border-[#0066cc] focus:outline-none" 
+              />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Product Category *</label>
+              <select id="new-prod-category" class="w-full p-3 rounded-xl border border-slate-300 focus:border-[#0066cc] focus:outline-none bg-white">
+                <option value="water-treatment-plants">Water Treatment Plants (RO / Softeners)</option>
+                <option value="ion-exchange-plant">Ion Exchange Plants (DM / MB)</option>
+                <option value="sand-carbon-filter">Filtration Systems (PSF / ACF / IRP)</option>
+                <option value="mineral-water-plants">Mineral Water & Bottling Lines</option>
+                <option value="industrial-chemicals">Industrial Chemicals & Consumables</option>
+                <option value="hardware-pipes">Hardware, Valves & Pipes</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Capacity & Image Upload Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+            
+            <div class="space-y-4">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Capacity Range / Flow Rate *</label>
+                <input 
+                  type="text" 
+                  id="new-prod-capacity" 
+                  required 
+                  placeholder="e.g. 5,000 LPH to 50,000 LPH" 
+                  class="w-full p-3 rounded-xl border border-slate-300 focus:border-[#0066cc] focus:outline-none" 
+                />
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Product Badge / Tagline</label>
+                <input 
+                  type="text" 
+                  id="new-prod-badge" 
+                  placeholder="e.g. Heavy Duty / BIS Standard" 
+                  value="New Addition"
+                  class="w-full p-3 rounded-xl border border-slate-300 focus:border-[#0066cc] focus:outline-none" 
+                />
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Product Description / Technical Overview *</label>
+                <textarea 
+                  id="new-prod-overview" 
+                  rows="4" 
+                  required 
+                  placeholder="Describe the machine functionality, purpose, membrane configuration, and operational durability..." 
+                  class="w-full p-3 rounded-xl border border-slate-300 focus:border-[#0066cc] focus:outline-none"
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- Image Upload & Preview Box -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-300 space-y-3">
+              <label class="block font-bold text-slate-700">Product Machinery Image *</label>
+              
+              <div class="flex items-center gap-3">
+                <input 
+                  type="file" 
+                  id="new-prod-file" 
+                  accept="image/*" 
+                  onchange="handleImagePreview(event)"
+                  class="text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#0066cc] file:text-white hover:file:bg-blue-700 cursor-pointer"
+                />
+              </div>
+
+              <div class="text-[11px] text-slate-400">or enter image URL:</div>
+              <input 
+                type="url" 
+                id="new-prod-img-url" 
+                placeholder="https://example.com/machine.jpg" 
+                oninput="handleUrlPreview(this.value)"
+                class="w-full p-2.5 rounded-lg border border-slate-300 text-xs focus:border-[#0066cc] focus:outline-none" 
+              />
+
+              <!-- Preview Frame -->
+              <div class="h-44 rounded-xl border border-dashed border-slate-300 bg-white flex items-center justify-center overflow-hidden p-2">
+                <img id="img-preview" src="images/hero_water_plant.png" alt="Preview" class="max-h-full max-w-full object-contain" />
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Technical Parameters Grid (Included in already existing products) -->
+          <div class="border-t border-slate-200 pt-4 space-y-3">
+            <h3 class="font-bold text-[#0f2b5c] uppercase tracking-wider text-xs">Technical Parameters & Specifications Matrix</h3>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block font-medium text-slate-600 mb-1">Operating Pressure</label>
+                <input type="text" id="new-prod-pressure" placeholder="e.g. 8 to 25 kg/cm²" class="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block font-medium text-slate-600 mb-1">Recovery / Output Quality</label>
+                <input type="text" id="new-prod-recovery" placeholder="e.g. 70% Recovery / <0.1 µS/cm" class="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block font-medium text-slate-600 mb-1">Material of Construction</label>
+                <input type="text" id="new-prod-material" placeholder="e.g. SS 304 / SS 316 / MSRL" class="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block font-medium text-slate-600 mb-1">Control System / Panel</label>
+                <input type="text" id="new-prod-control" placeholder="e.g. Fully Automatic with PLC" class="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block font-medium text-slate-600 mb-1">Power Supply</label>
+                <input type="text" id="new-prod-power" placeholder="e.g. 415V / 3 Phase / 50 Hz" class="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block font-medium text-slate-600 mb-1">Target Applications</label>
+                <input type="text" id="new-prod-apps" placeholder="e.g. Food & Beverage, Pharma, Boilers" class="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div>
+                <label class="block font-medium text-slate-600 mb-1">Key Features (1 per line)</label>
+                <textarea id="new-prod-features" rows="3" placeholder="High rejection membranes&#10;Automatic operation&#10;Low energy consumption" class="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none"></textarea>
+              </div>
+              <div>
+                <label class="block font-medium text-slate-600 mb-1">Key Benefits (1 per line)</label>
+                <textarea id="new-prod-benefits" rows="3" placeholder="Provides ultra pure water&#10;Reduces equipment scaling&#10;Low operational cost" class="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none"></textarea>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-4 border-t border-slate-200 flex justify-end">
+            <button 
+              type="submit" 
+              class="px-8 py-3.5 bg-[#0066cc] hover:bg-blue-700 text-white font-bold rounded-xl text-xs flex items-center gap-2 shadow-md transition-all"
+            >
+              <i data-lucide="check" class="w-4 h-4"></i>
+              <span>Save & Publish Product to Live Catalog</span>
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+      <!-- CURRENT PRODUCT INVENTORY LIST -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="font-black text-lg text-[#0f2b5c]">Active Catalog Products</h3>
+            <p class="text-xs text-slate-500">Live products currently displayed on the public website.</p>
+          </div>
+          <button onclick="resetToFactoryCatalog()" class="text-xs font-bold text-slate-500 hover:text-red-600 flex items-center gap-1">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Reset to Standard Catalog</span>
+          </button>
+        </div>
+
+        <div id="admin-products-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SECTION 2: CUSTOMER INQUIRIES INBOX -->
+    <div id="section-inquiries" class="space-y-6 hidden">
+      
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-4">
+        
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-xl font-black text-[#0f2b5c]">Customer Requirements Inbox</h2>
+            <p class="text-xs text-slate-500">
+              All quotation and technical queries submitted through the website forms (also dispatched to <strong>karthikeyapackaging@gmail.com</strong>).
+            </p>
+          </div>
+          <button onclick="clearInquiriesHistory()" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-slate-600 hover:text-red-600 text-xs font-bold transition-colors">
+            Clear Inbox History
+          </button>
+        </div>
+
+        <div id="inquiries-container" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-4 text-center text-xs text-slate-400 border-t border-slate-200 bg-white">
+    KPT Admin Portal • Authenticated for Mr. A. Srinivasu • Karthikeya Packaging Technologies, Kakinada
+  </footer>
+
+  <!-- ADMIN APPLICATION LOGIC -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js?v=1"></script>
+  <script src="app.js?v=5"></script>
+  <script>
+    let uploadedImageBase64 = "images/hero_water_plant.png";
+    let selectedImageFile = null;
+
+    async function verifyAdminSession() {
+      const gate = document.getElementById("admin-auth-gate");
+      let activeUser = null;
+      if (window.KPTAuth && typeof window.KPTAuth.getCurrentUser === "function") {
+        activeUser = await window.KPTAuth.getCurrentUser();
+      } else {
+        activeUser = JSON.parse(localStorage.getItem("kpt_current_user") || "null");
+      }
+
+      if (!activeUser || activeUser.role !== "admin") {
+        window.location.href = "login.html";
+        return false;
+      }
+
+      if (gate) gate.remove();
+      return true;
+    }
+
+    // Switch between Products and Inquiries tabs
+    function switchAdminSection(section) {
+      const prodBtn = document.getElementById("admin-tab-products-btn");
+      const inqBtn = document.getElementById("admin-tab-inquiries-btn");
+      const prodSec = document.getElementById("section-products");
+      const inqSec = document.getElementById("section-inquiries");
+
+      if (section === "products") {
+        prodBtn.className = "px-5 py-2.5 rounded-xl text-xs font-bold bg-[#0f2b5c] text-white transition-all flex items-center gap-2 shadow-sm";
+        inqBtn.className = "px-5 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 hover:text-[#0f2b5c] border border-slate-300 transition-all flex items-center gap-2";
+        prodSec.classList.remove("hidden");
+        inqSec.classList.add("hidden");
+      } else {
+        inqBtn.className = "px-5 py-2.5 rounded-xl text-xs font-bold bg-[#0f2b5c] text-white transition-all flex items-center gap-2 shadow-sm";
+        prodBtn.className = "px-5 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 hover:text-[#0f2b5c] border border-slate-300 transition-all flex items-center gap-2";
+        inqSec.classList.remove("hidden");
+        prodSec.classList.add("hidden");
+        renderInquiriesInbox();
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // Handle Image file selection & preview
+    function handleImagePreview(e) {
+      const file = e.target.files[0];
+      selectedImageFile = file || null;
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          uploadedImageBase64 = evt.target.result;
+          document.getElementById("img-preview").src = uploadedImageBase64;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function handleUrlPreview(url) {
+      if (url && url.startsWith("http")) {
+        selectedImageFile = null;
+        uploadedImageBase64 = url;
+        document.getElementById("img-preview").src = url;
+      }
+    }
+
+    async function uploadProductImageIfPossible(productId) {
+      if (!selectedImageFile || !window.supabaseClient) {
+        return uploadedImageBase64;
+      }
+      try {
+        const ext = (selectedImageFile.name.split(".").pop() || "png").replace(/[^a-zA-Z0-9]/g, "");
+        const filePath = `${productId}.${ext}`;
+        const { error } = await window.supabaseClient.storage
+          .from("product-images")
+          .upload(filePath, selectedImageFile, { upsert: true });
+        if (error) {
+          console.warn("Storage upload skipped, using inline preview:", error.message);
+          return uploadedImageBase64;
+        }
+        const { data } = window.supabaseClient.storage.from("product-images").getPublicUrl(filePath);
+        return (data && data.publicUrl) ? data.publicUrl : uploadedImageBase64;
+      } catch (_err) {
+        return uploadedImageBase64;
+      }
+    }
+
+    // Add New Product (Supabase first, localStorage fallback)
+    async function handleAddNewProduct(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("new-prod-name").value.trim();
+      const category = document.getElementById("new-prod-category").value;
+      const capacity = document.getElementById("new-prod-capacity").value.trim();
+      const badge = document.getElementById("new-prod-badge").value.trim() || "Catalog Item";
+      const overview = document.getElementById("new-prod-overview").value.trim();
+
+      const pressure = document.getElementById("new-prod-pressure").value.trim() || "Standard Pressure";
+      const recovery = document.getElementById("new-prod-recovery").value.trim() || "High Efficiency";
+      const material = document.getElementById("new-prod-material").value.trim() || "SS 304 / FRP";
+      const control = document.getElementById("new-prod-control").value.trim() || "PLC Automatic";
+      const power = document.getElementById("new-prod-power").value.trim() || "415V / 3 Phase / 50 Hz";
+      const apps = document.getElementById("new-prod-apps").value.trim() || "Industrial & Commercial";
+
+      const featuresRaw = document.getElementById("new-prod-features").value.trim();
+      const features = featuresRaw ? featuresRaw.split("\n").map(s => s.trim()).filter(Boolean) : [
+        "Engineered with premium industrial components",
+        "High operational reliability and low maintenance",
+        "Fully tested and calibrated before dispatch"
+      ];
+
+      const benefitsRaw = document.getElementById("new-prod-benefits").value.trim();
+      const benefits = benefitsRaw ? benefitsRaw.split("\n").map(s => s.trim()).filter(Boolean) : [
+        "Consistent performance & high output quality",
+        "Cost-effective and energy efficient"
+      ];
+
+      const productId = "custom-prod-" + Date.now();
+      const imageUrl = await uploadProductImageIfPossible(productId);
+
+      const newProductObj = {
+        id: productId,
+        name: name,
+        category: category,
+        capacity: capacity,
+        badge: badge,
+        overview: overview,
+        image: imageUrl,
+        operatingPressure: pressure,
+        recovery: recovery,
+        material: material,
+        controlPanel: control,
+        power: power,
+        applications: apps,
+        features: features,
+        benefits: benefits,
+        isCustom: true
+      };
+
+      let savedToSupabase = false;
+      if (window.supabaseClient) {
+        try {
+          const { error } = await window.supabaseClient.from("products").insert({
+            id: productId,
+            name: name,
+            category: category,
+            capacity: capacity,
+            badge: badge,
+            overview: overview,
+            image: imageUrl,
+            operating_pressure: pressure,
+            recovery: recovery,
+            material: material,
+            control_panel: control,
+            power: power,
+            applications: apps,
+            features: features,
+            benefits: benefits
+          });
+          if (!error) {
+            savedToSupabase = true;
+          } else {
+            console.warn("Supabase product insert failed, saving locally:", error.message);
+          }
+        } catch (err) {
+          console.warn("Supabase product insert error:", err);
+        }
+      }
+
+      if (!savedToSupabase) {
+        const customProducts = JSON.parse(localStorage.getItem("kpt_custom_products") || "[]");
+        customProducts.unshift(newProductObj);
+        localStorage.setItem("kpt_custom_products", JSON.stringify(customProducts));
+      }
+
+      alert(`Product "${name}" has been successfully saved and published!`);
+      document.getElementById("admin-add-product-form").reset();
+      document.getElementById("img-preview").src = "images/hero_water_plant.png";
+      uploadedImageBase64 = "images/hero_water_plant.png";
+      selectedImageFile = null;
+
+      await renderAdminProductList();
+    }
+
+    // Render Admin Product List
+    async function renderAdminProductList() {
+      const container = document.getElementById("admin-products-list");
+      if (!container) return;
+
+      if (typeof syncProductsFromSupabase === "function") {
+        await syncProductsFromSupabase();
+      }
+
+      const allProducts = typeof getAllProducts === "function" ? getAllProducts() : productsData;
+
+      document.getElementById("stat-products-count").innerText = allProducts.length;
+      container.innerHTML = "";
+
+      allProducts.forEach(p => {
+        const safeId = escapeHtml(p.id);
+        const safeName = escapeHtml(p.name);
+        const safeCategory = escapeHtml(p.category);
+        const safeOverview = escapeHtml(p.overview);
+        const safeCapacity = escapeHtml(p.capacity);
+        const safeImage = escapeHtml(p.image);
+
+        const item = document.createElement("div");
+        item.className = "p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-3";
+
+        item.innerHTML = `
+          <div>
+            <div class="h-32 bg-white rounded-xl border border-slate-200 flex items-center justify-center p-2 mb-2 overflow-hidden">
+              <img src="${safeImage}" alt="${safeName}" class="max-h-full max-w-full object-contain" />
+            </div>
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-[10px] font-bold text-[#0066cc] uppercase">${safeCategory}</span>
+              ${p.isCustom ? '<span class="px-2 py-0.5 bg-green-100 text-green-800 text-[10px] font-black rounded">Custom Added</span>' : '<span class="text-[10px] text-slate-400 font-bold">Standard Catalog</span>'}
+            </div>
+            <h4 class="font-bold text-sm text-[#0f2b5c] line-clamp-1">${safeName}</h4>
+            <p class="text-[11px] text-slate-600 line-clamp-2 mt-1">${safeOverview}</p>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-xs">
+            <span class="font-bold text-slate-900">${safeCapacity}</span>
+            ${p.isCustom ? `<button type="button" data-delete-product="${safeId}" class="text-red-600 hover:underline font-bold text-[11px]">Delete</button>` : '<span class="text-slate-400 text-[10px]">Permanent</span>'}
+          </div>
+        `;
+
+        const delBtn = item.querySelector("[data-delete-product]");
+        if (delBtn) {
+          delBtn.addEventListener("click", () => deleteCustomProduct(p.id));
+        }
+
+        container.appendChild(item);
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // Delete a Custom Product
+    async function deleteCustomProduct(id) {
+      if (!confirm("Are you sure you want to delete this custom product?")) return;
+
+      if (window.supabaseClient) {
+        try {
+          await window.supabaseClient.from("products").delete().eq("id", id);
+        } catch (_err) {}
+      }
+
+      let customProducts = JSON.parse(localStorage.getItem("kpt_custom_products") || "[]");
+      customProducts = customProducts.filter(p => p.id !== id);
+      localStorage.setItem("kpt_custom_products", JSON.stringify(customProducts));
+
+      await renderAdminProductList();
+    }
+
+    // Reset Custom Products
+    async function resetToFactoryCatalog() {
+      if (!confirm("Reset to default 8 standard catalog systems?")) return;
+
+      if (window.supabaseClient) {
+        try {
+          await window.supabaseClient.from("products").delete().neq("id", "");
+        } catch (_err) {}
+      }
+      localStorage.removeItem("kpt_custom_products");
+      await renderAdminProductList();
+    }
+
+    // Render Inquiries Inbox (Supabase + local fallback)
+    async function renderInquiriesInbox() {
+      const container = document.getElementById("inquiries-container");
+      let inquiries = [];
+
+      if (window.supabaseClient) {
+        try {
+          const { data, error } = await window.supabaseClient
+            .from("inquiries")
+            .select("*")
+            .order("created_at", { ascending: false });
+          if (!error && Array.isArray(data)) {
+            inquiries = data.map(row => ({
+              id: row.id,
+              refId: row.ref_id,
+              name: row.name,
+              phone: row.phone,
+              email: row.email,
+              location: row.location,
+              product: row.product,
+              capacity: row.capacity,
+              message: row.message,
+              timestamp: row.created_at
+            }));
+          }
+        } catch (_err) {}
+      }
+
+      if (inquiries.length === 0) {
+        inquiries = JSON.parse(localStorage.getItem("kpt_customer_inquiries") || "[]");
+      }
+
+      document.getElementById("stat-inquiries-count").innerText = inquiries.length;
+      const counter = document.getElementById("inquiry-badge-counter");
+      if (inquiries.length > 0) {
+        counter.innerText = inquiries.length;
+        counter.classList.remove("hidden");
+      } else {
+        counter.innerText = "0";
+        counter.classList.add("hidden");
+      }
+
+      if (inquiries.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 text-center bg-slate-50 rounded-2xl border border-slate-200 text-slate-400 text-xs">
+            <i data-lucide="mail-open" class="w-8 h-8 mx-auto mb-2 text-slate-300"></i>
+            <p>No customer requirements submitted yet.</p>
+            <p class="text-[10px] mt-1">Queries submitted via contact forms will appear here in real-time.</p>
+          </div>
+        `;
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = "";
+
+      inquiries.forEach((inq, idx) => {
+        const item = document.createElement("div");
+        item.className = "p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3";
+
+        const replyMsg = `Hello ${inq.name || "Client"},\nThank you for inquiring about ${inq.product || "Water Treatment Systems"} with Karthikeya Packaging Technologies. This is Mr. A. Srinivasu following up on your request.`;
+        const digitsPhone = String(inq.phone || "").replace(/[^0-9]/g, "");
+        const waLink = `https://api.whatsapp.com/send?phone=${encodeURIComponent(digitsPhone)}&text=${encodeURIComponent(replyMsg)}`;
+
+        item.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-[#0066cc] font-mono text-[11px] font-bold">
+                ${escapeHtml(inq.refId || "INQ-" + (idx + 1))}
+              </span>
+              <h4 class="font-bold text-sm text-[#0f2b5c]">${escapeHtml(inq.name)}</h4>
+              <span class="text-[11px] text-slate-400">• ${escapeHtml(inq.location || "India")}</span>
+            </div>
+            <span class="text-[10px] text-slate-400 font-medium">${escapeHtml(new Date(inq.timestamp).toLocaleString())}</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div><span class="text-slate-500">Selected System:</span> <strong class="text-[#0f2b5c] block">${escapeHtml(inq.product)}</strong></div>
+            <div><span class="text-slate-500">Target Capacity:</span> <strong class="text-slate-900 block">${escapeHtml(inq.capacity || "Standard")}</strong></div>
+            <div><span class="text-slate-500">Contact Details:</span> <strong class="text-slate-900 block">${escapeHtml(inq.phone)} (${escapeHtml(inq.email || "No email")})</strong></div>
+          </div>
+
+          ${inq.message ? `<div class="p-2.5 bg-white rounded-lg border border-slate-200 text-slate-700 text-xs italic">"${escapeHtml(inq.message)}"</div>` : ""}
+
+          <div class="flex items-center gap-2 pt-1">
+            <a href="${waLink}" target="_blank" rel="noopener" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+              <span>Reply on WhatsApp</span>
+            </a>
+            <a href="tel:${escapeHtml(inq.phone)}" class="px-4 py-2 bg-white text-[#0f2b5c] hover:bg-slate-100 border border-slate-300 rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors">
+              <i data-lucide="phone" class="w-3.5 h-3.5 text-[#0066cc]"></i>
+              <span>Call Client</span>
+            </a>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    async function clearInquiriesHistory() {
+      if (!confirm("Clear all customer inquiries from the inbox?")) return;
+
+      if (window.supabaseClient) {
+        try {
+          await window.supabaseClient.from("inquiries").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+        } catch (_err) {}
+      }
+      localStorage.removeItem("kpt_customer_inquiries");
+      await renderInquiriesInbox();
+    }
+
+    async function handleAdminLogout() {
+      if (window.KPTAuth && typeof window.KPTAuth.signOut === "function") {
+        await window.KPTAuth.signOut();
+      } else {
+        localStorage.removeItem("kpt_current_user");
+      }
+      window.location.href = "login.html";
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const ok = await verifyAdminSession();
+      if (!ok) return;
+      await renderAdminProductList();
+      await renderInquiriesInbox();
+    });
+  </script>
+</body>
+</html>
