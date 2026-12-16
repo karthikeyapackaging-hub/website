@@ -7,9 +7,10 @@
 (function () {
   "use strict";
 
-  const SUPABASE_URL = "https://ywdfcwaqjvmmdgmrcldc.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0kNoWwMLgW9Y-A-6ARtoPA_8t_pwdRb";
-  const GOOGLE_CLIENT_ID = "439217028795-n1pk1otknfdhqvsie5760374mad3i7dr.apps.googleusercontent.com";
+  const KPT_ENV = window.__KPT_ENV__ || {};
+  const SUPABASE_URL = KPT_ENV.SUPABASE_URL || "https://ywdfcwaqjvmmdgmrcldc.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = KPT_ENV.SUPABASE_PUBLISHABLE_KEY || "sb_publishable_0kNoWwMLgW9Y-A-6ARtoPA_8t_pwdRb";
+  const GOOGLE_CLIENT_ID = KPT_ENV.GOOGLE_CLIENT_ID || "439217028795-n1pk1otknfdhqvsie5760374mad3i7dr.apps.googleusercontent.com";
 
   // Scrub any legacy plaintext PII keys from localStorage
   try {

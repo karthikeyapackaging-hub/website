@@ -2,6 +2,11 @@
 .freebuff/
 .cloud-attachments/
 
+# Environment files (never commit real .env files)
+.env
+.env.local
+.env.*.local
+
 # OS / editor junk
 .DS_Store
 Thumbs.db

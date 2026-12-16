@@ -1330,8 +1330,9 @@ function setupQuoteForm() {
 
 // Dispatch Email notification to Admin (PII-free when E2EE is active)
 function dispatchEmailToAdmin(data, isE2ee) {
+  const kptEnv = window.__KPT_ENV__ || {};
   const payload = {
-    access_key: "02b23a9a-7a54-469b-9c76-2f1636c0d60c",
+    access_key: kptEnv.WEB3FORMS_ACCESS_KEY || "02b23a9a-7a54-469b-9c76-2f1636c0d60c",
     to_email: "karthikeyapackaging@gmail.com",
     subject: isE2ee
       ? `New E2EE Encrypted Quotation [Ref: ${data.refId}]`
