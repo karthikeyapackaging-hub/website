@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body class="kpt-dark-bg bg-white text-slate-900 font-sans antialiased selection:bg-[#0066cc] selection:text-white">
 
@@ -137,11 +137,11 @@
 
       <!-- Interactive Client Search & Sector Filter -->
       <div class="mb-6 bg-white rounded-2xl p-4 border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div class="flex flex-wrap gap-2" id="clients-filter-bar">
-          <button type="button" class="filter-pill active px-3.5 py-1.5 rounded-full text-xs font-bold" data-sector="all">All (24)</button>
-          <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold" data-sector="seafood">Seafood &amp; Marine</button>
-          <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold" data-sector="agro">Agro, Biotech &amp; Pharma</button>
-          <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold" data-sector="infra">Hospitality &amp; Infra</button>
+        <div class="flex flex-nowrap sm:flex-wrap overflow-x-auto pb-1 sm:pb-0 gap-2" id="clients-filter-bar">
+          <button type="button" class="filter-pill flex-shrink-0 active px-3.5 py-1.5 rounded-full text-xs font-bold" data-sector="all">All (24)</button>
+          <button type="button" class="filter-pill flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold" data-sector="seafood">Seafood &amp; Marine</button>
+          <button type="button" class="filter-pill flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold" data-sector="agro">Agro, Biotech &amp; Pharma</button>
+          <button type="button" class="filter-pill flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold" data-sector="infra">Hospitality &amp; Infra</button>
         </div>
         <div class="flex items-center gap-3">
           <span id="clients-match-count" class="text-[11px] font-bold text-slate-500 whitespace-nowrap">24 shown</span>
@@ -639,7 +639,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-client.js?v=2"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
   <script>
     (function () {
       const grid = document.getElementById("clients-cards-grid");

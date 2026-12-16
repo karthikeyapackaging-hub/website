@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body class="kpt-dark-bg bg-white text-slate-900 font-sans antialiased selection:bg-[#0066cc] selection:text-white">
 
@@ -212,11 +212,11 @@
             <!-- Quick-Fill Plant Presets -->
             <div class="space-y-1.5">
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block">Quick-fill common requirement:</span>
-              <div class="flex flex-wrap gap-2" id="quote-presets-bar">
-                <button type="button" class="filter-pill px-3 py-1.5 rounded-full text-[11px] font-bold" data-preset-product="Reverse Osmosis (RO) Plants" data-preset-cap="5,000 LPH" data-preset-msg="Borewell feed water (~1800 ppm TDS). Need automated RO skid with SS/FRP piping.">5,000 LPH Borewell RO</button>
-                <button type="button" class="filter-pill px-3 py-1.5 rounded-full text-[11px] font-bold" data-preset-product="Industrial & Commercial Water Softeners" data-preset-cap="10 m³/hr" data-preset-msg="Boiler / cooling tower make-up water. Inlet hardness ~450 ppm; need <10 ppm outlet.">10 m³/hr Boiler Softener</button>
-                <button type="button" class="filter-pill px-3 py-1.5 rounded-full text-[11px] font-bold" data-preset-product="Demineralization (DM) Plants" data-preset-cap="2,000 LPH" data-preset-msg="High purity process / boiler loop needing <0.1 uS/cm conductivity with Mixed Bed polisher.">2,000 LPH DM + MB</button>
-                <button type="button" class="filter-pill px-3 py-1.5 rounded-full text-[11px] font-bold" data-preset-product="Complete Mineral Water Plants & Turnkey Bottling Lines" data-preset-cap="100 BPM Bottling Line" data-preset-msg="Turnkey BIS IS:14543 packaged drinking water plant with RO, UV, Ozone & 3-in-1 monoblock.">100 BPM Mineral Water</button>
+              <div class="flex flex-nowrap sm:flex-wrap overflow-x-auto pb-1 sm:pb-0 gap-2" id="quote-presets-bar">
+                <button type="button" class="filter-pill flex-shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold" data-preset-product="Reverse Osmosis (RO) Plants" data-preset-cap="5,000 LPH" data-preset-msg="Borewell feed water (~1800 ppm TDS). Need automated RO skid with SS/FRP piping.">5,000 LPH Borewell RO</button>
+                <button type="button" class="filter-pill flex-shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold" data-preset-product="Industrial & Commercial Water Softeners" data-preset-cap="10 m³/hr" data-preset-msg="Boiler / cooling tower make-up water. Inlet hardness ~450 ppm; need <10 ppm outlet.">10 m³/hr Boiler Softener</button>
+                <button type="button" class="filter-pill flex-shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold" data-preset-product="Demineralization (DM) Plants" data-preset-cap="2,000 LPH" data-preset-msg="High purity process / boiler loop needing <0.1 uS/cm conductivity with Mixed Bed polisher.">2,000 LPH DM + MB</button>
+                <button type="button" class="filter-pill flex-shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold" data-preset-product="Complete Mineral Water Plants & Turnkey Bottling Lines" data-preset-cap="100 BPM Bottling Line" data-preset-msg="Turnkey BIS IS:14543 packaged drinking water plant with RO, UV, Ozone & 3-in-1 monoblock.">100 BPM Mineral Water</button>
               </div>
             </div>
 
@@ -330,7 +330,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-client.js?v=2"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
   <script>
     (function () {
       const bar = document.getElementById("quote-presets-bar");

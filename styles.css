@@ -486,6 +486,7 @@ body {
   margin-bottom: 0.15rem;
   overflow-x: auto;
   overflow-y: hidden;
+  scroll-snap-type: x proximity;
   scrollbar-width: none;
   -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
@@ -497,8 +498,9 @@ body {
 
 .kpt-tabbar--mobile .kpt-tab {
   flex: 0 0 auto;
-  padding: 0.52rem 0.8rem;
-  font-size: 0.75rem;
+  scroll-snap-align: center;
+  padding: 0.5rem 0.76rem;
+  font-size: 0.74rem;
 }
 
 /* Auth pill colours inside the header */
@@ -509,17 +511,38 @@ body {
 
 /* ==========================================================================
    PAMPHLET-INSPIRED PURE WATER & LEAF DAYLIGHT BACKGROUND
-   Applies to pages with .kpt-dark-bg on <body>. Brochure and admin stay plain.
+   Uses a fixed pseudo-element on body.kpt-dark-bg so mobile browsers
+   (iOS Safari / Android Chrome) render smoothly without fixed-bg zoom bugs.
+   Brochure and admin stay plain.
    ========================================================================== */
 html {
-  background:
-    linear-gradient(180deg, rgba(246, 251, 255, 0.56) 0%, rgba(235, 247, 255, 0.42) 55%, rgba(224, 242, 254, 0.62) 100%),
-    url("images/bg_pure_water_hero.jpg") center bottom / cover no-repeat fixed,
-    linear-gradient(180deg, #f3faff 0%, #d8effc 100%) fixed;
+  background: linear-gradient(180deg, #f3faff 0%, #d8effc 100%);
+  overflow-x: hidden;
 }
 
 body.kpt-dark-bg {
+  position: relative;
   background: transparent !important;
+}
+
+body.kpt-dark-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(246, 251, 255, 0.56) 0%, rgba(235, 247, 255, 0.42) 55%, rgba(224, 242, 254, 0.62) 100%),
+    url("images/bg_pure_water_hero.jpg") center bottom / cover no-repeat;
+  transform: translateZ(0);
+}
+
+@media (max-width: 767px) {
+  body.kpt-dark-bg::before {
+    background:
+      linear-gradient(180deg, rgba(246, 251, 255, 0.66) 0%, rgba(235, 247, 255, 0.52) 55%, rgba(224, 242, 254, 0.7) 100%),
+      url("images/bg_pure_water_hero.jpg") 72% bottom / cover no-repeat;
+  }
 }
 
 body.kpt-dark-bg section,
@@ -1448,6 +1471,9 @@ a.kpt-on-water {
 /* Interactive modal tabs & process steps */
 .kpt-modal-tabs {
   display: inline-flex;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
   gap: 0.25rem;
   padding: 0.25rem;
   border-radius: 0.85rem;
@@ -1455,8 +1481,14 @@ a.kpt-on-water {
   border: 1px solid #e2e8f0;
 }
 
+.kpt-modal-tabs::-webkit-scrollbar {
+  display: none;
+}
+
 .kpt-modal-tab {
-  padding: 0.45rem 0.85rem;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 0.48rem 0.85rem;
   border-radius: 0.65rem;
   font-size: 0.72rem;
   font-weight: 800;
@@ -1525,12 +1557,6 @@ a.kpt-on-water {
   pointer-events: auto;
 }
 
-@media (max-width: 1023px) {
-  .kpt-compare-bar {
-    bottom: 4.8rem;
-  }
-}
-
 /* Back to top floating button */
 .kpt-back-top {
   position: fixed;
@@ -1565,13 +1591,6 @@ a.kpt-on-water {
   transform: translateY(-2px);
 }
 
-@media (max-width: 1023px) {
-  .kpt-back-top {
-    bottom: 4.85rem;
-    right: 0.9rem;
-  }
-}
-
 /* Toast notifications */
 .kpt-toast {
   position: fixed;
@@ -1591,6 +1610,34 @@ a.kpt-on-water {
   align-items: center;
   gap: 0.55rem;
   animation: popupIn 0.25s ease forwards;
+}
+
+@media (max-width: 1023px) {
+  .kpt-compare-bar {
+    bottom: calc(4.85rem + env(safe-area-inset-bottom));
+  }
+  .kpt-back-top {
+    bottom: calc(4.9rem + env(safe-area-inset-bottom));
+    right: 0.9rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .kpt-range::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+  }
+  .kpt-range::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+  }
+  .kpt-toast {
+    left: 1rem;
+    right: 1rem;
+    max-width: none;
+    top: auto;
+    bottom: calc(5.2rem + env(safe-area-inset-bottom));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

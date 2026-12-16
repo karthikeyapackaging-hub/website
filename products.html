@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body class="kpt-dark-bg bg-white text-slate-900 font-sans antialiased selection:bg-[#0066cc] selection:text-white">
 
@@ -135,20 +135,20 @@
       </div>
 
       <!-- Interactive Category Filter Pills -->
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
-        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter catalog products">
-          <button type="button" class="filter-pill active px-4 py-2 rounded-full text-xs font-bold" data-filter="all">All Systems</button>
-          <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs font-bold" data-filter="water-treatment-plants">Water Treatment Plants</button>
-          <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs font-bold" data-filter="ion-exchange-plant">Ion Exchange (DM)</button>
-          <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs font-bold" data-filter="reverse-osmosis-ro-plants">RO Plants</button>
-          <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs font-bold" data-filter="water-softeners">Softeners</button>
-          <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs font-bold" data-filter="mineral-water-plants">Mineral Water</button>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
+        <div class="flex flex-nowrap sm:flex-wrap overflow-x-auto pb-1 sm:pb-0 gap-2" role="group" aria-label="Filter catalog products">
+          <button type="button" class="filter-pill flex-shrink-0 active px-4 py-2 rounded-full text-xs font-bold" data-filter="all">All Systems</button>
+          <button type="button" class="filter-pill flex-shrink-0 px-4 py-2 rounded-full text-xs font-bold" data-filter="water-treatment-plants">Water Treatment Plants</button>
+          <button type="button" class="filter-pill flex-shrink-0 px-4 py-2 rounded-full text-xs font-bold" data-filter="ion-exchange-plant">Ion Exchange (DM)</button>
+          <button type="button" class="filter-pill flex-shrink-0 px-4 py-2 rounded-full text-xs font-bold" data-filter="reverse-osmosis-ro-plants">RO Plants</button>
+          <button type="button" class="filter-pill flex-shrink-0 px-4 py-2 rounded-full text-xs font-bold" data-filter="water-softeners">Softeners</button>
+          <button type="button" class="filter-pill flex-shrink-0 px-4 py-2 rounded-full text-xs font-bold" data-filter="mineral-water-plants">Mineral Water</button>
         </div>
-        <span id="products-count-label" class="text-xs font-bold text-slate-500">Showing all systems</span>
+        <span id="products-count-label" class="text-xs font-bold text-slate-500 flex-shrink-0">Showing all systems</span>
       </div>
 
       <div id="products-page-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <!-- Rendered dynamically by app.js?v=7 -->
+        <!-- Rendered dynamically by app.js?v=8 -->
       </div>
 
     </div>
@@ -321,21 +321,21 @@
   </section>
 
   <!-- TECHNICAL SPECIFICATION MODAL -->
-  <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 modal-hidden">
+  <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 modal-hidden">
     <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm modal-overlay"></div>
-    <div class="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white border-2 border-[#0f2b5c] rounded-3xl p-6 sm:p-8 shadow-2xl modal-box">
-      <button id="modal-close-btn" class="absolute top-6 right-6 p-2 rounded-full bg-slate-100 text-slate-600 hover:text-[#0066cc] transition-colors">
+    <div class="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white border-2 border-[#0f2b5c] rounded-3xl p-4 sm:p-8 shadow-2xl modal-box">
+      <button id="modal-close-btn" class="absolute top-4 right-4 sm:top-6 sm:right-6 p-2 rounded-full bg-slate-100 text-slate-600 hover:text-[#0066cc] transition-colors">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
       <div class="mb-4 pr-8">
         <span id="modal-badge" class="badge-blue px-2.5 py-0.5 rounded text-xs font-bold">Category</span>
         <span id="modal-price" class="text-xs px-2.5 py-0.5 rounded bg-[#0f2b5c] text-white font-bold ml-2">Capacity</span>
-        <h3 id="modal-title" class="text-2xl font-black text-[#0f2b5c] mt-2">Machine Specification Sheet</h3>
+        <h3 id="modal-title" class="text-xl sm:text-2xl font-black text-[#0f2b5c] mt-2">Machine Specification Sheet</h3>
       </div>
 
-      <div class="space-y-5 text-xs">
-        <div class="h-64 rounded-xl overflow-hidden bg-slate-50 border border-slate-200 flex items-center justify-center p-4">
+      <div class="space-y-4 sm:space-y-5 text-xs">
+        <div class="h-48 sm:h-64 rounded-xl overflow-hidden bg-slate-50 border border-slate-200 flex items-center justify-center p-3 sm:p-4">
           <img id="modal-image" src="" alt="Equipment Illustration" class="max-h-full max-w-full object-contain" />
         </div>
 
@@ -421,6 +421,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-client.js?v=2"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

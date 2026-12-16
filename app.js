@@ -816,7 +816,32 @@ function openCompareModal() {
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <div class="overflow-x-auto">
+      <!-- Mobile Stacked Comparison Cards -->
+      <div class="md:hidden space-y-4">
+        ${items.map(p => `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+            <div class="flex items-center gap-3 border-b border-slate-200 pb-3">
+              <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" class="h-14 w-14 object-contain rounded-xl bg-white p-1 border border-slate-200 flex-shrink-0" />
+              <div class="min-w-0">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[#0066cc] block">${escapeHtml(p.badge || "System")}</span>
+                <h4 class="font-black text-sm text-[#0f2b5c] leading-snug">${escapeHtml(p.name)}</h4>
+              </div>
+            </div>
+            <div class="space-y-2 text-xs">
+              ${rows.map(r => `
+                <div class="flex justify-between gap-3 border-b border-slate-200/70 pb-1.5">
+                  <span class="text-slate-500 font-semibold">${escapeHtml(r.label)}</span>
+                  <span class="text-slate-900 font-bold text-right">${escapeHtml(r.get(p))}</span>
+                </div>
+              `).join("")}
+            </div>
+            <button type="button" data-compare-quote="${escapeHtml(p.id)}" class="w-full py-2.5 rounded-xl text-xs font-bold text-white btn-primary-blue">Get Quote for This System →</button>
+          </div>
+        `).join("")}
+      </div>
+
+      <!-- Desktop Side-by-Side Table -->
+      <div class="hidden md:block overflow-x-auto">
         <table class="w-full text-xs border-collapse">
           <thead>
             <tr class="border-b-2 border-slate-200">
@@ -1386,32 +1411,99 @@ function setupNavUserState() {
   const user = JSON.parse(localStorage.getItem("kpt_current_user") || "null");
   const authContainer = document.getElementById("nav-auth-container");
 
-  if (!authContainer) return;
+  if (authContainer) {
+    if (user && user.role === "admin") {
+      authContainer.innerHTML = `
+        <a href="admin.html" class="px-3 py-2 rounded-xl bg-white/90 hover:bg-white border border-blue-200 text-[#0f2b5c] text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm whitespace-nowrap">
+          <i data-lucide="shield" class="w-3.5 h-3.5 text-[#0066cc]"></i>
+          <span>Admin Panel</span>
+        </a>
+        <button onclick="handleLogout()" class="px-2.5 py-1.5 rounded-lg bg-white/80 hover:bg-white border border-blue-200/80 text-xs text-[#0f2b5c] hover:text-red-600 font-bold whitespace-nowrap transition-colors">Logout</button>
+      `;
+    } else if (user && (user.role === "customer" || user.role === "public")) {
+      const firstName = escapeHtml(String(user.name || "Client").split(" ")[0]);
+      authContainer.innerHTML = `
+        <a href="login.html#my-quotes" class="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white border border-blue-200 text-xs font-bold text-[#0f2b5c] flex items-center gap-1.5 whitespace-nowrap transition-colors shadow-sm">
+          <i data-lucide="user" class="w-3.5 h-3.5 text-[#0066cc]"></i>
+          <span>Hi, ${firstName}</span>
+        </a>
+        <button onclick="handleLogout()" class="px-2.5 py-1.5 rounded-lg bg-white/80 hover:bg-white border border-blue-200/80 text-xs text-[#0f2b5c] hover:text-red-600 font-bold whitespace-nowrap transition-colors">Logout</button>
+      `;
+    } else {
+      authContainer.innerHTML = `
+        <a href="login.html" class="px-3.5 py-2 rounded-xl bg-white/90 hover:bg-white text-[#0f2b5c] text-xs font-bold flex items-center gap-1.5 transition-colors border border-blue-200/80 shadow-sm whitespace-nowrap">
+          <i data-lucide="user" class="w-3.5 h-3.5 text-[#0066cc]"></i>
+          <span>Login</span>
+        </a>
+      `;
+    }
+  }
 
-  if (user && user.role === "admin") {
-    authContainer.innerHTML = `
-      <a href="admin.html" class="px-3 py-2 rounded-xl bg-white/90 hover:bg-white border border-blue-200 text-[#0f2b5c] text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm whitespace-nowrap">
-        <i data-lucide="shield" class="w-3.5 h-3.5 text-[#0066cc]"></i>
-        <span>Admin Panel</span>
-      </a>
-      <button onclick="handleLogout()" class="px-2.5 py-1.5 rounded-lg bg-white/80 hover:bg-white border border-blue-200/80 text-xs text-[#0f2b5c] hover:text-red-600 font-bold whitespace-nowrap transition-colors">Logout</button>
+  // Compact mobile header auth pill (visible on < 640px where desktop actions hide)
+  const menuBtn = document.getElementById("mobile-menu-btn");
+  if (menuBtn && menuBtn.parentElement) {
+    let mobilePill = document.getElementById("kpt-mobile-auth-pill");
+    if (!mobilePill) {
+      mobilePill = document.createElement("div");
+      mobilePill.id = "kpt-mobile-auth-pill";
+      mobilePill.className = "sm:hidden flex items-center gap-1.5 ml-auto";
+      menuBtn.parentElement.insertBefore(mobilePill, menuBtn);
+    }
+
+    if (user && user.role === "admin") {
+      mobilePill.innerHTML = `
+        <a href="admin.html" class="px-2.5 py-1.5 rounded-xl bg-white/90 border border-blue-200 text-[#0f2b5c] text-[11px] font-bold flex items-center gap-1 shadow-sm">
+          <i data-lucide="shield" class="w-3.5 h-3.5 text-[#0066cc]"></i>
+          <span>Admin</span>
+        </a>
+      `;
+    } else if (user && (user.role === "customer" || user.role === "public")) {
+      const firstName = escapeHtml(String(user.name || "Client").split(" ")[0]);
+      mobilePill.innerHTML = `
+        <a href="login.html#my-quotes" class="px-2.5 py-1.5 rounded-xl bg-white/90 border border-blue-200 text-[#0f2b5c] text-[11px] font-bold flex items-center gap-1 shadow-sm max-w-[110px] truncate">
+          <i data-lucide="user" class="w-3.5 h-3.5 text-[#0066cc] flex-shrink-0"></i>
+          <span class="truncate">${firstName}</span>
+        </a>
+      `;
+    } else {
+      mobilePill.innerHTML = `
+        <a href="login.html" class="px-2.5 py-1.5 rounded-xl bg-white/90 border border-blue-200 text-[#0f2b5c] text-[11px] font-bold flex items-center gap-1 shadow-sm">
+          <i data-lucide="user" class="w-3.5 h-3.5 text-[#0066cc]"></i>
+          <span>Login</span>
+        </a>
+      `;
+    }
+  }
+
+  // Sync mobile drawer sheet links with full auth & page shortcuts
+  const mobileSheet = document.querySelector("#mobile-menu .kpt-mobile-sheet");
+  if (mobileSheet) {
+    let authHtml = `<a href="login.html"><i data-lucide="user"></i><span>Login / Client Account</span></a>`;
+    if (user && user.role === "admin") {
+      authHtml = `
+        <a href="admin.html"><i data-lucide="shield"></i><span>Admin Control Panel</span></a>
+        <a href="#" data-mobile-logout="true"><i data-lucide="log-out"></i><span>Logout (${escapeHtml(user.email || "Admin")})</span></a>
+      `;
+    } else if (user && (user.role === "customer" || user.role === "public")) {
+      authHtml = `
+        <a href="login.html#my-quotes"><i data-lucide="user"></i><span>My Profile &amp; Quotes (${escapeHtml(String(user.name || "Client").split(" ")[0])})</span></a>
+        <a href="#" data-mobile-logout="true"><i data-lucide="log-out"></i><span>Logout</span></a>
+      `;
+    }
+
+    mobileSheet.innerHTML = `
+      ${authHtml}
+      <a href="products.html"><i data-lucide="layers"></i><span>Full Products Catalog</span></a>
+      <a href="clients.html"><i data-lucide="users"></i><span>24 Major Customers</span></a>
+      <a href="brochure.html"><i data-lucide="file-text"></i><span>Company Profile (19 Pages)</span></a>
+      <a href="tel:+919652221993"><i data-lucide="phone-call"></i><span>Call +91 96522 21993</span></a>
+      <a href="contact.html#inquiry" class="kpt-sheet-primary"><i data-lucide="send"></i><span>Get a Quote</span></a>
     `;
-  } else if (user && (user.role === "customer" || user.role === "public")) {
-    const firstName = escapeHtml(String(user.name || "Client").split(" ")[0]);
-    authContainer.innerHTML = `
-      <a href="login.html#my-quotes" class="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white border border-blue-200 text-xs font-bold text-[#0f2b5c] flex items-center gap-1.5 whitespace-nowrap transition-colors shadow-sm">
-        <i data-lucide="user" class="w-3.5 h-3.5 text-[#0066cc]"></i>
-        <span>Hi, ${firstName}</span>
-      </a>
-      <button onclick="handleLogout()" class="px-2.5 py-1.5 rounded-lg bg-white/80 hover:bg-white border border-blue-200/80 text-xs text-[#0f2b5c] hover:text-red-600 font-bold whitespace-nowrap transition-colors">Logout</button>
-    `;
-  } else {
-    authContainer.innerHTML = `
-      <a href="login.html" class="px-3.5 py-2 rounded-xl bg-white/90 hover:bg-white text-[#0f2b5c] text-xs font-bold flex items-center gap-1.5 transition-colors border border-blue-200/80 shadow-sm whitespace-nowrap">
-        <i data-lucide="user" class="w-3.5 h-3.5 text-[#0066cc]"></i>
-        <span>Login</span>
-      </a>
-    `;
+
+    mobileSheet.querySelector('[data-mobile-logout="true"]')?.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.handleLogout();
+    });
   }
 
   if (window.lucide) window.lucide.createIcons();
@@ -1432,9 +1524,27 @@ function setupMobileNav() {
   const mobileMenu = document.getElementById("mobile-menu");
 
   if (toggleBtn && mobileMenu) {
-    toggleBtn.addEventListener("click", () => {
+    const closeMenu = () => {
+      mobileMenu.classList.add("hidden");
+      toggleBtn.setAttribute("aria-expanded", "false");
+    };
+
+    toggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
       mobileMenu.classList.toggle("hidden");
       toggleBtn.setAttribute("aria-expanded", mobileMenu.classList.contains("hidden") ? "false" : "true");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!mobileMenu.classList.contains("hidden") && !mobileMenu.contains(e.target) && !toggleBtn.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !mobileMenu.classList.contains("hidden")) {
+        closeMenu();
+      }
     });
   }
 }
