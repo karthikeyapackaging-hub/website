@@ -254,3 +254,138 @@ create policy "product_images_admin_delete"
   on storage.objects for delete
   to authenticated
   using (bucket_id = 'product-images' and public.is_admin());
+
+-- ==========================================================================
+-- 5. SITE VISITS & LOGIN ACTIVITY LOG
+-- ==========================================================================
+create table if not exists public.site_visits (
+  id uuid primary key default gen_random_uuid(),
+  session_id text not null default '',
+  event_type text not null default 'pageview' check (event_type in ('pageview', 'login')),
+  page_path text not null default '/',
+  referrer text not null default '',
+  device_info text not null default '',
+  user_id uuid references auth.users (id) on delete set null,
+  user_email text not null default '',
+  user_name text not null default '',
+  created_at timestamptz not null default now()
+);
+
+create index if not exists site_visits_created_at_idx
+  on public.site_visits (created_at desc);
+
+alter table public.site_visits enable row level security;
+
+drop policy if exists "site_visits_insert_public" on public.site_visits;
+create policy "site_visits_insert_public"
+  on public.site_visits for insert
+  to anon, authenticated
+  with check (user_id is null or user_id = auth.uid());
+
+drop policy if exists "site_visits_admin_select" on public.site_visits;
+create policy "site_visits_admin_select"
+  on public.site_visits for select
+  to authenticated
+  using (public.is_admin());
+
+drop policy if exists "site_visits_admin_delete" on public.site_visits;
+create policy "site_visits_admin_delete"
+  on public.site_visits for delete
+  to authenticated
+  using (public.is_admin());
+
+revoke all on public.site_visits from anon;
+grant insert on public.site_visits to anon, authenticated;
+grant select, delete on public.site_visits to authenticated;
+
+-- ==========================================================================
+-- 6. COMPLETED & ONGOING PROJECTS (Editable by Admin, Viewable Publicly)
+-- ==========================================================================
+create table if not exists public.projects (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  client_name text not null,
+  location text not null default 'Andhra Pradesh, India',
+  sector text not null default 'Seafood & Marine',
+  system_type text not null default 'Reverse Osmosis (RO) Plant',
+  capacity text not null default '',
+  status text not null default 'Completed' check (status in ('Completed', 'In Progress', 'Commissioning')),
+  completion_date date,
+  description text not null default '',
+  image_url text not null default 'images/expertise_water_plant.png',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+drop trigger if exists projects_set_updated_at on public.projects;
+create trigger projects_set_updated_at
+  before update on public.projects
+  for each row execute function public.set_updated_at();
+
+alter table public.projects enable row level security;
+
+drop policy if exists "projects_select_public" on public.projects;
+create policy "projects_select_public"
+  on public.projects for select
+  to anon, authenticated
+  using (true);
+
+drop policy if exists "projects_admin_insert" on public.projects;
+create policy "projects_admin_insert"
+  on public.projects for insert
+  to authenticated
+  with check (public.is_admin());
+
+drop policy if exists "projects_admin_update" on public.projects;
+create policy "projects_admin_update"
+  on public.projects for update
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+drop policy if exists "projects_admin_delete" on public.projects;
+create policy "projects_admin_delete"
+  on public.projects for delete
+  to authenticated
+  using (public.is_admin());
+
+revoke all on public.projects from anon;
+grant select on public.projects to anon, authenticated;
+grant insert, update, delete on public.projects to authenticated;
+
+-- ==========================================================================
+-- 7. ADMIN SCHEDULE & CALENDAR EVENTS
+-- ==========================================================================
+create table if not exists public.calendar_events (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  event_date date not null,
+  event_time text not null default '',
+  event_type text not null default 'Installation' check (event_type in ('Installation', 'AMC Service', 'Site Visit', 'Quotation Follow-up', 'Commissioning')),
+  client_name text not null default '',
+  location text not null default '',
+  notes text not null default '',
+  status text not null default 'Scheduled' check (status in ('Scheduled', 'Completed', 'Cancelled')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists calendar_events_date_idx
+  on public.calendar_events (event_date asc);
+
+drop trigger if exists calendar_events_set_updated_at on public.calendar_events;
+create trigger calendar_events_set_updated_at
+  before update on public.calendar_events
+  for each row execute function public.set_updated_at();
+
+alter table public.calendar_events enable row level security;
+
+drop policy if exists "calendar_events_admin_all" on public.calendar_events;
+create policy "calendar_events_admin_all"
+  on public.calendar_events for all
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+revoke all on public.calendar_events from anon;
+grant select, insert, update, delete on public.calendar_events to authenticated;

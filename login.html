@@ -53,33 +53,13 @@
           <img src="images/kpt_logo.png" alt="Karthikeya Packaging Technologies logo" class="kpt-logo-blend h-14 w-auto mx-auto object-contain" />
         </a>
         <h1 class="text-2xl font-black text-[#0f2b5c]">Account Portal</h1>
-        <p class="text-xs text-slate-500">Sign in to your account or access the Admin Management Suite.</p>
+        <p class="text-xs text-slate-500">Sign in with Google or your email account to manage quotes and projects.</p>
       </div>
 
       <!-- Status / Feedback Banner -->
       <div id="auth-status-msg" class="hidden kpt-auth-msg" role="alert"></div>
 
-      <!-- Tab Switcher (Public User vs Admin) -->
-      <div id="auth-tab-switcher" class="grid grid-cols-2 p-1 bg-slate-100 rounded-xl text-xs font-bold">
-        <button 
-          id="tab-public-btn" 
-          type="button" 
-          onclick="switchLoginTab('public')"
-          class="py-2.5 rounded-lg transition-all text-[#0f2b5c] bg-white shadow-sm"
-        >
-          Public / Client User
-        </button>
-        <button 
-          id="tab-admin-btn" 
-          type="button" 
-          onclick="switchLoginTab('admin')"
-          class="py-2.5 rounded-lg transition-all text-slate-600 hover:text-[#0f2b5c]"
-        >
-          Admin Portal
-        </button>
-      </div>
-
-      <!-- 1. PUBLIC USER LOGIN FORM -->
+      <!-- UNIFIED LOGIN / ACCOUNT FORM -->
       <div id="public-login-section" class="space-y-4">
         
         <!-- Real Google Identity Services Button (rendered when GOOGLE_CLIENT_ID is set) -->
@@ -178,88 +158,16 @@
             class="w-full py-3.5 rounded-xl font-bold text-white btn-primary-blue text-xs flex items-center justify-center gap-2 shadow-md transition-all mt-2"
           >
             <i data-lucide="log-in" class="w-4 h-4"></i>
-            <span id="pub-submit-label">Sign In to Client Portal</span>
+            <span id="pub-submit-label">Sign In</span>
           </button>
         </form>
 
         <p class="text-[11px] text-slate-500 text-center">
-          Public accounts allow saving RFQs, downloading catalogs, and tracking quotes.
+          Sign in to save RFQs, download catalogs, and track your inquiries.
         </p>
       </div>
 
-      <!-- 2. ADMIN LOGIN FORM (SUPABASE AUTH) -->
-      <div id="admin-login-section" class="space-y-4 hidden">
-        
-        <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 text-xs text-[#0f2b5c] space-y-1">
-          <span class="font-bold flex items-center gap-1.5">
-            <i data-lucide="shield-alert" class="w-4 h-4 text-[#0066cc]"></i>
-            <span>Authorized Management Only</span>
-          </span>
-          <p class="text-[11px] text-slate-600">
-            For Proprietor Mr. A. Srinivasu &amp; authorized staff to manage catalog products and view inquiries.
-          </p>
-        </div>
-
-        <form id="admin-user-form" onsubmit="handleAdminLogin(event)" class="space-y-3 text-xs">
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">Admin Email ID *</label>
-            <div class="relative">
-              <input 
-                type="email" 
-                id="admin-email" 
-                required 
-                value="karthikeyapackaging@gmail.com" 
-                class="kpt-form-input pl-9 font-mono" 
-              />
-              <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
-            </div>
-          </div>
-
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">Password *</label>
-            <div class="relative">
-              <input 
-                type="password" 
-                id="admin-password" 
-                required 
-                placeholder="••••••••" 
-                class="kpt-form-input pl-9 pr-10" 
-              />
-              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
-              <button 
-                type="button" 
-                onclick="togglePasswordVisibility('admin-password')" 
-                class="absolute right-3 top-3 text-slate-400 hover:text-slate-600"
-                aria-label="Show or hide admin password"
-              >
-                <i data-lucide="eye" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-
-          <div id="admin-error-msg" class="hidden p-2.5 rounded-lg bg-red-50 text-red-700 text-[11px] font-bold border border-red-200 flex items-center gap-2">
-            <i data-lucide="alert-circle" class="w-4 h-4 flex-shrink-0"></i>
-            <span id="admin-error-text">Invalid admin credentials.</span>
-          </div>
-
-          <button 
-            type="submit" 
-            id="admin-submit-btn"
-            class="w-full py-3.5 rounded-xl font-bold text-white btn-primary-navy text-xs flex items-center justify-center gap-2 shadow-md transition-all mt-2"
-          >
-            <i data-lucide="key" class="w-4 h-4"></i>
-            <span>Authenticate &amp; Access Admin Dashboard</span>
-          </button>
-        </form>
-
-        <div class="text-[10px] text-center text-slate-400 space-y-0.5">
-          <p>Authenticated securely via Supabase Auth</p>
-          <p>Zero credentials stored in client source code.</p>
-        </div>
-
-      </div>
-
-      <!-- 3. LOGGED-IN CLIENT DASHBOARD (Profile + Submitted RFQs) -->
+      <!-- LOGGED-IN CLIENT DASHBOARD (Profile + Submitted RFQs) -->
       <div id="client-account-section" class="space-y-5 hidden">
         <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 flex items-center justify-between gap-3">
           <div>
@@ -304,7 +212,7 @@
 
   <!-- SUPABASE & AUTH SCRIPT -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-client.js?v=2"></script>
+  <script src="supabase-client.js?v=3"></script>
   <script>
     let authMode = "signin";
 
@@ -321,31 +229,7 @@
       box.classList.remove("hidden");
     }
 
-    // Switch between Public User and Admin tabs
-    function switchLoginTab(tab) {
-      const publicBtn = document.getElementById("tab-public-btn");
-      const adminBtn = document.getElementById("tab-admin-btn");
-      const publicSec = document.getElementById("public-login-section");
-      const adminSec = document.getElementById("admin-login-section");
-
-      showAuthMessage("");
-      document.getElementById("admin-error-msg")?.classList.add("hidden");
-
-      if (tab === "public") {
-        publicBtn.className = "py-2.5 rounded-lg transition-all text-[#0f2b5c] bg-white shadow-sm font-bold";
-        adminBtn.className = "py-2.5 rounded-lg transition-all text-slate-600 hover:text-[#0f2b5c] font-bold";
-        publicSec.classList.remove("hidden");
-        adminSec.classList.add("hidden");
-      } else {
-        adminBtn.className = "py-2.5 rounded-lg transition-all text-[#0f2b5c] bg-white shadow-sm font-bold";
-        publicBtn.className = "py-2.5 rounded-lg transition-all text-slate-600 hover:text-[#0f2b5c] font-bold";
-        adminSec.classList.remove("hidden");
-        publicSec.classList.add("hidden");
-      }
-      if (window.lucide) window.lucide.createIcons();
-    }
-
-    // Switch between Sign In and Create Account for Public Users
+    // Switch between Sign In and Create Account
     function switchAuthMode(mode) {
       authMode = mode;
       const signinBtn = document.getElementById("mode-signin-btn");
@@ -361,13 +245,13 @@
         signinBtn.classList.remove("is-active");
         signupFields.classList.remove("hidden");
         forgotBtn.classList.add("hidden");
-        submitLabel.textContent = "Create Client Account";
+        submitLabel.textContent = "Create Account";
       } else {
         signinBtn.classList.add("is-active");
         signupBtn.classList.remove("is-active");
         signupFields.classList.add("hidden");
         forgotBtn.classList.remove("hidden");
-        submitLabel.textContent = "Sign In to Client Portal";
+        submitLabel.textContent = "Sign In";
       }
     }
 
@@ -409,8 +293,9 @@
           if (error) throw error;
 
           if (data.session) {
-            await window.KPTAuth.getCurrentUser();
-            window.location.href = "index.html";
+            const userSession = await window.KPTAuth.getCurrentUser();
+            if (window.KPTAuth.logVisit) await window.KPTAuth.logVisit("login", userSession);
+            window.location.href = userSession && userSession.role === "admin" ? "admin.html" : "index.html";
           } else {
             showAuthMessage("Account created! Please check your email inbox to confirm your address before signing in.", "success");
           }
@@ -419,6 +304,7 @@
           if (error) throw error;
 
           const userSession = await window.KPTAuth.getCurrentUser();
+          if (window.KPTAuth.logVisit) await window.KPTAuth.logVisit("login", userSession);
           window.location.href = userSession && userSession.role === "admin" ? "admin.html" : "index.html";
         }
       } catch (err) {
@@ -457,6 +343,7 @@
       showAuthMessage("Verifying your Google account...", "info");
       try {
         const userSession = await window.KPTAuth.signInWithGoogleIdToken(response.credential, gisRawNonce);
+        if (window.KPTAuth.logVisit) await window.KPTAuth.logVisit("login", userSession);
         if (userSession && userSession.role === "admin") {
           window.location.href = "admin.html";
         } else {
@@ -533,40 +420,6 @@
       }
     }
 
-    // 3. Handle Admin Login via Supabase Auth + Role Check
-    async function handleAdminLogin(e) {
-      e.preventDefault();
-      if (!window.supabaseClient) return;
-
-      const email = document.getElementById("admin-email").value.trim().toLowerCase();
-      const password = document.getElementById("admin-password").value;
-      const errorBox = document.getElementById("admin-error-msg");
-      const errorText = document.getElementById("admin-error-text");
-      const submitBtn = document.getElementById("admin-submit-btn");
-
-      errorBox.classList.add("hidden");
-      submitBtn.disabled = true;
-
-      try {
-        const { error } = await window.supabaseClient.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-
-        const userSession = await window.KPTAuth.getCurrentUser();
-        if (userSession && userSession.role === "admin") {
-          window.location.href = "admin.html";
-        } else {
-          await window.KPTAuth.signOut();
-          errorText.innerText = "Access denied: this account does not have administrator privileges.";
-          errorBox.classList.remove("hidden");
-        }
-      } catch (err) {
-        errorText.innerText = err.message || "Incorrect administrator credentials. Access denied.";
-        errorBox.classList.remove("hidden");
-      } finally {
-        submitBtn.disabled = false;
-      }
-    }
-
     function escapeHtml(str) {
       return String(str == null ? "" : str)
         .replace(/&/g, "&amp;")
@@ -577,9 +430,7 @@
     }
 
     async function showClientAccountView(user) {
-      document.getElementById("auth-tab-switcher")?.classList.add("hidden");
       document.getElementById("public-login-section")?.classList.add("hidden");
-      document.getElementById("admin-login-section")?.classList.add("hidden");
       document.getElementById("client-account-section")?.classList.remove("hidden");
 
       const emailEl = document.getElementById("client-banner-email");

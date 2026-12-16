@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Portal - Product & Inquiry Management | Karthikeya Packaging Technologies</title>
-  
+  <title>Admin Management Suite | Karthikeya Packaging Technologies</title>
+
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="kpt-logo.png">
-  
-  <meta name="description" content="Official Admin Control Center for Karthikeya Packaging Technologies (KPT). Manage catalog products, upload machinery, and view customer requirement queries.">
+
+  <meta name="description" content="Official Admin Control Center for Karthikeya Packaging Technologies (KPT). Manage visitors, logins, online quotations, completed projects, calendar, and catalog systems.">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -36,259 +36,525 @@
 
   <!-- ADMIN TOP BAR -->
   <header class="bg-[#0a1b3a] text-white py-3 px-4 sm:px-8 border-b-2 border-[#0066cc] sticky top-0 z-50 shadow-md">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-      
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <a href="index.html" class="flex items-center gap-2">
           <img src="images/kpt_logo.png" alt="KPT Logo" class="h-10 w-auto bg-white p-1 rounded" />
         </a>
         <div class="hidden sm:block border-l border-slate-700 pl-3">
-          <span class="text-xs font-black tracking-wider text-sky-400 block uppercase">Admin Control Panel</span>
+          <span class="text-xs font-black tracking-wider text-sky-400 block uppercase">Admin Management Suite</span>
           <span class="text-[11px] text-slate-300">Mr. A. Srinivasu (Proprietor)</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-3 text-xs">
-        <a href="index.html" target="_blank" class="px-3.5 py-1.5 rounded-lg bg-blue-900/80 hover:bg-blue-800 text-sky-200 flex items-center gap-1.5 transition-colors">
+      <div class="flex items-center gap-2.5 text-xs">
+        <a href="index.html" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-blue-900/80 hover:bg-blue-800 text-sky-200 flex items-center gap-1.5 transition-colors">
           <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-          <span>View Live Website</span>
+          <span class="hidden sm:inline">View Live Website</span>
+          <span class="sm:hidden">Site</span>
         </a>
-        <button onclick="handleAdminLogout()" class="px-3.5 py-1.5 rounded-lg bg-red-600/90 hover:bg-red-700 text-white font-bold flex items-center gap-1.5 transition-colors">
+        <button onclick="handleAdminLogout()" class="px-3 py-1.5 rounded-lg bg-red-600/90 hover:bg-red-700 text-white font-bold flex items-center gap-1.5 transition-colors">
           <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
           <span>Logout</span>
         </button>
       </div>
-
     </div>
   </header>
 
   <!-- ADMIN CONTENT WRAPPER -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-8">
-    
-    <!-- DASHBOARD WELCOME & STATS BANNER -->
-    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full space-y-6">
+
+    <!-- DASHBOARD WELCOME & KPI BANNER -->
+    <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-slate-200 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#0066cc] text-xs font-bold mb-2">
           <i data-lucide="shield-check" class="w-4 h-4"></i>
           <span>Authenticated as karthikeyapackaging@gmail.com</span>
         </div>
         <h1 class="text-2xl sm:text-3xl font-black text-[#0f2b5c]">
-          KPT Product & Customer Query Manager
+          KPT Operations &amp; Customer Hub
         </h1>
         <p class="text-xs text-slate-600 mt-1">
-          Add new machinery products with images and technical parameters, or review incoming client requirements sent to your email.
+          Monitor site visitors &amp; client logins, manage online quotations, update completed projects, schedule calendar tasks, and publish catalog systems.
         </p>
       </div>
 
-      <!-- Quick Stats -->
-      <div class="grid grid-cols-2 gap-3 w-full md:w-auto">
-        <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 text-center min-w-[110px]">
-          <span id="stat-products-count" class="text-2xl font-black text-[#0f2b5c] block font-mono">8</span>
-          <span class="text-[10px] font-bold uppercase text-slate-500">Live Products</span>
-        </div>
-        <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 text-center min-w-[110px]">
+      <!-- Quick KPI Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full lg:w-auto">
+        <button type="button" onclick="switchAdminSection('inquiries')" class="p-3.5 rounded-2xl bg-blue-50 hover:bg-blue-100/80 border border-blue-200 text-center transition-colors">
           <span id="stat-inquiries-count" class="text-2xl font-black text-[#0066cc] block font-mono">0</span>
-          <span class="text-[10px] font-bold uppercase text-slate-500">Client Inquiries</span>
+          <span class="text-[10px] font-bold uppercase text-slate-600">Quotations</span>
+        </button>
+        <button type="button" onclick="switchAdminSection('visitors')" class="p-3.5 rounded-2xl bg-sky-50 hover:bg-sky-100/80 border border-sky-200 text-center transition-colors">
+          <span id="stat-visitors-count" class="text-2xl font-black text-[#0f2b5c] block font-mono">0</span>
+          <span class="text-[10px] font-bold uppercase text-slate-600">Logins &amp; Visits</span>
+        </button>
+        <button type="button" onclick="switchAdminSection('projects')" class="p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 text-center transition-colors">
+          <span id="stat-projects-count" class="text-2xl font-black text-emerald-700 block font-mono">0</span>
+          <span class="text-[10px] font-bold uppercase text-slate-600">Projects</span>
+        </button>
+        <button type="button" onclick="switchAdminSection('calendar')" class="p-3.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100/80 border border-indigo-200 text-center transition-colors">
+          <span id="stat-calendar-count" class="text-2xl font-black text-indigo-700 block font-mono">0</span>
+          <span class="text-[10px] font-bold uppercase text-slate-600">Scheduled</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN ADMIN TABS (Scrollable on Mobile) -->
+    <div class="flex flex-nowrap sm:flex-wrap overflow-x-auto pb-2 gap-2 border-b border-slate-200" role="tablist">
+      <button type="button" id="admin-tab-inquiries-btn" onclick="switchAdminSection('inquiries')" class="flex-shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#0f2b5c] text-white transition-all flex items-center gap-2 shadow-sm">
+        <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+        <span>Online Quotations</span>
+        <span id="inquiry-badge-counter" class="px-2 py-0.5 bg-blue-500 text-white rounded-full text-[10px] hidden">0</span>
+      </button>
+
+      <button type="button" id="admin-tab-visitors-btn" onclick="switchAdminSection('visitors')" class="flex-shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 hover:text-[#0f2b5c] border border-slate-300 transition-all flex items-center gap-2">
+        <i data-lucide="users" class="w-4 h-4"></i>
+        <span>Visitors &amp; Logins</span>
+      </button>
+
+      <button type="button" id="admin-tab-projects-btn" onclick="switchAdminSection('projects')" class="flex-shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 hover:text-[#0f2b5c] border border-slate-300 transition-all flex items-center gap-2">
+        <i data-lucide="briefcase" class="w-4 h-4"></i>
+        <span>Projects Editor</span>
+      </button>
+
+      <button type="button" id="admin-tab-calendar-btn" onclick="switchAdminSection('calendar')" class="flex-shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 hover:text-[#0f2b5c] border border-slate-300 transition-all flex items-center gap-2">
+        <i data-lucide="calendar-days" class="w-4 h-4"></i>
+        <span>Calendar</span>
+      </button>
+
+      <button type="button" id="admin-tab-products-btn" onclick="switchAdminSection('products')" class="flex-shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 hover:text-[#0f2b5c] border border-slate-300 transition-all flex items-center gap-2">
+        <i data-lucide="package-plus" class="w-4 h-4"></i>
+        <span>Catalog Products (<span id="stat-products-count">8</span>)</span>
+      </button>
+    </div>
+
+    <!-- ======================================================================
+         SECTION 1: ONLINE QUOTATIONS (CUSTOMER INQUIRIES)
+         ====================================================================== -->
+    <div id="section-inquiries" class="space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-slate-200 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-xl font-black text-[#0f2b5c]">Customer Online Quotations</h2>
+            <p class="text-xs text-slate-500">
+              All quote requests submitted online via the website &amp; sizing calculator. Update status, reply directly, schedule a follow-up, or export CSV.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="search" id="inquiries-search" oninput="renderInquiriesInbox()" placeholder="Search client, phone, plant..." class="kpt-form-input w-full sm:w-56 py-2" />
+            <select id="inquiries-status-filter" onchange="renderInquiriesInbox()" class="kpt-form-input w-auto py-2 font-bold">
+              <option value="all">All Statuses</option>
+              <option value="new">New</option>
+              <option value="contacted">Contacted</option>
+              <option value="quoted">Quoted</option>
+              <option value="closed">Closed</option>
+            </select>
+            <button type="button" onclick="exportQuotationsCsv()" class="px-3.5 py-2 rounded-lg bg-blue-50 text-[#0066cc] hover:bg-blue-100 border border-blue-200 text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Export CSV</span>
+            </button>
+            <button type="button" onclick="clearInquiriesHistory()" class="px-3.5 py-2 rounded-lg border border-slate-300 text-slate-600 hover:text-red-600 text-xs font-bold transition-colors">
+              Clear All
+            </button>
+          </div>
+        </div>
+
+        <div id="inquiries-container" class="space-y-3">
+          <!-- Populated by JS -->
         </div>
       </div>
     </div>
 
-    <!-- MAIN ADMIN TABS -->
-    <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-2">
-      <button 
-        id="admin-tab-products-btn" 
-        onclick="switchAdminSection('products')"
-        class="px-5 py-2.5 rounded-xl text-xs font-bold bg-[#0f2b5c] text-white transition-all flex items-center gap-2 shadow-sm"
-      >
-        <i data-lucide="plus-circle" class="w-4 h-4"></i>
-        <span>Add & Manage Products</span>
-      </button>
-      <button 
-        id="admin-tab-inquiries-btn" 
-        onclick="switchAdminSection('inquiries')"
-        class="px-5 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 hover:text-[#0f2b5c] border border-slate-300 transition-all flex items-center gap-2"
-      >
-        <i data-lucide="inbox" class="w-4 h-4"></i>
-        <span>Customer Inquiries Inbox</span>
-        <span id="inquiry-badge-counter" class="px-2 py-0.2 bg-blue-600 text-white rounded-full text-[10px] hidden">0</span>
-      </button>
+    <!-- ======================================================================
+         SECTION 2: VISITORS & CUSTOMER LOGINS
+         ====================================================================== -->
+    <div id="section-visitors" class="space-y-6 hidden">
+      <!-- Summary Metrics -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Registered / Logged-In Users</span>
+          <p id="vis-users-total" class="text-3xl font-black text-[#0f2b5c] font-mono mt-1">0</p>
+          <p class="text-[11px] text-slate-500 mt-1">Accounts stored in Supabase profiles</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Tracked Page Visits</span>
+          <p id="vis-views-total" class="text-3xl font-black text-[#0066cc] font-mono mt-1">0</p>
+          <p class="text-[11px] text-slate-500 mt-1">Recent visitor page views &amp; logins</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Unique Visitor Sessions</span>
+          <p id="vis-unique-total" class="text-3xl font-black text-emerald-700 font-mono mt-1">0</p>
+          <p class="text-[11px] text-slate-500 mt-1">Distinct browser sessions</p>
+        </div>
+      </div>
+
+      <!-- Registered / Logged-In Users -->
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-lg font-black text-[#0f2b5c]">Registered Customers &amp; Sign-Ins</h2>
+            <p class="text-xs text-slate-500">Users who signed in via Google Identity Services or email/password.</p>
+          </div>
+          <button type="button" onclick="renderVisitorsAndLogins()" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-[#0f2b5c] flex items-center gap-1.5">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>Refresh</span>
+          </button>
+        </div>
+        <div id="registered-users-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Recent Site Visits Feed -->
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-lg font-black text-[#0f2b5c]">Site Visitor &amp; Login Activity</h2>
+            <p class="text-xs text-slate-500">Live log of pages visited, guest vs. signed-in visitors, device type, and referrer.</p>
+          </div>
+          <button type="button" onclick="clearVisitsHistory()" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-slate-600 hover:text-red-600 text-xs font-bold">
+            Clear Visit Log
+          </button>
+        </div>
+        <div id="site-visits-list" class="space-y-2.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
     </div>
 
-    <!-- SECTION 1: ADD & MANAGE PRODUCTS (ADMIN ONLY FEATURE) -->
-    <div id="section-products" class="space-y-8">
-      
-      <!-- ADD NEW PRODUCT FORM -->
-      <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-md border-2 border-blue-200 space-y-6">
-        
-        <div class="border-b border-slate-100 pb-4">
-          <span class="text-xs font-bold uppercase tracking-wider text-[#0066cc] block">Admin Exclusive Capability</span>
-          <h2 class="text-xl font-black text-[#0f2b5c] mt-0.5">Add New Product to Official Catalog</h2>
-          <p class="text-xs text-slate-500">
-            Uploaded products will immediately appear across <strong>products.html</strong> and the live website catalog with full technical specifications and modals.
-          </p>
+    <!-- ======================================================================
+         SECTION 3: EDITABLE PROJECTS MANAGER
+         ====================================================================== -->
+    <div id="section-projects" class="space-y-6 hidden">
+      <!-- Add / Edit Project Form -->
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border-2 border-emerald-200 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 block">Portfolio Management</span>
+            <h2 id="project-form-heading" class="text-xl font-black text-[#0f2b5c] mt-0.5">Add Completed or Ongoing Project</h2>
+            <p class="text-xs text-slate-500">Projects added or edited here update automatically on the public Customers &amp; Projects page.</p>
+          </div>
+          <button type="button" id="project-cancel-edit-btn" onclick="resetProjectForm()" class="hidden px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">
+            Cancel Edit
+          </button>
         </div>
 
-        <form id="admin-add-product-form" onsubmit="handleAddNewProduct(event)" class="space-y-6 text-xs">
-          
-          <!-- Basic Info Row -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="sm:col-span-2">
-              <label class="block font-bold text-slate-700 mb-1">Product Title / Machine Name *</label>
-              <input 
-                type="text" 
-                id="new-prod-name" 
-                required 
-                placeholder="e.g. 20,000 LPH High Recovery Industrial RO Skid" 
-                class="w-full p-3 rounded-xl border border-slate-300 focus:border-[#0066cc] focus:outline-none" 
-              />
+        <form id="admin-project-form" onsubmit="handleSaveProject(event)" class="space-y-4 text-xs">
+          <input type="hidden" id="edit-project-id" value="" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="sm:col-span-2 lg:col-span-1">
+              <label class="block font-bold text-slate-700 mb-1">Project Title *</label>
+              <input type="text" id="proj-title" required placeholder="e.g. 25,000 LPH Process RO Plant" class="kpt-form-input" />
             </div>
             <div>
-              <label class="block font-bold text-slate-700 mb-1">Product Category *</label>
-              <select id="new-prod-category" class="w-full p-3 rounded-xl border border-slate-300 focus:border-[#0066cc] focus:outline-none bg-white">
-                <option value="water-treatment-plants">Water Treatment Plants (RO / Softeners)</option>
-                <option value="ion-exchange-plant">Ion Exchange Plants (DM / MB)</option>
-                <option value="sand-carbon-filter">Filtration Systems (PSF / ACF / IRP)</option>
-                <option value="mineral-water-plants">Mineral Water & Bottling Lines</option>
-                <option value="industrial-chemicals">Industrial Chemicals & Consumables</option>
-                <option value="hardware-pipes">Hardware, Valves & Pipes</option>
+              <label class="block font-bold text-slate-700 mb-1">Client / Company Name *</label>
+              <input type="text" id="proj-client" required placeholder="e.g. Avanthi Frozen Foods Pvt. Ltd." class="kpt-form-input" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Project Location *</label>
+              <input type="text" id="proj-location" required placeholder="e.g. Kakinada, Andhra Pradesh" class="kpt-form-input" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Industry Sector</label>
+              <input type="text" id="proj-sector" placeholder="e.g. Seafood & Marine" value="Seafood & Marine" class="kpt-form-input" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">System Installed</label>
+              <input type="text" id="proj-system" placeholder="e.g. RO + UF + Softener" value="Reverse Osmosis (RO) Plant" class="kpt-form-input" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Capacity</label>
+              <input type="text" id="proj-capacity" placeholder="e.g. 15,000 LPH" class="kpt-form-input" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Project Status</label>
+              <select id="proj-status" class="kpt-form-input font-bold">
+                <option value="Completed">Completed</option>
+                <option value="Commissioning">Commissioning</option>
+                <option value="In Progress">In Progress</option>
               </select>
             </div>
           </div>
 
-          <!-- Capacity & Image Upload Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+            <div class="space-y-3">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Completion / Target Date</label>
+                <input type="date" id="proj-date" class="kpt-form-input" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Project Scope &amp; Highlights</label>
+                <textarea id="proj-desc" rows="3" placeholder="Describe system configuration, feed water TDS, automation, and commissioning outcome..." class="kpt-form-input"></textarea>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+              <label class="block font-bold text-slate-700">Project Photo</label>
+              <input type="file" id="proj-file" accept="image/*" onchange="handleProjectImagePreview(event)" class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#0066cc] file:text-white cursor-pointer" />
+              <input type="url" id="proj-img-url" placeholder="Or paste image URL (https://...)" oninput="handleProjectUrlPreview(this.value)" class="kpt-form-input" />
+              <div class="h-28 rounded-xl border border-dashed border-slate-300 bg-white flex items-center justify-center overflow-hidden p-1.5">
+                <img id="proj-img-preview" src="images/expertise_water_plant.png" alt="Project preview" class="max-h-full max-w-full object-contain" />
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap justify-end gap-2">
+            <button type="submit" id="proj-submit-btn" class="px-6 py-3 bg-[#0066cc] hover:bg-blue-700 text-white font-bold rounded-xl text-xs flex items-center gap-2 shadow-sm">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span id="proj-submit-label">Save Project</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Existing Projects List -->
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="font-black text-lg text-[#0f2b5c]">All Projects (Click Edit anytime to update)</h3>
+            <p class="text-xs text-slate-500">Edit completed projects, update capacities, or mark in-progress installations as Completed.</p>
+          </div>
+          <button type="button" onclick="seedStarterProjects()" class="px-3.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0066cc] border border-blue-200 text-xs font-bold">
+            + Import 3 Starter Projects
+          </button>
+        </div>
+
+        <div id="admin-projects-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         SECTION 4: INTERACTIVE CALENDAR & SCHEDULE
+         ====================================================================== -->
+    <div id="section-calendar" class="space-y-6 hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left: Monthly Grid -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h2 id="cal-month-title" class="text-xl font-black text-[#0f2b5c]">December 2026</h2>
+              <p class="text-[11px] text-slate-500">Tap any date to view or schedule installations, AMC visits &amp; follow-ups.</p>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs">
+              <button type="button" onclick="changeCalMonth(-1)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-[#0f2b5c]">←</button>
+              <button type="button" onclick="goCalToday()" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 font-bold text-[#0066cc]">Today</button>
+              <button type="button" onclick="changeCalMonth(1)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-[#0f2b5c]">→</button>
+            </div>
+          </div>
+
+          <!-- Weekday Headers -->
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+          </div>
+
+          <!-- Calendar Days Grid -->
+          <div id="cal-days-grid" class="grid grid-cols-7 gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100 text-[10px] font-bold text-slate-500">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#0066cc]"></span>Installation / Visit</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Project Date</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Online Quote</span>
+          </div>
+        </div>
+
+        <!-- Right: Selected Day Agenda + Add Event Form -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#0066cc] block">Selected Date</span>
+                <h3 id="cal-selected-label" class="text-lg font-black text-[#0f2b5c]">Today</h3>
+              </div>
+            </div>
+
+            <div id="cal-day-events" class="space-y-2.5 max-h-64 overflow-y-auto text-xs">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-indigo-200 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 id="cal-form-title" class="text-base font-black text-[#0f2b5c]">Schedule New Event</h3>
+              <button type="button" id="cal-cancel-edit" onclick="resetCalEventForm()" class="hidden text-xs font-bold text-slate-500 hover:text-slate-700">Cancel</button>
+            </div>
+
+            <form id="admin-cal-form" onsubmit="handleSaveCalEvent(event)" class="space-y-3 text-xs">
+              <input type="hidden" id="edit-cal-id" value="" />
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Event Title *</label>
+                <input type="text" id="cal-ev-title" required placeholder="e.g. RO Plant Commissioning — Kakinada" class="kpt-form-input" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Date *</label>
+                  <input type="date" id="cal-ev-date" required class="kpt-form-input" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Time</label>
+                  <input type="text" id="cal-ev-time" placeholder="e.g. 10:30 AM" class="kpt-form-input" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Type</label>
+                  <select id="cal-ev-type" class="kpt-form-input font-bold">
+                    <option value="Installation">Installation</option>
+                    <option value="AMC Service">AMC Service</option>
+                    <option value="Site Visit">Site Visit</option>
+                    <option value="Quotation Follow-up">Quotation Follow-up</option>
+                    <option value="Commissioning">Commissioning</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Status</label>
+                  <select id="cal-ev-status" class="kpt-form-input font-bold">
+                    <option value="Scheduled">Scheduled</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <input type="text" id="cal-ev-client" placeholder="Client Name" class="kpt-form-input" />
+                <input type="text" id="cal-ev-location" placeholder="Location" class="kpt-form-input" />
+              </div>
+              <textarea id="cal-ev-notes" rows="2" placeholder="Notes / engineers assigned..." class="kpt-form-input"></textarea>
+              <button type="submit" class="w-full py-3 rounded-xl bg-[#0066cc] hover:bg-blue-700 text-white font-bold text-xs shadow-sm">
+                Save to Calendar
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         SECTION 5: CATALOG PRODUCTS MANAGER
+         ====================================================================== -->
+    <div id="section-products" class="space-y-8 hidden">
+      <!-- ADD NEW PRODUCT FORM -->
+      <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-md border-2 border-blue-200 space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0066cc] block">Catalog Management</span>
+          <h2 class="text-xl font-black text-[#0f2b5c] mt-0.5">Add New Product to Official Catalog</h2>
+          <p class="text-xs text-slate-500">
+            Uploaded products immediately appear on <strong>products.html</strong> with full technical specifications and modals.
+          </p>
+        </div>
+
+        <form id="admin-add-product-form" onsubmit="handleAddNewProduct(event)" class="space-y-6 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block font-bold text-slate-700 mb-1">Product Title / Machine Name *</label>
+              <input type="text" id="new-prod-name" required placeholder="e.g. 20,000 LPH High Recovery Industrial RO Skid" class="kpt-form-input" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Product Category *</label>
+              <select id="new-prod-category" class="kpt-form-input bg-white">
+                <option value="water-treatment-plants">Water Treatment Plants (RO / Softeners)</option>
+                <option value="ion-exchange-plant">Ion Exchange Plants (DM / MB)</option>
+                <option value="sand-carbon-filter">Filtration Systems (PSF / ACF / IRP)</option>
+                <option value="mineral-water-plants">Mineral Water &amp; Bottling Lines</option>
+                <option value="industrial-chemicals">Industrial Chemicals &amp; Consumables</option>
+                <option value="hardware-pipes">Hardware, Valves &amp; Pipes</option>
+              </select>
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
-            
             <div class="space-y-4">
               <div>
                 <label class="block font-bold text-slate-700 mb-1">Capacity Range / Flow Rate *</label>
-                <input 
-                  type="text" 
-                  id="new-prod-capacity" 
-                  required 
-                  placeholder="e.g. 5,000 LPH to 50,000 LPH" 
-                  class="w-full p-3 rounded-xl border border-slate-300 focus:border-[#0066cc] focus:outline-none" 
-                />
+                <input type="text" id="new-prod-capacity" required placeholder="e.g. 5,000 LPH to 50,000 LPH" class="kpt-form-input" />
               </div>
-
               <div>
                 <label class="block font-bold text-slate-700 mb-1">Product Badge / Tagline</label>
-                <input 
-                  type="text" 
-                  id="new-prod-badge" 
-                  placeholder="e.g. Heavy Duty / BIS Standard" 
-                  value="New Addition"
-                  class="w-full p-3 rounded-xl border border-slate-300 focus:border-[#0066cc] focus:outline-none" 
-                />
+                <input type="text" id="new-prod-badge" placeholder="e.g. Heavy Duty / BIS Standard" value="New Addition" class="kpt-form-input" />
               </div>
-
               <div>
                 <label class="block font-bold text-slate-700 mb-1">Product Description / Technical Overview *</label>
-                <textarea 
-                  id="new-prod-overview" 
-                  rows="4" 
-                  required 
-                  placeholder="Describe the machine functionality, purpose, membrane configuration, and operational durability..." 
-                  class="w-full p-3 rounded-xl border border-slate-300 focus:border-[#0066cc] focus:outline-none"
-                ></textarea>
+                <textarea id="new-prod-overview" rows="4" required placeholder="Describe the machine functionality, purpose, membrane configuration..." class="kpt-form-input"></textarea>
               </div>
             </div>
 
-            <!-- Image Upload & Preview Box -->
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-300 space-y-3">
               <label class="block font-bold text-slate-700">Product Machinery Image *</label>
-              
-              <div class="flex items-center gap-3">
-                <input 
-                  type="file" 
-                  id="new-prod-file" 
-                  accept="image/*" 
-                  onchange="handleImagePreview(event)"
-                  class="text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#0066cc] file:text-white hover:file:bg-blue-700 cursor-pointer"
-                />
-              </div>
-
+              <input type="file" id="new-prod-file" accept="image/*" onchange="handleImagePreview(event)" class="text-xs w-full file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#0066cc] file:text-white hover:file:bg-blue-700 cursor-pointer" />
               <div class="text-[11px] text-slate-400">or enter image URL:</div>
-              <input 
-                type="url" 
-                id="new-prod-img-url" 
-                placeholder="https://example.com/machine.jpg" 
-                oninput="handleUrlPreview(this.value)"
-                class="w-full p-2.5 rounded-lg border border-slate-300 text-xs focus:border-[#0066cc] focus:outline-none" 
-              />
-
-              <!-- Preview Frame -->
-              <div class="h-44 rounded-xl border border-dashed border-slate-300 bg-white flex items-center justify-center overflow-hidden p-2">
+              <input type="url" id="new-prod-img-url" placeholder="https://example.com/machine.jpg" oninput="handleUrlPreview(this.value)" class="kpt-form-input" />
+              <div class="h-40 rounded-xl border border-dashed border-slate-300 bg-white flex items-center justify-center overflow-hidden p-2">
                 <img id="img-preview" src="images/hero_water_plant.png" alt="Preview" class="max-h-full max-w-full object-contain" />
               </div>
             </div>
-
           </div>
 
-          <!-- Technical Parameters Grid (Included in already existing products) -->
           <div class="border-t border-slate-200 pt-4 space-y-3">
-            <h3 class="font-bold text-[#0f2b5c] uppercase tracking-wider text-xs">Technical Parameters & Specifications Matrix</h3>
-            
+            <h3 class="font-bold text-[#0f2b5c] uppercase tracking-wider text-xs">Technical Parameters &amp; Specifications Matrix</h3>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label class="block font-medium text-slate-600 mb-1">Operating Pressure</label>
-                <input type="text" id="new-prod-pressure" placeholder="e.g. 8 to 25 kg/cm²" class="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none" />
+                <input type="text" id="new-prod-pressure" placeholder="e.g. 8 to 25 kg/cm²" class="kpt-form-input" />
               </div>
               <div>
                 <label class="block font-medium text-slate-600 mb-1">Recovery / Output Quality</label>
-                <input type="text" id="new-prod-recovery" placeholder="e.g. 70% Recovery / <0.1 µS/cm" class="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none" />
+                <input type="text" id="new-prod-recovery" placeholder="e.g. 70% Recovery / <0.1 µS/cm" class="kpt-form-input" />
               </div>
               <div>
                 <label class="block font-medium text-slate-600 mb-1">Material of Construction</label>
-                <input type="text" id="new-prod-material" placeholder="e.g. SS 304 / SS 316 / MSRL" class="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none" />
+                <input type="text" id="new-prod-material" placeholder="e.g. SS 304 / SS 316 / MSRL" class="kpt-form-input" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label class="block font-medium text-slate-600 mb-1">Control System / Panel</label>
-                <input type="text" id="new-prod-control" placeholder="e.g. Fully Automatic with PLC" class="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none" />
+                <input type="text" id="new-prod-control" placeholder="e.g. Fully Automatic with PLC" class="kpt-form-input" />
               </div>
               <div>
                 <label class="block font-medium text-slate-600 mb-1">Power Supply</label>
-                <input type="text" id="new-prod-power" placeholder="e.g. 415V / 3 Phase / 50 Hz" class="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none" />
+                <input type="text" id="new-prod-power" placeholder="e.g. 415V / 3 Phase / 50 Hz" class="kpt-form-input" />
               </div>
               <div>
                 <label class="block font-medium text-slate-600 mb-1">Target Applications</label>
-                <input type="text" id="new-prod-apps" placeholder="e.g. Food & Beverage, Pharma, Boilers" class="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none" />
+                <input type="text" id="new-prod-apps" placeholder="e.g. Food & Beverage, Pharma, Boilers" class="kpt-form-input" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div>
                 <label class="block font-medium text-slate-600 mb-1">Key Features (1 per line)</label>
-                <textarea id="new-prod-features" rows="3" placeholder="High rejection membranes&#10;Automatic operation&#10;Low energy consumption" class="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none"></textarea>
+                <textarea id="new-prod-features" rows="3" placeholder="High rejection membranes&#10;Automatic operation&#10;Low energy consumption" class="kpt-form-input"></textarea>
               </div>
               <div>
                 <label class="block font-medium text-slate-600 mb-1">Key Benefits (1 per line)</label>
-                <textarea id="new-prod-benefits" rows="3" placeholder="Provides ultra pure water&#10;Reduces equipment scaling&#10;Low operational cost" class="w-full p-2.5 rounded-lg border border-slate-300 focus:outline-none"></textarea>
+                <textarea id="new-prod-benefits" rows="3" placeholder="Provides ultra pure water&#10;Reduces equipment scaling&#10;Low operational cost" class="kpt-form-input"></textarea>
               </div>
             </div>
-
           </div>
 
-          <!-- Submit Button -->
           <div class="pt-4 border-t border-slate-200 flex justify-end">
-            <button 
-              type="submit" 
-              class="px-8 py-3.5 bg-[#0066cc] hover:bg-blue-700 text-white font-bold rounded-xl text-xs flex items-center gap-2 shadow-md transition-all"
-            >
+            <button type="submit" class="px-8 py-3.5 bg-[#0066cc] hover:bg-blue-700 text-white font-bold rounded-xl text-xs flex items-center gap-2 shadow-md transition-all">
               <i data-lucide="check" class="w-4 h-4"></i>
-              <span>Save & Publish Product to Live Catalog</span>
+              <span>Save &amp; Publish Product to Live Catalog</span>
             </button>
           </div>
-
         </form>
-
       </div>
 
       <!-- CURRENT PRODUCT INVENTORY LIST -->
       <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
             <h3 class="font-black text-lg text-[#0f2b5c]">Active Catalog Products</h3>
             <p class="text-xs text-slate-500">Live products currently displayed on the public website.</p>
@@ -303,32 +569,6 @@
           <!-- Populated by JS -->
         </div>
       </div>
-
-    </div>
-
-    <!-- SECTION 2: CUSTOMER INQUIRIES INBOX -->
-    <div id="section-inquiries" class="space-y-6 hidden">
-      
-      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-4">
-        
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
-          <div>
-            <h2 class="text-xl font-black text-[#0f2b5c]">Customer Requirements Inbox</h2>
-            <p class="text-xs text-slate-500">
-              All quotation and technical queries submitted through the website forms (also dispatched to <strong>karthikeyapackaging@gmail.com</strong>).
-            </p>
-          </div>
-          <button onclick="clearInquiriesHistory()" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-slate-600 hover:text-red-600 text-xs font-bold transition-colors">
-            Clear Inbox History
-          </button>
-        </div>
-
-        <div id="inquiries-container" class="space-y-3">
-          <!-- Populated by JS -->
-        </div>
-
-      </div>
-
     </div>
 
   </main>
@@ -340,11 +580,22 @@
 
   <!-- ADMIN APPLICATION LOGIC -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-client.js?v=2"></script>
-  <script src="app.js?v=8"></script>
+  <script src="supabase-client.js?v=3"></script>
+  <script src="app.js?v=9"></script>
   <script>
     let uploadedImageBase64 = "images/hero_water_plant.png";
     let selectedImageFile = null;
+    let projectImageValue = "images/expertise_water_plant.png";
+    let projectImageFile = null;
+
+    let cachedInquiries = [];
+    let cachedProjects = [];
+    let cachedCalEvents = [];
+
+    const todayIso = new Date().toISOString().slice(0, 10);
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let calSelectedDate = todayIso;
 
     async function verifyAdminSession() {
       const gate = document.getElementById("admin-auth-gate");
@@ -364,283 +615,48 @@
       return true;
     }
 
-    // Switch between Products and Inquiries tabs
+    // Tab Switcher across all 5 Admin Sections
     function switchAdminSection(section) {
-      const prodBtn = document.getElementById("admin-tab-products-btn");
-      const inqBtn = document.getElementById("admin-tab-inquiries-btn");
-      const prodSec = document.getElementById("section-products");
-      const inqSec = document.getElementById("section-inquiries");
-
-      if (section === "products") {
-        prodBtn.className = "px-5 py-2.5 rounded-xl text-xs font-bold bg-[#0f2b5c] text-white transition-all flex items-center gap-2 shadow-sm";
-        inqBtn.className = "px-5 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 hover:text-[#0f2b5c] border border-slate-300 transition-all flex items-center gap-2";
-        prodSec.classList.remove("hidden");
-        inqSec.classList.add("hidden");
-      } else {
-        inqBtn.className = "px-5 py-2.5 rounded-xl text-xs font-bold bg-[#0f2b5c] text-white transition-all flex items-center gap-2 shadow-sm";
-        prodBtn.className = "px-5 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 hover:text-[#0f2b5c] border border-slate-300 transition-all flex items-center gap-2";
-        inqSec.classList.remove("hidden");
-        prodSec.classList.add("hidden");
-        renderInquiriesInbox();
-      }
-      if (window.lucide) window.lucide.createIcons();
-    }
-
-    // Handle Image file selection & preview
-    function handleImagePreview(e) {
-      const file = e.target.files[0];
-      selectedImageFile = file || null;
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(evt) {
-          uploadedImageBase64 = evt.target.result;
-          document.getElementById("img-preview").src = uploadedImageBase64;
-        };
-        reader.readAsDataURL(file);
-      }
-    }
-
-    function handleUrlPreview(url) {
-      if (url && url.startsWith("http")) {
-        selectedImageFile = null;
-        uploadedImageBase64 = url;
-        document.getElementById("img-preview").src = url;
-      }
-    }
-
-    async function uploadProductImageIfPossible(productId) {
-      if (!selectedImageFile || !window.supabaseClient) {
-        return uploadedImageBase64;
-      }
-      try {
-        const ext = (selectedImageFile.name.split(".").pop() || "png").replace(/[^a-zA-Z0-9]/g, "");
-        const filePath = `${productId}.${ext}`;
-        const { error } = await window.supabaseClient.storage
-          .from("product-images")
-          .upload(filePath, selectedImageFile, { upsert: true });
-        if (error) {
-          console.warn("Storage upload skipped, using inline preview:", error.message);
-          return uploadedImageBase64;
+      const tabs = ["inquiries", "visitors", "projects", "calendar", "products"];
+      tabs.forEach(t => {
+        const btn = document.getElementById("admin-tab-" + t + "-btn");
+        const sec = document.getElementById("section-" + t);
+        const active = t === section;
+        if (btn) {
+          btn.className = active
+            ? "flex-shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#0f2b5c] text-white transition-all flex items-center gap-2 shadow-sm"
+            : "flex-shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 hover:text-[#0f2b5c] border border-slate-300 transition-all flex items-center gap-2";
         }
-        const { data } = window.supabaseClient.storage.from("product-images").getPublicUrl(filePath);
-        return (data && data.publicUrl) ? data.publicUrl : uploadedImageBase64;
-      } catch (_err) {
-        return uploadedImageBase64;
-      }
-    }
-
-    // Add New Product (Supabase first, localStorage fallback)
-    async function handleAddNewProduct(e) {
-      e.preventDefault();
-
-      const name = document.getElementById("new-prod-name").value.trim();
-      const category = document.getElementById("new-prod-category").value;
-      const capacity = document.getElementById("new-prod-capacity").value.trim();
-      const badge = document.getElementById("new-prod-badge").value.trim() || "Catalog Item";
-      const overview = document.getElementById("new-prod-overview").value.trim();
-
-      const pressure = document.getElementById("new-prod-pressure").value.trim() || "Standard Pressure";
-      const recovery = document.getElementById("new-prod-recovery").value.trim() || "High Efficiency";
-      const material = document.getElementById("new-prod-material").value.trim() || "SS 304 / FRP";
-      const control = document.getElementById("new-prod-control").value.trim() || "PLC Automatic";
-      const power = document.getElementById("new-prod-power").value.trim() || "415V / 3 Phase / 50 Hz";
-      const apps = document.getElementById("new-prod-apps").value.trim() || "Industrial & Commercial";
-
-      const featuresRaw = document.getElementById("new-prod-features").value.trim();
-      const features = featuresRaw ? featuresRaw.split("\n").map(s => s.trim()).filter(Boolean) : [
-        "Engineered with premium industrial components",
-        "High operational reliability and low maintenance",
-        "Fully tested and calibrated before dispatch"
-      ];
-
-      const benefitsRaw = document.getElementById("new-prod-benefits").value.trim();
-      const benefits = benefitsRaw ? benefitsRaw.split("\n").map(s => s.trim()).filter(Boolean) : [
-        "Consistent performance & high output quality",
-        "Cost-effective and energy efficient"
-      ];
-
-      const storageKey = "prod-" + Date.now();
-      const imageUrl = await uploadProductImageIfPossible(storageKey);
-
-      const specsPayload = {
-        capacity: capacity,
-        badge: badge,
-        operatingPressure: pressure,
-        recovery: recovery,
-        material: material,
-        controlPanel: control,
-        power: power,
-        applications: apps,
-        features: features,
-        benefits: benefits
-      };
-
-      const newProductObj = {
-        id: storageKey,
-        name: name,
-        category: category,
-        capacity: capacity,
-        badge: badge,
-        overview: overview,
-        image: imageUrl,
-        operatingPressure: pressure,
-        recovery: recovery,
-        material: material,
-        controlPanel: control,
-        power: power,
-        applications: apps,
-        features: features,
-        benefits: benefits,
-        isCustom: true
-      };
-
-      let savedToSupabase = false;
-      if (window.supabaseClient && window.KPTAuth) {
-        try {
-          const session = await window.KPTAuth.getSession();
-          if (session && session.user) {
-            const { error } = await window.supabaseClient.from("custom_products").insert({
-              user_id: session.user.id,
-              name: name,
-              category: category,
-              specs: specsPayload,
-              notes: overview,
-              image_url: imageUrl
-            });
-            if (!error) {
-              savedToSupabase = true;
-            } else {
-              console.warn("Supabase custom_products insert failed, saving locally:", error.message);
-            }
-          }
-        } catch (err) {
-          console.warn("Supabase custom_products insert error:", err);
-        }
-      }
-
-      if (!savedToSupabase) {
-        const customProducts = JSON.parse(localStorage.getItem("kpt_custom_products") || "[]");
-        customProducts.unshift(newProductObj);
-        localStorage.setItem("kpt_custom_products", JSON.stringify(customProducts));
-      }
-
-      alert(`Product "${name}" has been successfully saved and published!`);
-      document.getElementById("admin-add-product-form").reset();
-      document.getElementById("img-preview").src = "images/hero_water_plant.png";
-      uploadedImageBase64 = "images/hero_water_plant.png";
-      selectedImageFile = null;
-
-      await renderAdminProductList();
-    }
-
-    // Render Admin Product List
-    async function renderAdminProductList() {
-      const container = document.getElementById("admin-products-list");
-      if (!container) return;
-
-      if (typeof syncProductsFromSupabase === "function") {
-        await syncProductsFromSupabase();
-      }
-
-      const allProducts = typeof getAllProducts === "function" ? getAllProducts() : productsData;
-
-      document.getElementById("stat-products-count").innerText = allProducts.length;
-      container.innerHTML = "";
-
-      allProducts.forEach(p => {
-        const safeId = escapeHtml(p.id);
-        const safeName = escapeHtml(p.name);
-        const safeCategory = escapeHtml(p.category);
-        const safeOverview = escapeHtml(p.overview);
-        const safeCapacity = escapeHtml(p.capacity);
-        const safeImage = escapeHtml(p.image);
-
-        const item = document.createElement("div");
-        item.className = "p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-3";
-
-        item.innerHTML = `
-          <div>
-            <div class="h-32 bg-white rounded-xl border border-slate-200 flex items-center justify-center p-2 mb-2 overflow-hidden">
-              <img src="${safeImage}" alt="${safeName}" class="max-h-full max-w-full object-contain" />
-            </div>
-            <div class="flex justify-between items-center mb-1">
-              <span class="text-[10px] font-bold text-[#0066cc] uppercase">${safeCategory}</span>
-              ${p.isCustom ? '<span class="px-2 py-0.5 bg-green-100 text-green-800 text-[10px] font-black rounded">Custom Added</span>' : '<span class="text-[10px] text-slate-400 font-bold">Standard Catalog</span>'}
-            </div>
-            <h4 class="font-bold text-sm text-[#0f2b5c] line-clamp-1">${safeName}</h4>
-            <p class="text-[11px] text-slate-600 line-clamp-2 mt-1">${safeOverview}</p>
-          </div>
-
-          <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-xs">
-            <span class="font-bold text-slate-900">${safeCapacity}</span>
-            ${p.isCustom ? `<button type="button" data-delete-product="${safeId}" class="text-red-600 hover:underline font-bold text-[11px]">Delete</button>` : '<span class="text-slate-400 text-[10px]">Permanent</span>'}
-          </div>
-        `;
-
-        const delBtn = item.querySelector("[data-delete-product]");
-        if (delBtn) {
-          delBtn.addEventListener("click", () => deleteCustomProduct(p.id));
-        }
-
-        container.appendChild(item);
+        if (sec) sec.classList.toggle("hidden", !active);
       });
 
+      if (section === "inquiries") renderInquiriesInbox();
+      if (section === "visitors") renderVisitorsAndLogins();
+      if (section === "projects") renderAdminProjectsList();
+      if (section === "calendar") renderCalendarAll();
+      if (section === "products") renderAdminProductList();
       if (window.lucide) window.lucide.createIcons();
     }
 
-    // Delete a Custom Product
-    async function deleteCustomProduct(id) {
-      if (!confirm("Are you sure you want to delete this custom product?")) return;
-
-      if (window.supabaseClient) {
-        try {
-          await window.supabaseClient.from("custom_products").delete().eq("id", id);
-        } catch (_err) {}
-      }
-
-      let customProducts = JSON.parse(localStorage.getItem("kpt_custom_products") || "[]");
-      customProducts = customProducts.filter(p => String(p.id) !== String(id));
-      localStorage.setItem("kpt_custom_products", JSON.stringify(customProducts));
-
-      await renderAdminProductList();
-    }
-
-    // Reset Custom Products
-    async function resetToFactoryCatalog() {
-      if (!confirm("Reset to default 8 standard catalog systems?")) return;
-
-      if (window.supabaseClient) {
-        try {
-          await window.supabaseClient.from("custom_products").delete().neq("id", "00000000-0000-0000-0000-000000000000");
-        } catch (_err) {}
-      }
-      localStorage.removeItem("kpt_custom_products");
-      await renderAdminProductList();
-    }
-
-    // Update inquiry status in Supabase customer_inquiries
-    async function updateInquiryStatus(inquiryId, newStatus) {
-      if (!window.supabaseClient || !inquiryId) return;
-      const { error } = await window.supabaseClient
-        .from("customer_inquiries")
-        .update({ status: newStatus })
-        .eq("id", inquiryId);
-      if (error) {
-        alert("Failed to update status: " + error.message);
+    async function uploadImageToStorage(fileObj, prefix, fallbackVal) {
+      if (!fileObj || !window.supabaseClient) return fallbackVal;
+      try {
+        const ext = (fileObj.name.split(".").pop() || "png").replace(/[^a-zA-Z0-9]/g, "");
+        const filePath = `${prefix}-${Date.now()}.${ext}`;
+        const { error } = await window.supabaseClient.storage
+          .from("product-images")
+          .upload(filePath, fileObj, { upsert: true });
+        if (error) return fallbackVal;
+        const { data } = window.supabaseClient.storage.from("product-images").getPublicUrl(filePath);
+        return (data && data.publicUrl) ? data.publicUrl : fallbackVal;
+      } catch (_err) {
+        return fallbackVal;
       }
     }
 
-    async function deleteSingleInquiry(inquiryId) {
-      if (!confirm("Delete this customer inquiry?")) return;
-      if (window.supabaseClient && inquiryId) {
-        try {
-          await window.supabaseClient.from("customer_inquiries").delete().eq("id", inquiryId);
-        } catch (_err) {}
-      }
-      await renderInquiriesInbox();
-    }
-
-    // Render Inquiries Inbox (Supabase customer_inquiries + local fallback)
+    // ========================================================================
+    // 1. ONLINE QUOTATIONS (customer_inquiries)
+    // ========================================================================
     async function renderInquiriesInbox() {
       const container = document.getElementById("inquiries-container");
       let inquiries = [];
@@ -675,9 +691,10 @@
       }
 
       if (inquiries.length === 0) {
-        inquiries = JSON.parse(localStorage.getItem("kpt_customer_inquiries") || "[]");
+        inquiries = JSON.parse(localStorage.getItem("kpt_customer_inquiries") || "[]").map(i => ({ ...i, status: i.status || "new" }));
       }
 
+      cachedInquiries = inquiries;
       document.getElementById("stat-inquiries-count").innerText = inquiries.length;
       const counter = document.getElementById("inquiry-badge-counter");
       if (inquiries.length > 0) {
@@ -688,12 +705,21 @@
         counter.classList.add("hidden");
       }
 
-      if (inquiries.length === 0) {
+      const q = (document.getElementById("inquiries-search")?.value || "").trim().toLowerCase();
+      const statusFilter = document.getElementById("inquiries-status-filter")?.value || "all";
+
+      const filtered = inquiries.filter(inq => {
+        if (statusFilter !== "all" && (inq.status || "new") !== statusFilter) return false;
+        if (!q) return true;
+        return [inq.name, inq.phone, inq.email, inq.location, inq.product, inq.capacity, inq.message, inq.refId]
+          .join(" ").toLowerCase().includes(q);
+      });
+
+      if (filtered.length === 0) {
         container.innerHTML = `
           <div class="p-8 text-center bg-slate-50 rounded-2xl border border-slate-200 text-slate-400 text-xs">
             <i data-lucide="mail-open" class="w-8 h-8 mx-auto mb-2 text-slate-300"></i>
-            <p>No customer requirements submitted yet.</p>
-            <p class="text-[10px] mt-1">Queries submitted via contact forms will appear here in real-time.</p>
+            <p>${inquiries.length === 0 ? "No customer quotations submitted yet." : "No quotations match your filter."}</p>
           </div>
         `;
         if (window.lucide) window.lucide.createIcons();
@@ -702,13 +728,14 @@
 
       container.innerHTML = "";
 
-      inquiries.forEach((inq, idx) => {
+      filtered.forEach((inq, idx) => {
         const item = document.createElement("div");
         item.className = "p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3";
 
-        const replyMsg = `Hello ${inq.name || "Client"},\nThank you for inquiring about ${inq.product || "Water Treatment Systems"} with Karthikeya Packaging Technologies. This is Mr. A. Srinivasu following up on your request.`;
+        const replyMsg = `Hello ${inq.name || "Client"},\nThank you for requesting a quotation for ${inq.product || "Water Treatment Systems"} from Karthikeya Packaging Technologies. This is Mr. A. Srinivasu following up on your request.`;
         const digitsPhone = String(inq.phone || "").replace(/[^0-9]/g, "");
         const waLink = `https://api.whatsapp.com/send?phone=${encodeURIComponent(digitsPhone)}&text=${encodeURIComponent(replyMsg)}`;
+        const mailSubject = encodeURIComponent(`Quotation Follow-up: ${inq.product || "KPT Water System"} [${inq.refId || "KPT"}]`);
         const currentStatus = inq.status || "new";
 
         item.innerHTML = `
@@ -718,7 +745,7 @@
                 ${escapeHtml(inq.refId || "INQ-" + (idx + 1))}
               </span>
               <h4 class="font-bold text-sm text-[#0f2b5c]">${escapeHtml(inq.name)}</h4>
-              <span class="text-[11px] text-slate-400">• ${escapeHtml(inq.location || "India")}</span>
+              <span class="text-[11px] text-slate-500">• ${escapeHtml(inq.location || "India")}</span>
             </div>
             <div class="flex items-center gap-2">
               ${inq.isRemote ? `
@@ -742,28 +769,41 @@
           ${inq.message ? `<div class="p-2.5 bg-white rounded-lg border border-slate-200 text-slate-700 text-xs italic">"${escapeHtml(inq.message)}"</div>` : ""}
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <div class="flex items-center gap-2">
-              <a href="${waLink}" target="_blank" rel="noopener" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors">
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="${waLink}" target="_blank" rel="noopener" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors">
                 <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-                <span>Reply on WhatsApp</span>
+                <span>WhatsApp</span>
               </a>
-              <a href="tel:${escapeHtml(inq.phone)}" class="px-4 py-2 bg-white text-[#0f2b5c] hover:bg-slate-100 border border-slate-300 rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors">
+              ${inq.email && inq.email !== "Not specified" ? `
+                <a href="mailto:${escapeHtml(inq.email)}?subject=${mailSubject}" class="px-3.5 py-2 bg-white text-[#0f2b5c] hover:bg-slate-100 border border-slate-300 rounded-lg font-bold text-xs flex items-center gap-1.5">
+                  <i data-lucide="mail" class="w-3.5 h-3.5 text-[#0066cc]"></i>
+                  <span>Email</span>
+                </a>
+              ` : ""}
+              <a href="tel:${escapeHtml(inq.phone)}" class="px-3.5 py-2 bg-white text-[#0f2b5c] hover:bg-slate-100 border border-slate-300 rounded-lg font-bold text-xs flex items-center gap-1.5">
                 <i data-lucide="phone" class="w-3.5 h-3.5 text-[#0066cc]"></i>
-                <span>Call Client</span>
+                <span>Call</span>
               </a>
+              <button type="button" data-schedule-quote class="px-3.5 py-2 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 rounded-lg font-bold text-xs flex items-center gap-1.5">
+                <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+                <span>Schedule Follow-up</span>
+              </button>
             </div>
             ${inq.isRemote ? `<button type="button" data-delete-inquiry class="px-3 py-1.5 text-red-600 hover:bg-red-50 rounded-lg text-[11px] font-bold transition-colors">Delete</button>` : ""}
           </div>
         `;
 
-        const statusSelect = item.querySelector("[data-status-select]");
-        if (statusSelect) {
-          statusSelect.addEventListener("change", (e) => updateInquiryStatus(inq.id, e.target.value));
-        }
-        const delInqBtn = item.querySelector("[data-delete-inquiry]");
-        if (delInqBtn) {
-          delInqBtn.addEventListener("click", () => deleteSingleInquiry(inq.id));
-        }
+        item.querySelector("[data-status-select]")?.addEventListener("change", (e) => updateInquiryStatus(inq.id, e.target.value));
+        item.querySelector("[data-delete-inquiry]")?.addEventListener("click", () => deleteSingleInquiry(inq.id));
+        item.querySelector("[data-schedule-quote]")?.addEventListener("click", () => {
+          switchAdminSection("calendar");
+          document.getElementById("cal-ev-title").value = `Quote Follow-up: ${inq.product || "Water Plant"}`;
+          document.getElementById("cal-ev-type").value = "Quotation Follow-up";
+          document.getElementById("cal-ev-client").value = inq.name || "";
+          document.getElementById("cal-ev-location").value = inq.location || "";
+          document.getElementById("cal-ev-notes").value = `Ref: ${inq.refId} | Capacity: ${inq.capacity || "Standard"} | Phone: ${inq.phone}`;
+          document.getElementById("cal-ev-date").value = calSelectedDate || todayIso;
+        });
 
         container.appendChild(item);
       });
@@ -771,9 +811,27 @@
       if (window.lucide) window.lucide.createIcons();
     }
 
+    async function updateInquiryStatus(inquiryId, newStatus) {
+      if (!window.supabaseClient || !inquiryId) return;
+      const { error } = await window.supabaseClient
+        .from("customer_inquiries")
+        .update({ status: newStatus })
+        .eq("id", inquiryId);
+      if (error) alert("Failed to update status: " + error.message);
+    }
+
+    async function deleteSingleInquiry(inquiryId) {
+      if (!confirm("Delete this customer quotation?")) return;
+      if (window.supabaseClient && inquiryId) {
+        try {
+          await window.supabaseClient.from("customer_inquiries").delete().eq("id", inquiryId);
+        } catch (_err) {}
+      }
+      await renderInquiriesInbox();
+    }
+
     async function clearInquiriesHistory() {
       if (!confirm("Clear all customer inquiries from the inbox?")) return;
-
       if (window.supabaseClient) {
         try {
           await window.supabaseClient.from("customer_inquiries").delete().neq("id", "00000000-0000-0000-0000-000000000000");
@@ -781,6 +839,730 @@
       }
       localStorage.removeItem("kpt_customer_inquiries");
       await renderInquiriesInbox();
+    }
+
+    function exportQuotationsCsv() {
+      if (!cachedInquiries.length) {
+        alert("No quotations to export.");
+        return;
+      }
+      const cols = ["RefID", "Name", "Phone", "Email", "Location", "Product", "Capacity", "Status", "Message", "Timestamp"];
+      const csvEscape = (val) => '"' + String(val == null ? "" : val).replace(/"/g, '""') + '"';
+      const lines = [cols.join(",")].concat(
+        cachedInquiries.map(i => [
+          i.refId, i.name, i.phone, i.email, i.location, i.product, i.capacity, i.status, i.message, i.timestamp
+        ].map(csvEscape).join(","))
+      );
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "kpt-quotations-" + todayIso + ".csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // ========================================================================
+    // 2. VISITORS & LOGINS (profiles + site_visits)
+    // ========================================================================
+    async function renderVisitorsAndLogins() {
+      const usersBox = document.getElementById("registered-users-list");
+      const visitsBox = document.getElementById("site-visits-list");
+      let users = [];
+      let visits = [];
+
+      if (window.supabaseClient) {
+        try {
+          const { data: profData, error: profErr } = await window.supabaseClient
+            .from("profiles")
+            .select("id, email, full_name, phone, company, role, provider, created_at, updated_at")
+            .order("created_at", { ascending: false });
+          if (!profErr && Array.isArray(profData)) users = profData;
+        } catch (_e) {}
+
+        try {
+          const { data: visitData, error: visitErr } = await window.supabaseClient
+            .from("site_visits")
+            .select("id, session_id, event_type, page_path, referrer, device_info, user_id, user_email, user_name, created_at")
+            .order("created_at", { ascending: false })
+            .limit(100);
+          if (!visitErr && Array.isArray(visitData)) {
+            visits = visitData.map(v => ({ ...v, timestamp: v.created_at }));
+          }
+        } catch (_e) {}
+      }
+
+      if (visits.length === 0) {
+        visits = JSON.parse(localStorage.getItem("kpt_site_visits_log") || "[]");
+      }
+
+      const uniqueSessions = new Set(visits.map(v => v.session_id).filter(Boolean)).size;
+      document.getElementById("vis-users-total").innerText = users.length;
+      document.getElementById("vis-views-total").innerText = visits.length;
+      document.getElementById("vis-unique-total").innerText = uniqueSessions;
+      document.getElementById("stat-visitors-count").innerText = users.length + visits.length;
+
+      if (usersBox) {
+        if (users.length === 0) {
+          usersBox.innerHTML = `<div class="col-span-full p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs text-slate-500">No registered customer accounts yet.</div>`;
+        } else {
+          usersBox.innerHTML = users.map(u => `
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <strong class="text-sm text-[#0f2b5c] truncate">${escapeHtml(u.full_name || (u.email || "User").split("@")[0])}</strong>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${u.role === "admin" ? "bg-indigo-100 text-indigo-800" : "bg-blue-100 text-[#0066cc]"}">${escapeHtml(u.role || "customer")}</span>
+              </div>
+              <p class="text-slate-700 font-medium break-all">${escapeHtml(u.email)}</p>
+              <div class="text-[11px] text-slate-500 space-y-0.5">
+                ${u.phone ? `<p>Phone: ${escapeHtml(u.phone)}</p>` : ""}
+                ${u.company ? `<p>Company: ${escapeHtml(u.company)}</p>` : ""}
+                <p>Provider: <strong class="uppercase text-slate-700">${escapeHtml(u.provider || "email")}</strong> • Joined ${escapeHtml(new Date(u.created_at).toLocaleDateString())}</p>
+              </div>
+            </div>
+          `).join("");
+        }
+      }
+
+      if (visitsBox) {
+        if (visits.length === 0) {
+          visitsBox.innerHTML = `<div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs text-slate-500">No page visits logged yet. Visit public pages or run the updated site_visits SQL in supabase-schema.sql.</div>`;
+        } else {
+          visitsBox.innerHTML = visits.map(v => {
+            const isLogin = v.event_type === "login";
+            const isSignedIn = Boolean(v.user_email);
+            return `
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div class="space-y-1">
+                  <div class="flex items-center flex-wrap gap-2">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${isLogin ? "bg-emerald-100 text-emerald-800" : "bg-blue-100 text-[#0066cc]"}">
+                      ${isLogin ? "User Login" : "Page Visit"}
+                    </span>
+                    <strong class="text-[#0f2b5c]">${escapeHtml(isSignedIn ? (v.user_name || v.user_email) : "Guest Visitor")}</strong>
+                    ${isSignedIn ? `<span class="text-slate-500">(${escapeHtml(v.user_email)})</span>` : ""}
+                  </div>
+                  <p class="text-[11px] text-slate-600">
+                    Page: <strong class="font-mono text-[#0066cc]">${escapeHtml(v.page_path || "/")}</strong>
+                    • ${escapeHtml(v.device_info || "Browser")}
+                    ${v.referrer && v.referrer !== "Direct" ? `• From: ${escapeHtml(v.referrer)}` : ""}
+                  </p>
+                </div>
+                <span class="text-[10px] text-slate-400 font-medium whitespace-nowrap">${escapeHtml(new Date(v.timestamp).toLocaleString())}</span>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+    }
+
+    async function clearVisitsHistory() {
+      if (!confirm("Clear site visit history?")) return;
+      if (window.supabaseClient) {
+        try {
+          await window.supabaseClient.from("site_visits").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+        } catch (_e) {}
+      }
+      localStorage.removeItem("kpt_site_visits_log");
+      await renderVisitorsAndLogins();
+    }
+
+    // ========================================================================
+    // 3. EDITABLE PROJECTS MANAGER (projects)
+    // ========================================================================
+    function handleProjectImagePreview(e) {
+      const file = e.target.files[0];
+      projectImageFile = file || null;
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          projectImageValue = evt.target.result;
+          document.getElementById("proj-img-preview").src = projectImageValue;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function handleProjectUrlPreview(url) {
+      if (url && url.startsWith("http")) {
+        projectImageFile = null;
+        projectImageValue = url;
+        document.getElementById("proj-img-preview").src = url;
+      }
+    }
+
+    function resetProjectForm() {
+      document.getElementById("admin-project-form").reset();
+      document.getElementById("edit-project-id").value = "";
+      document.getElementById("project-form-heading").textContent = "Add Completed or Ongoing Project";
+      document.getElementById("proj-submit-label").textContent = "Save Project";
+      document.getElementById("project-cancel-edit-btn").classList.add("hidden");
+      projectImageValue = "images/expertise_water_plant.png";
+      projectImageFile = null;
+      document.getElementById("proj-img-preview").src = projectImageValue;
+    }
+
+    async function handleSaveProject(e) {
+      e.preventDefault();
+      const editId = document.getElementById("edit-project-id").value.trim();
+      const title = document.getElementById("proj-title").value.trim();
+      const client_name = document.getElementById("proj-client").value.trim();
+      const location = document.getElementById("proj-location").value.trim();
+      const sector = document.getElementById("proj-sector").value.trim() || "Industrial";
+      const system_type = document.getElementById("proj-system").value.trim() || "Water Treatment Plant";
+      const capacity = document.getElementById("proj-capacity").value.trim();
+      const status = document.getElementById("proj-status").value;
+      const completion_date = document.getElementById("proj-date").value || null;
+      const description = document.getElementById("proj-desc").value.trim();
+
+      const image_url = await uploadImageToStorage(projectImageFile, "project", projectImageValue);
+      const payload = { title, client_name, location, sector, system_type, capacity, status, completion_date, description, image_url };
+
+      let savedRemote = false;
+      if (window.supabaseClient) {
+        try {
+          if (editId && !editId.startsWith("local-")) {
+            const { error } = await window.supabaseClient.from("projects").update(payload).eq("id", editId);
+            if (!error) savedRemote = true;
+          } else {
+            const { error } = await window.supabaseClient.from("projects").insert(payload);
+            if (!error) savedRemote = true;
+          }
+        } catch (_err) {}
+      }
+
+      if (!savedRemote) {
+        const localProjects = JSON.parse(localStorage.getItem("kpt_admin_projects") || "[]");
+        if (editId) {
+          const idx = localProjects.findIndex(p => String(p.id) === String(editId));
+          if (idx >= 0) localProjects[idx] = { ...localProjects[idx], ...payload };
+          else localProjects.unshift({ id: editId, ...payload });
+        } else {
+          localProjects.unshift({ id: "local-" + Date.now(), ...payload });
+        }
+        localStorage.setItem("kpt_admin_projects", JSON.stringify(localProjects));
+      }
+
+      resetProjectForm();
+      await renderAdminProjectsList();
+      await renderCalendarGrid();
+    }
+
+    function startEditProject(projectId) {
+      const p = cachedProjects.find(item => String(item.id) === String(projectId));
+      if (!p) return;
+
+      document.getElementById("edit-project-id").value = p.id;
+      document.getElementById("proj-title").value = p.title || "";
+      document.getElementById("proj-client").value = p.client_name || "";
+      document.getElementById("proj-location").value = p.location || "";
+      document.getElementById("proj-sector").value = p.sector || "";
+      document.getElementById("proj-system").value = p.system_type || "";
+      document.getElementById("proj-capacity").value = p.capacity || "";
+      document.getElementById("proj-status").value = p.status || "Completed";
+      document.getElementById("proj-date").value = p.completion_date || "";
+      document.getElementById("proj-desc").value = p.description || "";
+      projectImageValue = p.image_url || "images/expertise_water_plant.png";
+      projectImageFile = null;
+      document.getElementById("proj-img-preview").src = projectImageValue;
+
+      document.getElementById("project-form-heading").textContent = "Edit Project: " + p.title;
+      document.getElementById("proj-submit-label").textContent = "Update Project";
+      document.getElementById("project-cancel-edit-btn").classList.remove("hidden");
+      document.getElementById("section-projects").scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function deleteProject(projectId) {
+      if (!confirm("Delete this project?")) return;
+      if (window.supabaseClient && !String(projectId).startsWith("local-")) {
+        try {
+          await window.supabaseClient.from("projects").delete().eq("id", projectId);
+        } catch (_err) {}
+      }
+      const localProjects = JSON.parse(localStorage.getItem("kpt_admin_projects") || "[]")
+        .filter(p => String(p.id) !== String(projectId));
+      localStorage.setItem("kpt_admin_projects", JSON.stringify(localProjects));
+      await renderAdminProjectsList();
+    }
+
+    async function seedStarterProjects() {
+      const starter = (typeof defaultProjectsData !== "undefined" ? defaultProjectsData : []);
+      if (!starter.length) return;
+      if (window.supabaseClient) {
+        try {
+          const rows = starter.map(({ id, ...rest }) => rest);
+          await window.supabaseClient.from("projects").insert(rows);
+        } catch (_e) {}
+      }
+      const existingLocal = JSON.parse(localStorage.getItem("kpt_admin_projects") || "[]");
+      if (existingLocal.length === 0) {
+        localStorage.setItem("kpt_admin_projects", JSON.stringify(starter));
+      }
+      await renderAdminProjectsList();
+    }
+
+    async function renderAdminProjectsList() {
+      const container = document.getElementById("admin-projects-list");
+      let projects = [];
+
+      if (window.supabaseClient) {
+        try {
+          const { data, error } = await window.supabaseClient
+            .from("projects")
+            .select("*")
+            .order("created_at", { ascending: false });
+          if (!error && Array.isArray(data)) projects = data;
+        } catch (_e) {}
+      }
+
+      if (projects.length === 0) {
+        projects = JSON.parse(localStorage.getItem("kpt_admin_projects") || "[]");
+      }
+
+      cachedProjects = projects;
+      document.getElementById("stat-projects-count").innerText = projects.length;
+
+      if (!container) return;
+      if (projects.length === 0) {
+        container.innerHTML = `<div class="col-span-full p-8 text-center bg-slate-50 rounded-2xl border border-slate-200 text-xs text-slate-500">No saved projects yet. Add a project above or click "+ Import 3 Starter Projects" to edit existing showcase projects.</div>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      projects.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden flex flex-col justify-between";
+        const badgeCls = p.status === "Completed"
+          ? "bg-emerald-100 text-emerald-800"
+          : p.status === "Commissioning"
+            ? "bg-amber-100 text-amber-800"
+            : "bg-blue-100 text-[#0066cc]";
+
+        card.innerHTML = `
+          <div>
+            <div class="h-36 bg-white border-b border-slate-200 relative overflow-hidden">
+              <img src="${escapeHtml(p.image_url || "images/expertise_water_plant.png")}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover" />
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-black ${badgeCls}">${escapeHtml(p.status || "Completed")}</span>
+            </div>
+            <div class="p-4 space-y-1.5 text-xs">
+              <span class="text-[10px] font-bold uppercase text-[#0066cc]">${escapeHtml(p.sector || "Industrial")} • ${escapeHtml(p.location || "")}</span>
+              <h4 class="font-black text-sm text-[#0f2b5c] leading-snug">${escapeHtml(p.title)}</h4>
+              <p class="font-bold text-slate-700">${escapeHtml(p.client_name)}</p>
+              <p class="text-[11px] text-slate-600 line-clamp-2">${escapeHtml(p.description || p.system_type)}</p>
+            </div>
+          </div>
+          <div class="px-4 py-3 border-t border-slate-200 bg-white flex items-center justify-between text-xs">
+            <span class="font-bold text-slate-700">${escapeHtml(p.capacity || p.completion_date || "")}</span>
+            <div class="flex items-center gap-2">
+              <button type="button" data-edit-proj class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#0066cc] hover:bg-blue-100 font-bold text-[11px]">Edit</button>
+              <button type="button" data-del-proj class="px-2.5 py-1 rounded-lg text-red-600 hover:bg-red-50 font-bold text-[11px]">Delete</button>
+            </div>
+          </div>
+        `;
+        card.querySelector("[data-edit-proj]").addEventListener("click", () => startEditProject(p.id));
+        card.querySelector("[data-del-proj]").addEventListener("click", () => deleteProject(p.id));
+        container.appendChild(card);
+      });
+    }
+
+    // ========================================================================
+    // 4. INTERACTIVE ADMIN CALENDAR (calendar_events + inquiry/project dates)
+    // ========================================================================
+    async function loadCalendarEvents() {
+      let events = [];
+      if (window.supabaseClient) {
+        try {
+          const { data, error } = await window.supabaseClient
+            .from("calendar_events")
+            .select("*")
+            .order("event_date", { ascending: true });
+          if (!error && Array.isArray(data)) events = data;
+        } catch (_e) {}
+      }
+      if (events.length === 0) {
+        events = JSON.parse(localStorage.getItem("kpt_admin_calendar") || "[]");
+      }
+      cachedCalEvents = events;
+      document.getElementById("stat-calendar-count").innerText = events.filter(e => e.status === "Scheduled").length;
+    }
+
+    function changeCalMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendarGrid();
+    }
+
+    function goCalToday() {
+      const now = new Date();
+      calYear = now.getFullYear();
+      calMonth = now.getMonth();
+      calSelectedDate = todayIso;
+      document.getElementById("cal-ev-date").value = todayIso;
+      renderCalendarAll();
+    }
+
+    function renderCalendarGrid() {
+      const monthTitle = document.getElementById("cal-month-title");
+      const grid = document.getElementById("cal-days-grid");
+      if (!grid || !monthTitle) return;
+
+      const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      monthTitle.textContent = monthNames[calMonth] + " " + calYear;
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      grid.innerHTML = "";
+
+      for (let i = 0; i < firstDay; i++) {
+        const blank = document.createElement("div");
+        blank.className = "h-14 sm:h-16 rounded-xl bg-slate-50/50";
+        grid.appendChild(blank);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const dayEvents = cachedCalEvents.filter(e => e.event_date === dateStr);
+        const dayProjects = cachedProjects.filter(p => p.completion_date === dateStr);
+        const dayQuotes = cachedInquiries.filter(q => String(q.timestamp || "").slice(0, 10) === dateStr);
+
+        const isSelected = dateStr === calSelectedDate;
+        const isToday = dateStr === todayIso;
+
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = `h-14 sm:h-16 p-1.5 rounded-xl border text-left flex flex-col justify-between transition-all ${
+          isSelected
+            ? "bg-[#0f2b5c] text-white border-[#0f2b5c] shadow-md"
+            : isToday
+              ? "bg-blue-50 border-[#0066cc] text-[#0f2b5c]"
+              : "bg-white hover:bg-slate-50 border-slate-200 text-slate-800"
+        }`;
+
+        cell.innerHTML = `
+          <span class="text-xs font-extrabold leading-none">${day}</span>
+          <div class="flex flex-wrap gap-1">
+            ${dayEvents.length ? `<span class="w-2 h-2 rounded-full ${isSelected ? "bg-sky-300" : "bg-[#0066cc]"}" title="${dayEvents.length} scheduled event(s)"></span>` : ""}
+            ${dayProjects.length ? `<span class="w-2 h-2 rounded-full bg-emerald-500" title="${dayProjects.length} project date(s)"></span>` : ""}
+            ${dayQuotes.length ? `<span class="w-2 h-2 rounded-full bg-amber-500" title="${dayQuotes.length} quotation(s)"></span>` : ""}
+          </div>
+        `;
+
+        cell.addEventListener("click", () => {
+          calSelectedDate = dateStr;
+          document.getElementById("cal-ev-date").value = dateStr;
+          renderCalendarGrid();
+          renderSelectedDayAgenda();
+        });
+        grid.appendChild(cell);
+      }
+    }
+
+    function renderSelectedDayAgenda() {
+      const label = document.getElementById("cal-selected-label");
+      const box = document.getElementById("cal-day-events");
+      if (!box) return;
+
+      if (label) {
+        const dt = new Date(calSelectedDate + "T00:00:00");
+        label.textContent = dt.toLocaleDateString(undefined, { weekday: "short", year: "numeric", month: "short", day: "numeric" });
+      }
+
+      const dayEvents = cachedCalEvents.filter(e => e.event_date === calSelectedDate);
+      const dayProjects = cachedProjects.filter(p => p.completion_date === calSelectedDate);
+      const dayQuotes = cachedInquiries.filter(q => String(q.timestamp || "").slice(0, 10) === calSelectedDate);
+
+      if (!dayEvents.length && !dayProjects.length && !dayQuotes.length) {
+        box.innerHTML = `<p class="text-slate-400 text-xs py-4 text-center">No events on this date. Use the form below to schedule one.</p>`;
+        return;
+      }
+
+      box.innerHTML = "";
+
+      dayEvents.forEach(ev => {
+        const card = document.createElement("div");
+        card.className = "p-3 rounded-xl bg-blue-50/70 border border-blue-200 space-y-1.5";
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded bg-[#0066cc] text-white text-[10px] font-bold">${escapeHtml(ev.event_type)}</span>
+            <span class="text-[10px] font-bold text-slate-600">${escapeHtml(ev.event_time || "")} • ${escapeHtml(ev.status)}</span>
+          </div>
+          <p class="font-bold text-[#0f2b5c]">${escapeHtml(ev.title)}</p>
+          ${ev.client_name || ev.location ? `<p class="text-[11px] text-slate-600">${escapeHtml(ev.client_name)} ${ev.location ? "— " + escapeHtml(ev.location) : ""}</p>` : ""}
+          ${ev.notes ? `<p class="text-[11px] text-slate-500 italic">${escapeHtml(ev.notes)}</p>` : ""}
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" data-cal-edit class="text-[11px] font-bold text-[#0066cc] hover:underline">Edit</button>
+            <button type="button" data-cal-del class="text-[11px] font-bold text-red-600 hover:underline">Delete</button>
+          </div>
+        `;
+        card.querySelector("[data-cal-edit]").addEventListener("click", () => startEditCalEvent(ev));
+        card.querySelector("[data-cal-del]").addEventListener("click", () => deleteCalEvent(ev.id));
+        box.appendChild(card);
+      });
+
+      dayProjects.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "p-3 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1";
+        card.innerHTML = `
+          <span class="text-[10px] font-extrabold uppercase text-emerald-700">Project (${escapeHtml(p.status)})</span>
+          <p class="font-bold text-[#0f2b5c]">${escapeHtml(p.title)}</p>
+          <p class="text-[11px] text-slate-600">${escapeHtml(p.client_name)} • ${escapeHtml(p.location)}</p>
+        `;
+        box.appendChild(card);
+      });
+
+      dayQuotes.forEach(q => {
+        const card = document.createElement("div");
+        card.className = "p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-1";
+        card.innerHTML = `
+          <span class="text-[10px] font-extrabold uppercase text-amber-800">Online Quotation (${escapeHtml(q.refId || "")})</span>
+          <p class="font-bold text-[#0f2b5c]">${escapeHtml(q.name)} — ${escapeHtml(q.product)}</p>
+          <p class="text-[11px] text-slate-600">${escapeHtml(q.phone)} • ${escapeHtml(q.capacity || "")}</p>
+        `;
+        box.appendChild(card);
+      });
+    }
+
+    function resetCalEventForm() {
+      document.getElementById("admin-cal-form").reset();
+      document.getElementById("edit-cal-id").value = "";
+      document.getElementById("cal-ev-date").value = calSelectedDate || todayIso;
+      document.getElementById("cal-form-title").textContent = "Schedule New Event";
+      document.getElementById("cal-cancel-edit").classList.add("hidden");
+    }
+
+    function startEditCalEvent(ev) {
+      document.getElementById("edit-cal-id").value = ev.id;
+      document.getElementById("cal-ev-title").value = ev.title || "";
+      document.getElementById("cal-ev-date").value = ev.event_date || calSelectedDate;
+      document.getElementById("cal-ev-time").value = ev.event_time || "";
+      document.getElementById("cal-ev-type").value = ev.event_type || "Installation";
+      document.getElementById("cal-ev-status").value = ev.status || "Scheduled";
+      document.getElementById("cal-ev-client").value = ev.client_name || "";
+      document.getElementById("cal-ev-location").value = ev.location || "";
+      document.getElementById("cal-ev-notes").value = ev.notes || "";
+      document.getElementById("cal-form-title").textContent = "Edit Scheduled Event";
+      document.getElementById("cal-cancel-edit").classList.remove("hidden");
+    }
+
+    async function handleSaveCalEvent(e) {
+      e.preventDefault();
+      const editId = document.getElementById("edit-cal-id").value.trim();
+      const payload = {
+        title: document.getElementById("cal-ev-title").value.trim(),
+        event_date: document.getElementById("cal-ev-date").value,
+        event_time: document.getElementById("cal-ev-time").value.trim(),
+        event_type: document.getElementById("cal-ev-type").value,
+        status: document.getElementById("cal-ev-status").value,
+        client_name: document.getElementById("cal-ev-client").value.trim(),
+        location: document.getElementById("cal-ev-location").value.trim(),
+        notes: document.getElementById("cal-ev-notes").value.trim()
+      };
+
+      let savedRemote = false;
+      if (window.supabaseClient) {
+        try {
+          if (editId && !editId.startsWith("local-")) {
+            const { error } = await window.supabaseClient.from("calendar_events").update(payload).eq("id", editId);
+            if (!error) savedRemote = true;
+          } else {
+            const { error } = await window.supabaseClient.from("calendar_events").insert(payload);
+            if (!error) savedRemote = true;
+          }
+        } catch (_e) {}
+      }
+
+      if (!savedRemote) {
+        const localCal = JSON.parse(localStorage.getItem("kpt_admin_calendar") || "[]");
+        if (editId) {
+          const idx = localCal.findIndex(item => String(item.id) === String(editId));
+          if (idx >= 0) localCal[idx] = { ...localCal[idx], ...payload };
+          else localCal.push({ id: editId, ...payload });
+        } else {
+          localCal.push({ id: "local-" + Date.now(), ...payload });
+        }
+        localStorage.setItem("kpt_admin_calendar", JSON.stringify(localCal));
+      }
+
+      calSelectedDate = payload.event_date;
+      resetCalEventForm();
+      await renderCalendarAll();
+    }
+
+    async function deleteCalEvent(id) {
+      if (!confirm("Delete this calendar event?")) return;
+      if (window.supabaseClient && !String(id).startsWith("local-")) {
+        try {
+          await window.supabaseClient.from("calendar_events").delete().eq("id", id);
+        } catch (_e) {}
+      }
+      const localCal = JSON.parse(localStorage.getItem("kpt_admin_calendar") || "[]")
+        .filter(item => String(item.id) !== String(id));
+      localStorage.setItem("kpt_admin_calendar", JSON.stringify(localCal));
+      await renderCalendarAll();
+    }
+
+    async function renderCalendarAll() {
+      await loadCalendarEvents();
+      renderCalendarGrid();
+      renderSelectedDayAgenda();
+    }
+
+    // ========================================================================
+    // 5. CATALOG PRODUCTS (custom_products)
+    // ========================================================================
+    function handleImagePreview(e) {
+      const file = e.target.files[0];
+      selectedImageFile = file || null;
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          uploadedImageBase64 = evt.target.result;
+          document.getElementById("img-preview").src = uploadedImageBase64;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function handleUrlPreview(url) {
+      if (url && url.startsWith("http")) {
+        selectedImageFile = null;
+        uploadedImageBase64 = url;
+        document.getElementById("img-preview").src = url;
+      }
+    }
+
+    async function handleAddNewProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById("new-prod-name").value.trim();
+      const category = document.getElementById("new-prod-category").value;
+      const capacity = document.getElementById("new-prod-capacity").value.trim();
+      const badge = document.getElementById("new-prod-badge").value.trim() || "Catalog Item";
+      const overview = document.getElementById("new-prod-overview").value.trim();
+
+      const pressure = document.getElementById("new-prod-pressure").value.trim() || "Standard Pressure";
+      const recovery = document.getElementById("new-prod-recovery").value.trim() || "High Efficiency";
+      const material = document.getElementById("new-prod-material").value.trim() || "SS 304 / FRP";
+      const control = document.getElementById("new-prod-control").value.trim() || "PLC Automatic";
+      const power = document.getElementById("new-prod-power").value.trim() || "415V / 3 Phase / 50 Hz";
+      const apps = document.getElementById("new-prod-apps").value.trim() || "Industrial & Commercial";
+
+      const featuresRaw = document.getElementById("new-prod-features").value.trim();
+      const features = featuresRaw ? featuresRaw.split("\n").map(s => s.trim()).filter(Boolean) : [
+        "Engineered with premium industrial components",
+        "High operational reliability and low maintenance",
+        "Fully tested and calibrated before dispatch"
+      ];
+
+      const benefitsRaw = document.getElementById("new-prod-benefits").value.trim();
+      const benefits = benefitsRaw ? benefitsRaw.split("\n").map(s => s.trim()).filter(Boolean) : [
+        "Consistent performance & high output quality",
+        "Cost-effective and energy efficient"
+      ];
+
+      const storageKey = "prod-" + Date.now();
+      const imageUrl = await uploadImageToStorage(selectedImageFile, storageKey, uploadedImageBase64);
+
+      const specsPayload = {
+        capacity, badge, operatingPressure: pressure, recovery, material,
+        controlPanel: control, power, applications: apps, features, benefits
+      };
+
+      const newProductObj = {
+        id: storageKey, name, category, capacity, badge, overview, image: imageUrl,
+        operatingPressure: pressure, recovery, material, controlPanel: control,
+        power, applications: apps, features, benefits, isCustom: true
+      };
+
+      let savedToSupabase = false;
+      if (window.supabaseClient && window.KPTAuth) {
+        try {
+          const session = await window.KPTAuth.getSession();
+          if (session && session.user) {
+            const { error } = await window.supabaseClient.from("custom_products").insert({
+              user_id: session.user.id,
+              name, category, specs: specsPayload, notes: overview, image_url: imageUrl
+            });
+            if (!error) savedToSupabase = true;
+          }
+        } catch (_err) {}
+      }
+
+      if (!savedToSupabase) {
+        const customProducts = JSON.parse(localStorage.getItem("kpt_custom_products") || "[]");
+        customProducts.unshift(newProductObj);
+        localStorage.setItem("kpt_custom_products", JSON.stringify(customProducts));
+      }
+
+      alert(`Product "${name}" has been successfully saved and published!`);
+      document.getElementById("admin-add-product-form").reset();
+      document.getElementById("img-preview").src = "images/hero_water_plant.png";
+      uploadedImageBase64 = "images/hero_water_plant.png";
+      selectedImageFile = null;
+
+      await renderAdminProductList();
+    }
+
+    async function renderAdminProductList() {
+      const container = document.getElementById("admin-products-list");
+      if (!container) return;
+
+      if (typeof syncProductsFromSupabase === "function") {
+        await syncProductsFromSupabase();
+      }
+
+      const allProducts = typeof getAllProducts === "function" ? getAllProducts() : productsData;
+      document.getElementById("stat-products-count").innerText = allProducts.length;
+      container.innerHTML = "";
+
+      allProducts.forEach(p => {
+        const safeId = escapeHtml(p.id);
+        const safeName = escapeHtml(p.name);
+        const item = document.createElement("div");
+        item.className = "p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-3";
+
+        item.innerHTML = `
+          <div>
+            <div class="h-32 bg-white rounded-xl border border-slate-200 flex items-center justify-center p-2 mb-2 overflow-hidden">
+              <img src="${escapeHtml(p.image)}" alt="${safeName}" class="max-h-full max-w-full object-contain" />
+            </div>
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-[10px] font-bold text-[#0066cc] uppercase">${escapeHtml(p.category)}</span>
+              ${p.isCustom ? '<span class="px-2 py-0.5 bg-green-100 text-green-800 text-[10px] font-black rounded">Custom Added</span>' : '<span class="text-[10px] text-slate-400 font-bold">Standard Catalog</span>'}
+            </div>
+            <h4 class="font-bold text-sm text-[#0f2b5c] line-clamp-1">${safeName}</h4>
+            <p class="text-[11px] text-slate-600 line-clamp-2 mt-1">${escapeHtml(p.overview)}</p>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-xs">
+            <span class="font-bold text-slate-900">${escapeHtml(p.capacity)}</span>
+            ${p.isCustom ? `<button type="button" data-delete-product="${safeId}" class="text-red-600 hover:underline font-bold text-[11px]">Delete</button>` : '<span class="text-slate-400 text-[10px]">Permanent</span>'}
+          </div>
+        `;
+
+        item.querySelector("[data-delete-product]")?.addEventListener("click", () => deleteCustomProduct(p.id));
+        container.appendChild(item);
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    async function deleteCustomProduct(id) {
+      if (!confirm("Are you sure you want to delete this custom product?")) return;
+      if (window.supabaseClient) {
+        try { await window.supabaseClient.from("custom_products").delete().eq("id", id); } catch (_err) {}
+      }
+      let customProducts = JSON.parse(localStorage.getItem("kpt_custom_products") || "[]");
+      customProducts = customProducts.filter(p => String(p.id) !== String(id));
+      localStorage.setItem("kpt_custom_products", JSON.stringify(customProducts));
+      await renderAdminProductList();
+    }
+
+    async function resetToFactoryCatalog() {
+      if (!confirm("Reset to default 8 standard catalog systems?")) return;
+      if (window.supabaseClient) {
+        try { await window.supabaseClient.from("custom_products").delete().neq("id", "00000000-0000-0000-0000-000000000000"); } catch (_err) {}
+      }
+      localStorage.removeItem("kpt_custom_products");
+      await renderAdminProductList();
     }
 
     async function handleAdminLogout() {
@@ -795,8 +1577,15 @@
     document.addEventListener("DOMContentLoaded", async () => {
       const ok = await verifyAdminSession();
       if (!ok) return;
-      await renderAdminProductList();
-      await renderInquiriesInbox();
+      document.getElementById("cal-ev-date").value = todayIso;
+      await Promise.all([
+        renderInquiriesInbox(),
+        renderVisitorsAndLogins(),
+        renderAdminProjectsList(),
+        renderCalendarAll(),
+        renderAdminProductList()
+      ]);
+      if (window.lucide) window.lucide.createIcons();
     });
   </script>
 </body>

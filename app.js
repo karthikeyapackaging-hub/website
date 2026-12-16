@@ -531,9 +531,109 @@ document.addEventListener("DOMContentLoaded", () => {
   // Re-render header auth state when Supabase login state changes
   window.addEventListener("kpt-auth-changed", () => setupNavUserState());
 
-  // Sync custom products from Supabase (if configured & table exists)
+  // Sync custom products & completed projects from Supabase (if configured & tables exist)
   syncProductsFromSupabase();
+  if (document.getElementById("public-projects-grid")) {
+    syncPublicProjects();
+  }
+
+  // Record site visit for Admin Visitors & Logins dashboard
+  if (window.KPTAuth && typeof window.KPTAuth.ready === "function" && typeof window.KPTAuth.logVisit === "function") {
+    window.KPTAuth.ready().then((user) => window.KPTAuth.logVisit("pageview", user));
+  }
 });
+
+const defaultProjectsData = [
+  {
+    id: "proj-default-1",
+    title: "High-Recovery Process RO & Pre-Filtration Plant",
+    client_name: "Avanthi Frozen Foods Pvt. Ltd.",
+    location: "Kakinada, Andhra Pradesh",
+    sector: "Seafood & Marine",
+    system_type: "Reverse Osmosis (RO) + MGF + ACF",
+    capacity: "25,000 LPH",
+    status: "Completed",
+    completion_date: "2025-11-15",
+    description: "Turnkey SS 304 skid RO plant delivering ultra-clean chilling and processing water for export seafood operations.",
+    image_url: "images/expertise_water_plant.png"
+  },
+  {
+    id: "proj-default-2",
+    title: "Boiler Feed DM & Mixed Bed Polishing Unit",
+    client_name: "Paramesu Biotech Ltd.",
+    location: "East Godavari, Andhra Pradesh",
+    sector: "Biotechnology & Starch",
+    system_type: "Demineralization (DM) + Mixed Bed",
+    capacity: "15 m³/hr",
+    status: "Completed",
+    completion_date: "2026-02-20",
+    description: "PLC-automated SAC/SBA + Mixed Bed polisher achieving < 0.1 µS/cm conductivity for continuous boiler feed.",
+    image_url: "images/expertise_turnkey_skid.png"
+  },
+  {
+    id: "proj-default-3",
+    title: "Effluent Treatment & Water Recycling System",
+    client_name: "Nekkanti Mega Food Park Pvt. Ltd.",
+    location: "Andhra Pradesh",
+    sector: "Mega Food Park",
+    system_type: "ETP + UF Reuse Plant",
+    capacity: "100 KLD",
+    status: "Completed",
+    completion_date: "2026-06-10",
+    description: "Complete effluent treatment and ultrafiltration water recovery skid built for industrial compliance and reuse.",
+    image_url: "images/expertise_wastewater_stp.png"
+  }
+];
+
+async function syncPublicProjects() {
+  const grid = document.getElementById("public-projects-grid");
+  if (!grid) return;
+
+  let projects = [];
+  if (window.supabaseClient) {
+    try {
+      const { data, error } = await window.supabaseClient
+        .from("projects")
+        .select("id, title, client_name, location, sector, system_type, capacity, status, completion_date, description, image_url")
+        .order("created_at", { ascending: false });
+      if (!error && Array.isArray(data) && data.length > 0) {
+        projects = data;
+      }
+    } catch (_err) {}
+  }
+
+  if (projects.length === 0) {
+    const localProjects = JSON.parse(localStorage.getItem("kpt_admin_projects") || "[]");
+    projects = localProjects.length > 0 ? localProjects : defaultProjectsData;
+  }
+
+  grid.innerHTML = projects.map(p => {
+    const statusCls = p.status === "Completed"
+      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+      : p.status === "Commissioning"
+        ? "bg-amber-50 text-amber-700 border-amber-200"
+        : "bg-blue-50 text-[#0066cc] border-blue-200";
+    return `
+      <article class="kpt-card rounded-2xl overflow-hidden bg-white border border-slate-200 flex flex-col">
+        <div class="relative h-48 bg-slate-100 border-b border-slate-200 overflow-hidden">
+          <img src="${escapeHtml(p.image_url || "images/expertise_water_plant.png")}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover" loading="lazy" />
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-extrabold border ${statusCls}">${escapeHtml(p.status || "Completed")}</span>
+          ${p.capacity ? `<span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-[#0f2b5c] text-white text-[11px] font-bold">${escapeHtml(p.capacity)}</span>` : ""}
+        </div>
+        <div class="p-5 flex-1 flex flex-col space-y-2 text-xs">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#0066cc]">${escapeHtml(p.sector || "Industrial")} • ${escapeHtml(p.location || "India")}</span>
+          <h3 class="text-base font-black text-[#0f2b5c] leading-snug">${escapeHtml(p.title)}</h3>
+          <p class="font-bold text-slate-700">Client: ${escapeHtml(p.client_name)}</p>
+          <p class="text-slate-600 leading-relaxed flex-1">${escapeHtml(p.description || p.system_type)}</p>
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <span>${escapeHtml(p.system_type || "")}</span>
+            <span>${p.completion_date ? escapeHtml(p.completion_date) : ""}</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
 
 // 7. RENDER PRODUCTS PAGE (Filter + Live Search + Side-by-Side Compare)
 let activeProductFilter = "all";
