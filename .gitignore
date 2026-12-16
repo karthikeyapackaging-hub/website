@@ -4,15 +4,8 @@
 
 # Environment files (never commit real .env files)
 .env
-.env.*
-!.env.example
-cloud-run-api/.env
-cloud-run-api/.env.*
-!cloud-run-api/.env.example
-
-# Node dependencies
-node_modules/
-cloud-run-api/node_modules/
+.env.local
+.env.*.local
 
 # OS / editor junk
 .DS_Store

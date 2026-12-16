@@ -1328,53 +1328,52 @@ function setupQuoteForm() {
   }
 }
 
-// Dispatch Email notification via Google Cloud Run (/api/quote-notify)
-// Keeps WEB3FORMS_ACCESS_KEY strictly on the server (never exposed in browser JS).
-async function dispatchEmailToAdmin(data, isE2ee) {
+// Dispatch Email notification to Admin (PII-free when E2EE is active)
+function dispatchEmailToAdmin(data, isE2ee) {
   const kptEnv = window.__KPT_ENV__ || {};
-  const payload = isE2ee
-    ? {
-        isE2ee: true,
-        refId: data.refId,
-        product: data.product,
-        capacity: data.capacity,
-        timestamp: data.timestamp
-      }
-    : {
-        isE2ee: false,
-        refId: data.refId,
-        name: data.name,
-        phone: data.phone,
-        email: data.email,
-        product: data.product,
-        capacity: data.capacity,
-        location: data.location,
-        message: data.message,
-        timestamp: data.timestamp
-      };
+  const payload = {
+    access_key: kptEnv.WEB3FORMS_ACCESS_KEY || "02b23a9a-7a54-469b-9c76-2f1636c0d60c",
+    to_email: "karthikeyapackaging@gmail.com",
+    subject: isE2ee
+      ? `New E2EE Encrypted Quotation [Ref: ${data.refId}]`
+      : `New Requirement Inquiry [Ref: ${data.refId}] from ${data.name}`,
+    from_name: "KPT Website Lead Engine",
+    message: isE2ee
+      ? `
+NEW END-TO-END ENCRYPTED QUOTATION RECEIVED:
+------------------------------------------------
+• Reference ID: ${data.refId}
+• Selected System: ${data.product}
+• Capacity Range: ${data.capacity}
+• Submission Timestamp: ${data.timestamp}
+• Client Details: [RSA-OAEP + AES-256-GCM Encrypted]
+Open your Admin Portal and unlock the E2EE Vault to decrypt client contact details.
+------------------------------------------------
+      `
+      : `
+NEW CUSTOMER REQUIREMENT SUBMITTED VIA WEBSITE:
+------------------------------------------------
+• Reference ID: ${data.refId}
+• Customer Name: ${data.name}
+• Phone / WhatsApp: ${data.phone}
+• Email: ${data.email}
+• Selected Plant / System: ${data.product}
+• Capacity Range: ${data.capacity}
+• Plant Location: ${data.location}
+• Requirement Note: ${data.message}
+• Submission Timestamp: ${data.timestamp}
+------------------------------------------------
+Karthikeya Packaging Technologies, Kakinada (A.P.)
+      `
+  };
 
-  const primaryUrl = (kptEnv.API_BASE_URL || "") + "/api/quote-notify";
-  const sendPost = (url) =>
-    fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload)
-    });
-
-  try {
-    const resp = await sendPost(primaryUrl);
-    if (
-      !resp.ok &&
-      !kptEnv.API_BASE_URL &&
-      (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") &&
-      window.location.port !== "8080" &&
-      (resp.status === 404 || resp.status === 501)
-    ) {
-      await sendPost("http://127.0.0.1:8080/api/quote-notify");
-    }
-  } catch (err) {
-    console.log("Cloud Run quote notification background trigger:", err);
-  }
+  fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(payload)
+  }).catch(err => {
+    console.log("Email dispatch background trigger:", err);
+  });
 }
 
 // Save inquiry to Supabase customer_inquiries (with End-to-End Encryption when active)
