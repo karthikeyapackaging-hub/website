@@ -389,3 +389,71 @@ create policy "calendar_events_admin_all"
 
 revoke all on public.calendar_events from anon;
 grant select, insert, update, delete on public.calendar_events to authenticated;
+
+-- ==========================================================================
+-- 8. END-TO-END ENCRYPTION (E2EE) PUBLIC KEY & ADMIN WRAPPED KEYSTORE
+-- ==========================================================================
+create table if not exists public.e2ee_public_keys (
+  id text primary key default 'primary',
+  public_jwk jsonb not null,
+  is_active boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+drop trigger if exists e2ee_public_keys_set_updated_at on public.e2ee_public_keys;
+create trigger e2ee_public_keys_set_updated_at
+  before update on public.e2ee_public_keys
+  for each row execute function public.set_updated_at();
+
+alter table public.e2ee_public_keys enable row level security;
+
+drop policy if exists "e2ee_public_read" on public.e2ee_public_keys;
+create policy "e2ee_public_read"
+  on public.e2ee_public_keys for select
+  to anon, authenticated
+  using (is_active = true);
+
+drop policy if exists "e2ee_public_admin_write" on public.e2ee_public_keys;
+create policy "e2ee_public_admin_write"
+  on public.e2ee_public_keys for all
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+revoke all on public.e2ee_public_keys from anon;
+grant select on public.e2ee_public_keys to anon, authenticated;
+grant insert, update, delete on public.e2ee_public_keys to authenticated;
+
+create table if not exists public.admin_vault (
+  id text primary key default 'primary',
+  salt text not null,
+  iv text not null,
+  wrapped_private_key text not null,
+  public_jwk jsonb not null,
+  iterations integer not null default 310000,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+drop trigger if exists admin_vault_set_updated_at on public.admin_vault;
+create trigger admin_vault_set_updated_at
+  before update on public.admin_vault
+  for each row execute function public.set_updated_at();
+
+alter table public.admin_vault enable row level security;
+
+drop policy if exists "admin_vault_admin_only" on public.admin_vault;
+create policy "admin_vault_admin_only"
+  on public.admin_vault for all
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+revoke all on public.admin_vault from anon;
+grant select, insert, update, delete on public.admin_vault to authenticated;
+
+-- Ensure existing admin user profile has role = 'admin'
+update public.profiles
+set role = 'admin'
+where lower(email) = lower('karthikeyapackaging@gmail.com');

@@ -1,25 +1,37 @@
 /**
- * Karthikeya Packaging Technologies (KPT) - Shared Supabase & Google Identity Services Client
- * Connected to live schema: public.profiles, public.custom_products,
- * public.customer_inquiries, and Storage bucket product-images.
+ * Karthikeya Packaging Technologies (KPT) - Hardened Supabase & GIS Client
+ * - Zero hardcoded admin credentials or admin emails in frontend JS.
+ * - Auth session stored in tab-scoped sessionStorage (auto-clears on browser close).
+ * - Client PII kept in private closure RAM (never written in plaintext to localStorage).
  */
 (function () {
   "use strict";
 
   const SUPABASE_URL = "https://ywdfcwaqjvmmdgmrcldc.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0kNoWwMLgW9Y-A-6ARtoPA_8t_pwdRb";
-  const ADMIN_EMAIL = "karthikeyapackaging@gmail.com";
-
-  // Google Cloud OAuth 2.0 Web Client ID
   const GOOGLE_CLIENT_ID = "439217028795-n1pk1otknfdhqvsie5760374mad3i7dr.apps.googleusercontent.com";
 
+  // Scrub any legacy plaintext PII keys from localStorage
+  try {
+    ["kpt_current_user", "kpt_site_visits_log", "kpt_customer_inquiries"].forEach((k) => {
+      localStorage.removeItem(k);
+    });
+    // Also remove old Supabase localStorage tokens if migrating to sessionStorage
+    Object.keys(localStorage).forEach((k) => {
+      if (k.startsWith("sb-") && k.endsWith("-auth-token")) {
+        localStorage.removeItem(k);
+      }
+    });
+  } catch (_e) {}
+
   if (!window.supabase || typeof window.supabase.createClient !== "function") {
-    console.warn("Supabase JS SDK not loaded; falling back to local mode.");
+    console.warn("Supabase JS SDK not loaded.");
     return;
   }
 
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
     auth: {
+      storage: window.sessionStorage,
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: true
@@ -27,6 +39,9 @@
   });
 
   window.supabaseClient = client;
+
+  // Private in-memory session state (not exposed as raw localStorage)
+  let memoryUser = null;
 
   async function generateNoncePair() {
     const bytes = new Uint8Array(24);
@@ -51,9 +66,9 @@
     return null;
   }
 
-  async function syncSessionToLocal(session) {
+  async function syncSessionToMemory(session) {
     if (!session || !session.user) {
-      localStorage.removeItem("kpt_current_user");
+      memoryUser = null;
       window.dispatchEvent(new CustomEvent("kpt-auth-changed", { detail: null }));
       return null;
     }
@@ -63,10 +78,7 @@
     const profile = await fetchProfile(user);
 
     let role = profile && profile.role ? profile.role : "customer";
-    if (
-      (user.app_metadata && user.app_metadata.role === "admin") ||
-      (user.email || "").toLowerCase() === ADMIN_EMAIL
-    ) {
+    if (user.app_metadata && user.app_metadata.role === "admin") {
       role = "admin";
     }
 
@@ -74,9 +86,9 @@
       (profile && profile.full_name) ||
       meta.full_name ||
       meta.name ||
-      (role === "admin" ? "Mr. A. Srinivasu (Proprietor)" : (user.email || "Client").split("@")[0]);
+      (user.email || "Client").split("@")[0];
 
-    const userSession = {
+    memoryUser = {
       id: user.id,
       role: role,
       name: displayName,
@@ -88,18 +100,17 @@
       loginTime: new Date().toISOString()
     };
 
-    localStorage.setItem("kpt_current_user", JSON.stringify(userSession));
-    window.dispatchEvent(new CustomEvent("kpt-auth-changed", { detail: userSession }));
-    return userSession;
+    window.dispatchEvent(new CustomEvent("kpt-auth-changed", { detail: { role: memoryUser.role, name: memoryUser.name } }));
+    return memoryUser;
   }
 
   const readyPromise = client.auth
     .getSession()
-    .then(({ data }) => syncSessionToLocal(data ? data.session : null))
+    .then(({ data }) => syncSessionToMemory(data ? data.session : null))
     .catch(() => null);
 
   client.auth.onAuthStateChange((_event, session) => {
-    syncSessionToLocal(session);
+    syncSessionToMemory(session);
   });
 
   function getOrCreateVisitorSessionId() {
@@ -134,47 +145,27 @@
     if (path.endsWith("/admin.html") || path === "admin.html") return;
 
     const sessionId = getOrCreateVisitorSessionId();
-    const cachedUser = explicitUser || JSON.parse(localStorage.getItem("kpt_current_user") || "null");
-    const entry = {
-      session_id: sessionId,
-      event_type: eventType === "login" ? "login" : "pageview",
-      page_path: path + (window.location.search || ""),
-      referrer: document.referrer || "Direct",
-      device_info: summarizeDevice(),
-      user_id: cachedUser && cachedUser.id ? cachedUser.id : null,
-      user_email: cachedUser && cachedUser.email ? cachedUser.email : "",
-      user_name: cachedUser && cachedUser.name ? cachedUser.name : "Guest Visitor",
-      timestamp: new Date().toISOString()
-    };
-
-    try {
-      const localVisits = JSON.parse(localStorage.getItem("kpt_site_visits_log") || "[]");
-      localVisits.unshift(entry);
-      localStorage.setItem("kpt_site_visits_log", JSON.stringify(localVisits.slice(0, 120)));
-    } catch (_e) {}
-
+    const active = explicitUser || memoryUser;
     try {
       await client.from("site_visits").insert({
-        session_id: entry.session_id,
-        event_type: entry.event_type,
-        page_path: entry.page_path,
-        referrer: entry.referrer,
-        device_info: entry.device_info,
-        user_id: entry.user_id,
-        user_email: entry.user_email,
-        user_name: entry.user_name
+        session_id: sessionId,
+        event_type: eventType === "login" ? "login" : "pageview",
+        page_path: path + (window.location.search || ""),
+        referrer: document.referrer || "Direct",
+        device_info: summarizeDevice(),
+        user_id: active && active.id ? active.id : null,
+        user_email: active && active.email ? active.email : "",
+        user_name: active && active.name ? active.name : "Guest Visitor"
       });
-    } catch (_err) {
-      // Table optional until SQL schema update is applied
-    }
+    } catch (_err) {}
   }
 
   window.KPTAuth = {
-    adminEmail: ADMIN_EMAIL,
     googleClientId: GOOGLE_CLIENT_ID,
     generateNoncePair: generateNoncePair,
     logVisit: logVisit,
     ready: () => readyPromise,
+    getCachedUser: () => (memoryUser ? { ...memoryUser } : null),
     getSession: async () => {
       const { data } = await client.auth.getSession();
       return data ? data.session : null;
@@ -182,23 +173,26 @@
     getCurrentUser: async () => {
       await readyPromise;
       const { data } = await client.auth.getSession();
-      return syncSessionToLocal(data ? data.session : null);
+      return syncSessionToMemory(data ? data.session : null);
     },
     signInWithGoogleIdToken: async (idToken, rawNonce) => {
       const payload = { provider: "google", token: idToken };
       if (rawNonce) payload.nonce = rawNonce;
       const { data, error } = await client.auth.signInWithIdToken(payload);
       if (error) throw error;
-      return syncSessionToLocal(data ? data.session : null);
+      return syncSessionToMemory(data ? data.session : null);
     },
     signOut: async () => {
+      if (window.KPTCrypto && typeof window.KPTCrypto.lockVault === "function") {
+        window.KPTCrypto.lockVault();
+      }
       if (window.google && window.google.accounts && window.google.accounts.id) {
         try {
           window.google.accounts.id.disableAutoSelect();
         } catch (_err) {}
       }
       await client.auth.signOut();
-      localStorage.removeItem("kpt_current_user");
+      memoryUser = null;
       window.dispatchEvent(new CustomEvent("kpt-auth-changed", { detail: null }));
     }
   };

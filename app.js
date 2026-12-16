@@ -1268,7 +1268,7 @@ function setupQuoteForm() {
 
   function prefillLoggedInClient() {
     if (!form) return;
-    const user = JSON.parse(localStorage.getItem("kpt_current_user") || "null");
+    const user = window.KPTAuth && typeof window.KPTAuth.getCachedUser === "function" ? window.KPTAuth.getCachedUser() : null;
     if (!user) return;
     const nameEl = document.getElementById("quote-name");
     const emailEl = document.getElementById("quote-email");
@@ -1283,7 +1283,7 @@ function setupQuoteForm() {
   window.addEventListener("kpt-auth-changed", prefillLoggedInClient);
 
   if (form) {
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       
       const reqId = "KPT-REQ-" + Math.floor(1000 + Math.random() * 9000);
@@ -1299,12 +1299,11 @@ function setupQuoteForm() {
         timestamp: new Date().toISOString()
       };
 
-      // 1. Send email automatically to karthikeyapackaging@gmail.com
-      dispatchEmailToAdmin(formData);
+      // 1. Encrypt & save inquiry to Supabase customer_inquiries (E2EE when Vault key is active)
+      const isE2ee = await saveInquiryToSupabase(formData);
 
-      // 2. Save inquiry to Supabase (if configured) and local Admin Inbox fallback
-      saveInquiryToSupabase(formData);
-      saveInquiryToAdminLog(formData);
+      // 2. Send email alert (metadata-only if E2EE is active so client PII never leaks)
+      dispatchEmailToAdmin(formData, isE2ee);
 
       // 3. Show instant web popup to visitor
       showSubmissionSuccessPopup(formData);
@@ -1329,15 +1328,28 @@ function setupQuoteForm() {
   }
 }
 
-// Dispatch Email to karthikeyapackaging@gmail.com
-function dispatchEmailToAdmin(data) {
-  // Using Web3Forms endpoint configured for karthikeyapackaging@gmail.com
+// Dispatch Email notification to Admin (PII-free when E2EE is active)
+function dispatchEmailToAdmin(data, isE2ee) {
   const payload = {
-    access_key: "02b23a9a-7a54-469b-9c76-2f1636c0d60c", // Free Web3Forms public handler
+    access_key: "02b23a9a-7a54-469b-9c76-2f1636c0d60c",
     to_email: "karthikeyapackaging@gmail.com",
-    subject: `New Requirement Inquiry [Ref: ${data.refId}] from ${data.name}`,
+    subject: isE2ee
+      ? `New E2EE Encrypted Quotation [Ref: ${data.refId}]`
+      : `New Requirement Inquiry [Ref: ${data.refId}] from ${data.name}`,
     from_name: "KPT Website Lead Engine",
-    message: `
+    message: isE2ee
+      ? `
+NEW END-TO-END ENCRYPTED QUOTATION RECEIVED:
+------------------------------------------------
+• Reference ID: ${data.refId}
+• Selected System: ${data.product}
+• Capacity Range: ${data.capacity}
+• Submission Timestamp: ${data.timestamp}
+• Client Details: [RSA-OAEP + AES-256-GCM Encrypted]
+Open your Admin Portal and unlock the E2EE Vault to decrypt client contact details.
+------------------------------------------------
+      `
+      : `
 NEW CUSTOMER REQUIREMENT SUBMITTED VIA WEBSITE:
 ------------------------------------------------
 • Reference ID: ${data.refId}
@@ -1351,7 +1363,7 @@ NEW CUSTOMER REQUIREMENT SUBMITTED VIA WEBSITE:
 • Submission Timestamp: ${data.timestamp}
 ------------------------------------------------
 Karthikeya Packaging Technologies, Kakinada (A.P.)
-    `
+      `
   };
 
   fetch("https://api.web3forms.com/submit", {
@@ -1363,9 +1375,10 @@ Karthikeya Packaging Technologies, Kakinada (A.P.)
   });
 }
 
-// Save inquiry to Supabase customer_inquiries table
+// Save inquiry to Supabase customer_inquiries (with End-to-End Encryption when active)
 async function saveInquiryToSupabase(data) {
-  if (!window.supabaseClient) return;
+  if (!window.supabaseClient) return false;
+  let usedE2ee = false;
   try {
     let userId = null;
     if (window.KPTAuth && typeof window.KPTAuth.getSession === "function") {
@@ -1373,8 +1386,7 @@ async function saveInquiryToSupabase(data) {
       if (session && session.user) userId = session.user.id;
     }
 
-    const formattedMessage = `[Ref: ${data.refId}] ${data.message}`;
-    const { error } = await window.supabaseClient.from("customer_inquiries").insert({
+    let insertRow = {
       user_id: userId,
       name: data.name,
       email: data.email,
@@ -1382,27 +1394,57 @@ async function saveInquiryToSupabase(data) {
       company: data.location,
       product: data.product,
       budget: data.capacity,
-      message: formattedMessage,
+      message: `[Ref: ${data.refId}] ${data.message}`,
       source: "website",
       status: "new"
-    });
+    };
+
+    // Check if Admin E2EE Public Key is published in Supabase
+    if (window.KPTCrypto && window.KPTCrypto.isSupported()) {
+      try {
+        const { data: keyRow } = await window.supabaseClient
+          .from("e2ee_public_keys")
+          .select("public_jwk")
+          .eq("id", "primary")
+          .eq("is_active", true)
+          .maybeSingle();
+
+        if (keyRow && keyRow.public_jwk) {
+          const envelope = await window.KPTCrypto.encryptPayloadForAdmin(keyRow.public_jwk, {
+            refId: data.refId,
+            name: data.name,
+            phone: data.phone,
+            email: data.email,
+            location: data.location,
+            capacity: data.capacity,
+            message: data.message,
+            timestamp: data.timestamp
+          });
+          insertRow = {
+            user_id: userId,
+            name: "E2EE Protected",
+            email: "e2ee@protected.local",
+            phone: "E2EE Protected",
+            company: "Encrypted",
+            product: data.product,
+            budget: data.capacity,
+            message: envelope,
+            source: "website-e2ee",
+            status: "new"
+          };
+          usedE2ee = true;
+        }
+      } catch (_encErr) {}
+    }
+
+    const { error } = await window.supabaseClient.from("customer_inquiries").insert(insertRow);
     if (error) {
       console.warn("Supabase inquiry insert skipped:", error.message);
     }
   } catch (e) {
     console.warn("Supabase inquiry insert error:", e);
   }
-}
-
-// Save inquiry to Admin Inbox Log (local fallback)
-function saveInquiryToAdminLog(data) {
-  try {
-    const inquiries = JSON.parse(localStorage.getItem("kpt_customer_inquiries") || "[]");
-    inquiries.unshift(data);
-    localStorage.setItem("kpt_customer_inquiries", JSON.stringify(inquiries));
-  } catch(e) {
-    console.error("Inquiry logging error:", e);
-  }
+  return usedE2ee;
 }
 
 // Interactive Web Popup upon Form Submission
@@ -1508,7 +1550,7 @@ function showSubmissionSuccessPopup(data) {
 
 // 10. SETUP NAVIGATION USER STATE
 function setupNavUserState() {
-  const user = JSON.parse(localStorage.getItem("kpt_current_user") || "null");
+  const user = window.KPTAuth && typeof window.KPTAuth.getCachedUser === "function" ? window.KPTAuth.getCachedUser() : null;
   const authContainer = document.getElementById("nav-auth-container");
 
   if (authContainer) {
@@ -1610,7 +1652,6 @@ function setupNavUserState() {
 }
 
 window.handleLogout = function() {
-  localStorage.removeItem("kpt_current_user");
   if (window.KPTAuth && typeof window.KPTAuth.signOut === "function") {
     window.KPTAuth.signOut().finally(function () { window.location.reload(); });
   } else {
