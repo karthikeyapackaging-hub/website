@@ -335,28 +335,29 @@ function escapeHtml(str) {
 let remoteCustomProducts = null;
 
 function normalizeProductRow(row) {
+  const specs = (row && typeof row.specs === "object" && row.specs !== null) ? row.specs : {};
   return {
-    id: row.id,
-    name: row.name,
+    id: String(row.id),
+    name: row.name || "Custom Water Treatment System",
     category: row.category || "water-treatment-plants",
-    capacity: row.capacity || "",
-    badge: row.badge || "Catalog Item",
-    overview: row.overview || "",
-    image: row.image || "images/hero_water_plant.png",
-    operatingPressure: row.operating_pressure || row.operatingPressure || "",
-    recovery: row.recovery || "",
-    material: row.material || "",
-    controlPanel: row.control_panel || row.controlPanel || "",
-    power: row.power || "",
-    applications: row.applications || "",
-    features: Array.isArray(row.features) ? row.features : [],
-    benefits: Array.isArray(row.benefits) ? row.benefits : [],
-    processDiagram: row.process_diagram || row.processDiagram || "",
+    capacity: specs.capacity || row.capacity || "Custom Capacity",
+    badge: specs.badge || row.badge || "Catalog Item",
+    overview: row.notes || specs.overview || row.overview || "",
+    image: row.image_url || row.image || "images/hero_water_plant.png",
+    operatingPressure: specs.operatingPressure || row.operating_pressure || "",
+    recovery: specs.recovery || row.recovery || "",
+    material: specs.material || row.material || "",
+    controlPanel: specs.controlPanel || row.control_panel || "",
+    power: specs.power || row.power || "",
+    applications: specs.applications || row.applications || "",
+    features: Array.isArray(specs.features) ? specs.features : (Array.isArray(row.features) ? row.features : []),
+    benefits: Array.isArray(specs.benefits) ? specs.benefits : (Array.isArray(row.benefits) ? row.benefits : []),
+    processDiagram: specs.processDiagram || row.process_diagram || "",
     isCustom: true
   };
 }
 
-// Helper: Get all products (Supabase / localStorage custom + base catalog)
+// Helper: Get all products (Supabase custom_products / localStorage fallback + base catalog)
 function getAllProducts() {
   const localCustom = JSON.parse(localStorage.getItem("kpt_custom_products") || "[]");
   const custom = Array.isArray(remoteCustomProducts) ? remoteCustomProducts : localCustom;
@@ -367,8 +368,8 @@ async function syncProductsFromSupabase() {
   if (!window.supabaseClient) return;
   try {
     const { data, error } = await window.supabaseClient
-      .from("products")
-      .select("*")
+      .from("custom_products")
+      .select("id, user_id, name, category, specs, notes, image_url, created_at")
       .order("created_at", { ascending: false });
     if (error || !Array.isArray(data)) return;
     remoteCustomProducts = data.map(normalizeProductRow);
@@ -383,7 +384,7 @@ async function syncProductsFromSupabase() {
       renderHomeFeaturedProducts();
     }
   } catch (_err) {
-    // Graceful fallback to local catalog if Supabase table is not yet created
+    // Graceful fallback to local catalog if RLS blocks anon reads or offline
   }
 }
 
@@ -839,8 +840,31 @@ function setupQuoteForm() {
   const prodParam = urlParams.get("product");
   const productSelect = document.getElementById("quote-product-select");
   if (prodParam && productSelect) {
+    const hasOption = Array.from(productSelect.options).some(opt => opt.value === prodParam);
+    if (!hasOption) {
+      const extraOpt = document.createElement("option");
+      extraOpt.value = prodParam;
+      extraOpt.textContent = prodParam;
+      productSelect.appendChild(extraOpt);
+    }
     productSelect.value = prodParam;
   }
+
+  function prefillLoggedInClient() {
+    if (!form) return;
+    const user = JSON.parse(localStorage.getItem("kpt_current_user") || "null");
+    if (!user) return;
+    const nameEl = document.getElementById("quote-name");
+    const emailEl = document.getElementById("quote-email");
+    const phoneEl = document.getElementById("quote-phone");
+    const locEl = document.getElementById("quote-location");
+    if (nameEl && !nameEl.value && user.name) nameEl.value = user.name;
+    if (emailEl && !emailEl.value && user.email) emailEl.value = user.email;
+    if (phoneEl && !phoneEl.value && user.phone) phoneEl.value = user.phone;
+    if (locEl && !locEl.value && user.company) locEl.value = user.company;
+  }
+  prefillLoggedInClient();
+  window.addEventListener("kpt-auth-changed", prefillLoggedInClient);
 
   if (form) {
     form.addEventListener("submit", (e) => {
@@ -923,19 +947,28 @@ Karthikeya Packaging Technologies, Kakinada (A.P.)
   });
 }
 
-// Save inquiry to Supabase inquiries table
+// Save inquiry to Supabase customer_inquiries table
 async function saveInquiryToSupabase(data) {
   if (!window.supabaseClient) return;
   try {
-    const { error } = await window.supabaseClient.from("inquiries").insert({
-      ref_id: data.refId,
+    let userId = null;
+    if (window.KPTAuth && typeof window.KPTAuth.getSession === "function") {
+      const session = await window.KPTAuth.getSession();
+      if (session && session.user) userId = session.user.id;
+    }
+
+    const formattedMessage = `[Ref: ${data.refId}] ${data.message}`;
+    const { error } = await window.supabaseClient.from("customer_inquiries").insert({
+      user_id: userId,
       name: data.name,
-      phone: data.phone,
       email: data.email,
-      location: data.location,
+      phone: data.phone,
+      company: data.location,
       product: data.product,
-      capacity: data.capacity,
-      message: data.message
+      budget: data.capacity,
+      message: formattedMessage,
+      source: "website",
+      status: "new"
     });
     if (error) {
       console.warn("Supabase inquiry insert skipped:", error.message);
@@ -1072,13 +1105,13 @@ function setupNavUserState() {
       </a>
       <button onclick="handleLogout()" class="text-xs text-sky-200 hover:text-white font-semibold whitespace-nowrap">Logout</button>
     `;
-  } else if (user && user.role === "public") {
+  } else if (user && (user.role === "customer" || user.role === "public")) {
     const firstName = escapeHtml(String(user.name || "Client").split(" ")[0]);
     authContainer.innerHTML = `
-      <span class="text-xs font-bold text-sky-50 flex items-center gap-1 whitespace-nowrap">
+      <a href="login.html#my-quotes" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-sky-50 flex items-center gap-1.5 whitespace-nowrap transition-colors">
         <i data-lucide="user" class="w-3.5 h-3.5 text-sky-300"></i>
         <span>Hi, ${firstName}</span>
-      </span>
+      </a>
       <button onclick="handleLogout()" class="text-xs text-sky-200 hover:text-white font-semibold whitespace-nowrap">Logout</button>
     `;
   } else {

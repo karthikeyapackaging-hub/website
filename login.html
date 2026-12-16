@@ -23,6 +23,9 @@
 
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="styles.css?v=5">
+
+  <!-- Google Identity Services (GIS) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body class="kpt-dark-bg bg-slate-50 text-slate-900 font-sans antialiased selection:bg-[#0066cc] selection:text-white min-h-screen flex flex-col justify-between">
 
@@ -57,7 +60,7 @@
       <div id="auth-status-msg" class="hidden kpt-auth-msg" role="alert"></div>
 
       <!-- Tab Switcher (Public User vs Admin) -->
-      <div class="grid grid-cols-2 p-1 bg-slate-100 rounded-xl text-xs font-bold">
+      <div id="auth-tab-switcher" class="grid grid-cols-2 p-1 bg-slate-100 rounded-xl text-xs font-bold">
         <button 
           id="tab-public-btn" 
           type="button" 
@@ -79,7 +82,10 @@
       <!-- 1. PUBLIC USER LOGIN FORM -->
       <div id="public-login-section" class="space-y-4">
         
-        <!-- Google OAuth Button -->
+        <!-- Real Google Identity Services Button (rendered when GOOGLE_CLIENT_ID is set) -->
+        <div id="google-gis-button" class="hidden flex justify-center"></div>
+
+        <!-- Fallback Google OAuth Button (used if GOOGLE_CLIENT_ID is not yet set) -->
         <button 
           type="button" 
           id="google-oauth-btn"
@@ -253,6 +259,41 @@
 
       </div>
 
+      <!-- 3. LOGGED-IN CLIENT DASHBOARD (Profile + Submitted RFQs) -->
+      <div id="client-account-section" class="space-y-5 hidden">
+        <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#0066cc] block">Signed In Client</span>
+            <p id="client-banner-email" class="text-xs font-bold text-[#0f2b5c] break-all"></p>
+          </div>
+          <button type="button" onclick="handleClientSignOut()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-[11px] font-bold text-slate-700 hover:text-red-600">
+            Sign Out
+          </button>
+        </div>
+
+        <form onsubmit="handleProfileSave(event)" class="space-y-2.5 text-xs">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#0f2b5c]">Your Contact Profile</h2>
+          <input type="text" id="prof-full-name" placeholder="Full Name" class="kpt-form-input" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input type="tel" id="prof-phone" placeholder="Phone / WhatsApp" class="kpt-form-input" />
+            <input type="text" id="prof-company" placeholder="Company / Plant City" class="kpt-form-input" />
+          </div>
+          <button type="submit" id="prof-save-btn" class="w-full py-2.5 rounded-xl font-bold text-white btn-primary-blue text-xs">
+            Save Profile Details
+          </button>
+        </form>
+
+        <div id="my-quotes" class="space-y-2.5 pt-2 border-t border-slate-200">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#0f2b5c]">My Submitted Quotes</h2>
+            <a href="contact.html#inquiry" class="text-[11px] font-bold text-[#0066cc] hover:underline">+ New Inquiry</a>
+          </div>
+          <div id="client-inquiries-list" class="space-y-2 max-h-60 overflow-y-auto text-xs">
+            <p class="text-slate-400 text-[11px]">Loading your submitted inquiries...</p>
+          </div>
+        </div>
+      </div>
+
     </div>
   </main>
 
@@ -263,7 +304,7 @@
 
   <!-- SUPABASE & AUTH SCRIPT -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-client.js?v=1"></script>
+  <script src="supabase-client.js?v=2"></script>
   <script>
     let authMode = "signin";
 
@@ -406,8 +447,71 @@
       }
     }
 
-    // 2. Handle Google OAuth Login via Supabase
+    let gisRawNonce = null;
+
+    async function handleGoogleCredentialResponse(response) {
+      if (!response || !response.credential || !window.KPTAuth) {
+        showAuthMessage("Google did not return a credential.", "error");
+        return;
+      }
+      showAuthMessage("Verifying your Google account...", "info");
+      try {
+        const userSession = await window.KPTAuth.signInWithGoogleIdToken(response.credential, gisRawNonce);
+        if (userSession && userSession.role === "admin") {
+          window.location.href = "admin.html";
+        } else {
+          window.location.href = "index.html";
+        }
+      } catch (err) {
+        showAuthMessage(err.message || "Google sign-in failed. Check Supabase Google provider & Client ID.", "error");
+      }
+    }
+
+    async function initGoogleIdentityServices(attempt) {
+      const clientId = window.KPTAuth && window.KPTAuth.googleClientId;
+      if (!clientId) return;
+
+      if (!window.google || !window.google.accounts || !window.google.accounts.id) {
+        if ((attempt || 0) < 25) {
+          setTimeout(() => initGoogleIdentityServices((attempt || 0) + 1), 150);
+        }
+        return;
+      }
+
+      const noncePair = await window.KPTAuth.generateNoncePair();
+      gisRawNonce = noncePair.rawNonce;
+
+      window.google.accounts.id.initialize({
+        client_id: clientId,
+        nonce: noncePair.hashedNonce,
+        callback: handleGoogleCredentialResponse,
+        auto_select: false
+      });
+
+      const gisContainer = document.getElementById("google-gis-button");
+      const fallbackBtn = document.getElementById("google-oauth-btn");
+      if (gisContainer) {
+        gisContainer.innerHTML = "";
+        window.google.accounts.id.renderButton(gisContainer, {
+          theme: "outline",
+          size: "large",
+          width: 340,
+          text: "continue_with",
+          shape: "pill"
+        });
+        gisContainer.classList.remove("hidden");
+        if (fallbackBtn) fallbackBtn.classList.add("hidden");
+      }
+
+      window.google.accounts.id.prompt();
+    }
+
+    // 2. Fallback Google OAuth Login via Supabase (when GIS Client ID is not configured)
     async function loginWithGoogle() {
+      if (window.KPTAuth && window.KPTAuth.googleClientId && window.google?.accounts?.id) {
+        window.google.accounts.id.prompt();
+        return;
+      }
       if (!window.supabaseClient) {
         showAuthMessage("Supabase client failed to load.", "error");
         return;
@@ -425,7 +529,7 @@
 
       if (error) {
         btn.disabled = false;
-        showAuthMessage(error.message || "Google sign-in could not be started.", "error");
+        showAuthMessage(error.message || "Google sign-in could not be started. Add your GOOGLE_CLIENT_ID in supabase-client.js.", "error");
       }
     }
 
@@ -463,15 +567,116 @@
       }
     }
 
-    // Check if already logged in as admin
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    async function showClientAccountView(user) {
+      document.getElementById("auth-tab-switcher")?.classList.add("hidden");
+      document.getElementById("public-login-section")?.classList.add("hidden");
+      document.getElementById("admin-login-section")?.classList.add("hidden");
+      document.getElementById("client-account-section")?.classList.remove("hidden");
+
+      const emailEl = document.getElementById("client-banner-email");
+      if (emailEl) emailEl.textContent = user.email || user.name || "";
+
+      const nameEl = document.getElementById("prof-full-name");
+      const phoneEl = document.getElementById("prof-phone");
+      const companyEl = document.getElementById("prof-company");
+      if (nameEl) nameEl.value = user.name || "";
+      if (phoneEl) phoneEl.value = user.phone || "";
+      if (companyEl) companyEl.value = user.company || "";
+
+      const listEl = document.getElementById("client-inquiries-list");
+      if (listEl && window.supabaseClient) {
+        const { data, error } = await window.supabaseClient
+          .from("customer_inquiries")
+          .select("id, product, budget, company, status, created_at")
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          listEl.innerHTML = `<p class="text-[11px] text-red-600">${escapeHtml(error.message)}</p>`;
+          return;
+        }
+        if (!data || data.length === 0) {
+          listEl.innerHTML = `<p class="text-[11px] text-slate-500">No inquiries submitted while signed in yet.</p>`;
+          return;
+        }
+
+        const badgeColor = {
+          new: "bg-blue-50 text-[#0066cc] border-blue-200",
+          contacted: "bg-amber-50 text-amber-700 border-amber-200",
+          quoted: "bg-emerald-50 text-emerald-700 border-emerald-200",
+          closed: "bg-slate-100 text-slate-600 border-slate-300"
+        };
+
+        listEl.innerHTML = data.map(row => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-[#0f2b5c] text-xs">${escapeHtml(row.product || "Water System")}</strong>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border ${badgeColor[row.status] || badgeColor.new}">
+                ${escapeHtml(row.status || "new")}
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-600">Capacity: ${escapeHtml(row.budget || "Standard")} • ${escapeHtml(new Date(row.created_at).toLocaleDateString())}</p>
+          </div>
+        `).join("");
+      }
+    }
+
+    async function handleProfileSave(e) {
+      e.preventDefault();
+      if (!window.supabaseClient || !window.KPTAuth) return;
+      const btn = document.getElementById("prof-save-btn");
+      btn.disabled = true;
+      showAuthMessage("");
+
+      try {
+        const session = await window.KPTAuth.getSession();
+        if (!session || !session.user) return;
+        const full_name = document.getElementById("prof-full-name").value.trim();
+        const phone = document.getElementById("prof-phone").value.trim();
+        const company = document.getElementById("prof-company").value.trim();
+
+        const { error } = await window.supabaseClient
+          .from("profiles")
+          .update({ full_name, phone, company })
+          .eq("id", session.user.id);
+        if (error) throw error;
+
+        await window.KPTAuth.getCurrentUser();
+        showAuthMessage("Profile updated successfully.", "success");
+      } catch (err) {
+        showAuthMessage(err.message || "Could not update profile.", "error");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handleClientSignOut() {
+      if (window.KPTAuth) await window.KPTAuth.signOut();
+      window.location.reload();
+    }
+
+    // Check if already logged in (redirect admin, show client dashboard for customers)
     document.addEventListener("DOMContentLoaded", async () => {
       if (window.lucide) window.lucide.createIcons();
       if (window.KPTAuth) {
         const user = await window.KPTAuth.getCurrentUser();
         if (user && user.role === "admin") {
           window.location.href = "admin.html";
+          return;
+        } else if (user) {
+          await showClientAccountView(user);
+          return;
         }
       }
+      initGoogleIdentityServices(0);
     });
   </script>
 </body>

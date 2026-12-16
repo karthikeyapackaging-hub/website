@@ -1,6 +1,7 @@
 /**
- * Karthikeya Packaging Technologies (KPT) - Shared Supabase Client
- * Connects static frontend pages to Supabase Auth, Postgres, and Storage.
+ * Karthikeya Packaging Technologies (KPT) - Shared Supabase & Google Identity Services Client
+ * Connected to live schema: public.profiles, public.custom_products,
+ * public.customer_inquiries, and Storage bucket product-images.
  */
 (function () {
   "use strict";
@@ -8,6 +9,9 @@
   const SUPABASE_URL = "https://ywdfcwaqjvmmdgmrcldc.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0kNoWwMLgW9Y-A-6ARtoPA_8t_pwdRb";
   const ADMIN_EMAIL = "karthikeyapackaging@gmail.com";
+
+  // Google Cloud OAuth 2.0 Web Client ID
+  const GOOGLE_CLIENT_ID = "439217028795-n1pk1otknfdhqvsie5760374mad3i7dr.apps.googleusercontent.com";
 
   if (!window.supabase || typeof window.supabase.createClient !== "function") {
     console.warn("Supabase JS SDK not loaded; falling back to local mode.");
@@ -24,27 +28,27 @@
 
   window.supabaseClient = client;
 
-  async function resolveRole(user) {
+  async function generateNoncePair() {
+    const bytes = new Uint8Array(24);
+    window.crypto.getRandomValues(bytes);
+    const rawNonce = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    const encoded = new TextEncoder().encode(rawNonce);
+    const hashBuffer = await window.crypto.subtle.digest("SHA-256", encoded);
+    const hashedNonce = Array.from(new Uint8Array(hashBuffer), (b) => b.toString(16).padStart(2, "0")).join("");
+    return { rawNonce, hashedNonce };
+  }
+
+  async function fetchProfile(user) {
     if (!user) return null;
-    if (user.app_metadata && user.app_metadata.role === "admin") {
-      return "admin";
-    }
-    if ((user.email || "").toLowerCase() === ADMIN_EMAIL) {
-      return "admin";
-    }
     try {
-      const { data } = await client
+      const { data, error } = await client
         .from("profiles")
-        .select("role")
+        .select("id, email, full_name, phone, company, role, provider")
         .eq("id", user.id)
         .maybeSingle();
-      if (data && data.role === "admin") {
-        return "admin";
-      }
-    } catch (_err) {
-      // profiles table optional until SQL schema is applied
-    }
-    return "public";
+      if (!error && data) return data;
+    } catch (_err) {}
+    return null;
   }
 
   async function syncSessionToLocal(session) {
@@ -55,9 +59,19 @@
     }
 
     const user = session.user;
-    const role = await resolveRole(user);
     const meta = user.user_metadata || {};
+    const profile = await fetchProfile(user);
+
+    let role = profile && profile.role ? profile.role : "customer";
+    if (
+      (user.app_metadata && user.app_metadata.role === "admin") ||
+      (user.email || "").toLowerCase() === ADMIN_EMAIL
+    ) {
+      role = "admin";
+    }
+
     const displayName =
+      (profile && profile.full_name) ||
       meta.full_name ||
       meta.name ||
       (role === "admin" ? "Mr. A. Srinivasu (Proprietor)" : (user.email || "Client").split("@")[0]);
@@ -66,9 +80,11 @@
       id: user.id,
       role: role,
       name: displayName,
-      email: user.email || "",
-      phone: meta.phone || "",
-      authProvider: (user.app_metadata && user.app_metadata.provider) || "email",
+      email: (profile && profile.email) || user.email || "",
+      phone: (profile && profile.phone) || meta.phone || "",
+      company: (profile && profile.company) || meta.company || "",
+      avatarUrl: meta.avatar_url || meta.picture || "",
+      authProvider: (profile && profile.provider) || (user.app_metadata && user.app_metadata.provider) || "email",
       loginTime: new Date().toISOString()
     };
 
@@ -88,6 +104,8 @@
 
   window.KPTAuth = {
     adminEmail: ADMIN_EMAIL,
+    googleClientId: GOOGLE_CLIENT_ID,
+    generateNoncePair: generateNoncePair,
     ready: () => readyPromise,
     getSession: async () => {
       const { data } = await client.auth.getSession();
@@ -98,7 +116,19 @@
       const { data } = await client.auth.getSession();
       return syncSessionToLocal(data ? data.session : null);
     },
+    signInWithGoogleIdToken: async (idToken, rawNonce) => {
+      const payload = { provider: "google", token: idToken };
+      if (rawNonce) payload.nonce = rawNonce;
+      const { data, error } = await client.auth.signInWithIdToken(payload);
+      if (error) throw error;
+      return syncSessionToLocal(data ? data.session : null);
+    },
     signOut: async () => {
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        try {
+          window.google.accounts.id.disableAutoSelect();
+        } catch (_err) {}
+      }
       await client.auth.signOut();
       localStorage.removeItem("kpt_current_user");
       window.dispatchEvent(new CustomEvent("kpt-auth-changed", { detail: null }));

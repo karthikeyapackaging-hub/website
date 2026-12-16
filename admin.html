@@ -340,7 +340,7 @@
 
   <!-- ADMIN APPLICATION LOGIC -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-client.js?v=1"></script>
+  <script src="supabase-client.js?v=2"></script>
   <script src="app.js?v=5"></script>
   <script>
     let uploadedImageBase64 = "images/hero_water_plant.png";
@@ -459,11 +459,24 @@
         "Cost-effective and energy efficient"
       ];
 
-      const productId = "custom-prod-" + Date.now();
-      const imageUrl = await uploadProductImageIfPossible(productId);
+      const storageKey = "prod-" + Date.now();
+      const imageUrl = await uploadProductImageIfPossible(storageKey);
+
+      const specsPayload = {
+        capacity: capacity,
+        badge: badge,
+        operatingPressure: pressure,
+        recovery: recovery,
+        material: material,
+        controlPanel: control,
+        power: power,
+        applications: apps,
+        features: features,
+        benefits: benefits
+      };
 
       const newProductObj = {
-        id: productId,
+        id: storageKey,
         name: name,
         category: category,
         capacity: capacity,
@@ -482,32 +495,26 @@
       };
 
       let savedToSupabase = false;
-      if (window.supabaseClient) {
+      if (window.supabaseClient && window.KPTAuth) {
         try {
-          const { error } = await window.supabaseClient.from("products").insert({
-            id: productId,
-            name: name,
-            category: category,
-            capacity: capacity,
-            badge: badge,
-            overview: overview,
-            image: imageUrl,
-            operating_pressure: pressure,
-            recovery: recovery,
-            material: material,
-            control_panel: control,
-            power: power,
-            applications: apps,
-            features: features,
-            benefits: benefits
-          });
-          if (!error) {
-            savedToSupabase = true;
-          } else {
-            console.warn("Supabase product insert failed, saving locally:", error.message);
+          const session = await window.KPTAuth.getSession();
+          if (session && session.user) {
+            const { error } = await window.supabaseClient.from("custom_products").insert({
+              user_id: session.user.id,
+              name: name,
+              category: category,
+              specs: specsPayload,
+              notes: overview,
+              image_url: imageUrl
+            });
+            if (!error) {
+              savedToSupabase = true;
+            } else {
+              console.warn("Supabase custom_products insert failed, saving locally:", error.message);
+            }
           }
         } catch (err) {
-          console.warn("Supabase product insert error:", err);
+          console.warn("Supabase custom_products insert error:", err);
         }
       }
 
@@ -587,12 +594,12 @@
 
       if (window.supabaseClient) {
         try {
-          await window.supabaseClient.from("products").delete().eq("id", id);
+          await window.supabaseClient.from("custom_products").delete().eq("id", id);
         } catch (_err) {}
       }
 
       let customProducts = JSON.parse(localStorage.getItem("kpt_custom_products") || "[]");
-      customProducts = customProducts.filter(p => p.id !== id);
+      customProducts = customProducts.filter(p => String(p.id) !== String(id));
       localStorage.setItem("kpt_custom_products", JSON.stringify(customProducts));
 
       await renderAdminProductList();
@@ -604,14 +611,36 @@
 
       if (window.supabaseClient) {
         try {
-          await window.supabaseClient.from("products").delete().neq("id", "");
+          await window.supabaseClient.from("custom_products").delete().neq("id", "00000000-0000-0000-0000-000000000000");
         } catch (_err) {}
       }
       localStorage.removeItem("kpt_custom_products");
       await renderAdminProductList();
     }
 
-    // Render Inquiries Inbox (Supabase + local fallback)
+    // Update inquiry status in Supabase customer_inquiries
+    async function updateInquiryStatus(inquiryId, newStatus) {
+      if (!window.supabaseClient || !inquiryId) return;
+      const { error } = await window.supabaseClient
+        .from("customer_inquiries")
+        .update({ status: newStatus })
+        .eq("id", inquiryId);
+      if (error) {
+        alert("Failed to update status: " + error.message);
+      }
+    }
+
+    async function deleteSingleInquiry(inquiryId) {
+      if (!confirm("Delete this customer inquiry?")) return;
+      if (window.supabaseClient && inquiryId) {
+        try {
+          await window.supabaseClient.from("customer_inquiries").delete().eq("id", inquiryId);
+        } catch (_err) {}
+      }
+      await renderInquiriesInbox();
+    }
+
+    // Render Inquiries Inbox (Supabase customer_inquiries + local fallback)
     async function renderInquiriesInbox() {
       const container = document.getElementById("inquiries-container");
       let inquiries = [];
@@ -619,22 +648,28 @@
       if (window.supabaseClient) {
         try {
           const { data, error } = await window.supabaseClient
-            .from("inquiries")
-            .select("*")
+            .from("customer_inquiries")
+            .select("id, name, email, phone, company, product, budget, message, source, status, created_at")
             .order("created_at", { ascending: false });
           if (!error && Array.isArray(data)) {
-            inquiries = data.map(row => ({
-              id: row.id,
-              refId: row.ref_id,
-              name: row.name,
-              phone: row.phone,
-              email: row.email,
-              location: row.location,
-              product: row.product,
-              capacity: row.capacity,
-              message: row.message,
-              timestamp: row.created_at
-            }));
+            inquiries = data.map(row => {
+              const rawMsg = row.message || "";
+              const refMatch = rawMsg.match(/^\[Ref:\s*([^\]]+)\]\s*/);
+              return {
+                id: row.id,
+                isRemote: true,
+                refId: refMatch ? refMatch[1] : ("INQ-" + String(row.id).slice(0, 6).toUpperCase()),
+                name: row.name,
+                phone: row.phone,
+                email: row.email,
+                location: row.company,
+                product: row.product,
+                capacity: row.budget,
+                status: row.status || "new",
+                message: refMatch ? rawMsg.replace(refMatch[0], "") : rawMsg,
+                timestamp: row.created_at
+              };
+            });
           }
         } catch (_err) {}
       }
@@ -674,17 +709,28 @@
         const replyMsg = `Hello ${inq.name || "Client"},\nThank you for inquiring about ${inq.product || "Water Treatment Systems"} with Karthikeya Packaging Technologies. This is Mr. A. Srinivasu following up on your request.`;
         const digitsPhone = String(inq.phone || "").replace(/[^0-9]/g, "");
         const waLink = `https://api.whatsapp.com/send?phone=${encodeURIComponent(digitsPhone)}&text=${encodeURIComponent(replyMsg)}`;
+        const currentStatus = inq.status || "new";
 
         item.innerHTML = `
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2">
-            <div class="flex items-center gap-2">
+            <div class="flex items-center flex-wrap gap-2">
               <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-[#0066cc] font-mono text-[11px] font-bold">
                 ${escapeHtml(inq.refId || "INQ-" + (idx + 1))}
               </span>
               <h4 class="font-bold text-sm text-[#0f2b5c]">${escapeHtml(inq.name)}</h4>
               <span class="text-[11px] text-slate-400">• ${escapeHtml(inq.location || "India")}</span>
             </div>
-            <span class="text-[10px] text-slate-400 font-medium">${escapeHtml(new Date(inq.timestamp).toLocaleString())}</span>
+            <div class="flex items-center gap-2">
+              ${inq.isRemote ? `
+                <select data-status-select class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-[#0f2b5c] focus:outline-none">
+                  <option value="new" ${currentStatus === "new" ? "selected" : ""}>New</option>
+                  <option value="contacted" ${currentStatus === "contacted" ? "selected" : ""}>Contacted</option>
+                  <option value="quoted" ${currentStatus === "quoted" ? "selected" : ""}>Quoted</option>
+                  <option value="closed" ${currentStatus === "closed" ? "selected" : ""}>Closed</option>
+                </select>
+              ` : ""}
+              <span class="text-[10px] text-slate-400 font-medium">${escapeHtml(new Date(inq.timestamp).toLocaleString())}</span>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
@@ -695,17 +741,30 @@
 
           ${inq.message ? `<div class="p-2.5 bg-white rounded-lg border border-slate-200 text-slate-700 text-xs italic">"${escapeHtml(inq.message)}"</div>` : ""}
 
-          <div class="flex items-center gap-2 pt-1">
-            <a href="${waLink}" target="_blank" rel="noopener" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors">
-              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-              <span>Reply on WhatsApp</span>
-            </a>
-            <a href="tel:${escapeHtml(inq.phone)}" class="px-4 py-2 bg-white text-[#0f2b5c] hover:bg-slate-100 border border-slate-300 rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors">
-              <i data-lucide="phone" class="w-3.5 h-3.5 text-[#0066cc]"></i>
-              <span>Call Client</span>
-            </a>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-2">
+              <a href="${waLink}" target="_blank" rel="noopener" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                <span>Reply on WhatsApp</span>
+              </a>
+              <a href="tel:${escapeHtml(inq.phone)}" class="px-4 py-2 bg-white text-[#0f2b5c] hover:bg-slate-100 border border-slate-300 rounded-lg font-bold text-xs flex items-center gap-1.5 transition-colors">
+                <i data-lucide="phone" class="w-3.5 h-3.5 text-[#0066cc]"></i>
+                <span>Call Client</span>
+              </a>
+            </div>
+            ${inq.isRemote ? `<button type="button" data-delete-inquiry class="px-3 py-1.5 text-red-600 hover:bg-red-50 rounded-lg text-[11px] font-bold transition-colors">Delete</button>` : ""}
           </div>
         `;
+
+        const statusSelect = item.querySelector("[data-status-select]");
+        if (statusSelect) {
+          statusSelect.addEventListener("change", (e) => updateInquiryStatus(inq.id, e.target.value));
+        }
+        const delInqBtn = item.querySelector("[data-delete-inquiry]");
+        if (delInqBtn) {
+          delInqBtn.addEventListener("click", () => deleteSingleInquiry(inq.id));
+        }
+
         container.appendChild(item);
       });
 
@@ -717,7 +776,7 @@
 
       if (window.supabaseClient) {
         try {
-          await window.supabaseClient.from("inquiries").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+          await window.supabaseClient.from("customer_inquiries").delete().neq("id", "00000000-0000-0000-0000-000000000000");
         } catch (_err) {}
       }
       localStorage.removeItem("kpt_customer_inquiries");

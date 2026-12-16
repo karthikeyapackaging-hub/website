@@ -189,30 +189,30 @@ create policy "inquiries_admin_delete"
   to authenticated
   using (public.is_admin());
 
-drop policy if exists "products_select_own_or_admin" on public.custom_products;
-create policy "products_select_own_or_admin"
+drop policy if exists "products_select_public" on public.custom_products;
+create policy "products_select_public"
   on public.custom_products for select
-  to authenticated
-  using (user_id = auth.uid() or public.is_admin());
+  to anon, authenticated
+  using (true);
 
 drop policy if exists "products_insert_own" on public.custom_products;
 create policy "products_insert_own"
   on public.custom_products for insert
   to authenticated
-  with check (user_id = auth.uid());
+  with check (user_id = auth.uid() and public.is_admin());
 
 drop policy if exists "products_update_own_or_admin" on public.custom_products;
 create policy "products_update_own_or_admin"
   on public.custom_products for update
   to authenticated
-  using (user_id = auth.uid() or public.is_admin())
-  with check (user_id = auth.uid() or public.is_admin());
+  using (public.is_admin())
+  with check (public.is_admin());
 
 drop policy if exists "products_delete_own_or_admin" on public.custom_products;
 create policy "products_delete_own_or_admin"
   on public.custom_products for delete
   to authenticated
-  using (user_id = auth.uid() or public.is_admin());
+  using (public.is_admin());
 
 grant usage on schema public to anon, authenticated;
 
@@ -225,4 +225,32 @@ grant insert on public.customer_inquiries to anon, authenticated;
 grant select, update, delete on public.customer_inquiries to authenticated;
 
 revoke all on public.custom_products from anon;
-grant select, insert, update, delete on public.custom_products to authenticated;
+grant select on public.custom_products to anon, authenticated;
+grant insert, update, delete on public.custom_products to authenticated;
+
+insert into storage.buckets (id, name, public)
+values ('product-images', 'product-images', true)
+on conflict (id) do nothing;
+
+drop policy if exists "product_images_public_read" on storage.objects;
+create policy "product_images_public_read"
+  on storage.objects for select
+  using (bucket_id = 'product-images');
+
+drop policy if exists "product_images_admin_insert" on storage.objects;
+create policy "product_images_admin_insert"
+  on storage.objects for insert
+  to authenticated
+  with check (bucket_id = 'product-images' and public.is_admin());
+
+drop policy if exists "product_images_admin_update" on storage.objects;
+create policy "product_images_admin_update"
+  on storage.objects for update
+  to authenticated
+  using (bucket_id = 'product-images' and public.is_admin());
+
+drop policy if exists "product_images_admin_delete" on storage.objects;
+create policy "product_images_admin_delete"
+  on storage.objects for delete
+  to authenticated
+  using (bucket_id = 'product-images' and public.is_admin());
