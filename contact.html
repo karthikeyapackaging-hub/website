@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body class="kpt-dark-bg bg-white text-slate-900 font-sans antialiased selection:bg-[#0066cc] selection:text-white">
 
@@ -209,6 +209,17 @@
               <p class="text-xs text-slate-600 mt-1">Submit your water parameter or plant capacity requirements to receive engineering design sheets and prices.</p>
             </div>
 
+            <!-- Quick-Fill Plant Presets -->
+            <div class="space-y-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block">Quick-fill common requirement:</span>
+              <div class="flex flex-wrap gap-2" id="quote-presets-bar">
+                <button type="button" class="filter-pill px-3 py-1.5 rounded-full text-[11px] font-bold" data-preset-product="Reverse Osmosis (RO) Plants" data-preset-cap="5,000 LPH" data-preset-msg="Borewell feed water (~1800 ppm TDS). Need automated RO skid with SS/FRP piping.">5,000 LPH Borewell RO</button>
+                <button type="button" class="filter-pill px-3 py-1.5 rounded-full text-[11px] font-bold" data-preset-product="Industrial & Commercial Water Softeners" data-preset-cap="10 m³/hr" data-preset-msg="Boiler / cooling tower make-up water. Inlet hardness ~450 ppm; need <10 ppm outlet.">10 m³/hr Boiler Softener</button>
+                <button type="button" class="filter-pill px-3 py-1.5 rounded-full text-[11px] font-bold" data-preset-product="Demineralization (DM) Plants" data-preset-cap="2,000 LPH" data-preset-msg="High purity process / boiler loop needing <0.1 uS/cm conductivity with Mixed Bed polisher.">2,000 LPH DM + MB</button>
+                <button type="button" class="filter-pill px-3 py-1.5 rounded-full text-[11px] font-bold" data-preset-product="Complete Mineral Water Plants & Turnkey Bottling Lines" data-preset-cap="100 BPM Bottling Line" data-preset-msg="Turnkey BIS IS:14543 packaged drinking water plant with RO, UV, Ozone & 3-in-1 monoblock.">100 BPM Mineral Water</button>
+              </div>
+            </div>
+
             <form id="kpt-contact-form" class="space-y-4 text-xs">
               
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -319,6 +330,28 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-client.js?v=2"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
+  <script>
+    (function () {
+      const bar = document.getElementById("quote-presets-bar");
+      if (!bar) return;
+      const prodSel = document.getElementById("quote-product-select");
+      const capEl = document.getElementById("quote-capacity");
+      const msgEl = document.getElementById("quote-message");
+
+      bar.querySelectorAll("[data-preset-product]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          bar.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          if (prodSel) prodSel.value = btn.getAttribute("data-preset-product");
+          if (capEl) capEl.value = btn.getAttribute("data-preset-cap") || "";
+          if (msgEl) msgEl.value = btn.getAttribute("data-preset-msg") || "";
+          if (typeof window.showKptToast === "function") {
+            window.showKptToast("Preset loaded — add your name & phone to submit.");
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

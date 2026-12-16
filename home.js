@@ -234,6 +234,162 @@
     }
 
     show("pure");
+
+    // Mode tabs: Quick Goal Finder vs Live Plant Sizing Calculator
+    var tabGoal = document.getElementById("finder-tab-goal");
+    var tabCalc = document.getElementById("finder-tab-calc");
+    var panelGoal = document.getElementById("finder-panel-goal");
+    var panelCalc = document.getElementById("finder-panel-calc");
+
+    function setFinderMode(mode) {
+      if (!tabGoal || !tabCalc || !panelGoal || !panelCalc) return;
+      var isCalc = mode === "calc";
+      tabGoal.classList.toggle("is-active", !isCalc);
+      tabCalc.classList.toggle("is-active", isCalc);
+      panelGoal.classList.toggle("hidden", isCalc);
+      panelCalc.classList.toggle("hidden", !isCalc);
+    }
+
+    if (tabGoal) tabGoal.addEventListener("click", function () { setFinderMode("goal"); });
+    if (tabCalc) tabCalc.addEventListener("click", function () { setFinderMode("calc"); });
+
+    // Live Sizing Calculator
+    var flowInput = document.getElementById("calc-flow");
+    var tdsInput = document.getElementById("calc-tds");
+    var hardInput = document.getElementById("calc-hardness");
+    var useInput = document.getElementById("calc-use");
+    var ironInput = document.getElementById("calc-iron");
+
+    if (flowInput && tdsInput && hardInput && useInput && ironInput) {
+      var calcState = { id: "reverse-osmosis-ro-plants", capacity: "5,000 LPH", notes: "" };
+
+      function syncSliderFill(el) {
+        var min = parseFloat(el.min) || 0;
+        var max = parseFloat(el.max) || 100;
+        var val = parseFloat(el.value) || 0;
+        var pct = ((val - min) / Math.max(max - min, 1)) * 100;
+        el.style.setProperty("--range-pct", pct.toFixed(1) + "%");
+      }
+
+      function formatFlow(lph) {
+        if (lph >= 1000) {
+          var m3 = (lph / 1000).toFixed(lph % 1000 === 0 ? 0 : 1);
+          return lph.toLocaleString("en-IN") + " LPH (" + m3 + " m³/hr)";
+        }
+        return lph.toLocaleString("en-IN") + " LPH";
+      }
+
+      function computeSizing() {
+        syncSliderFill(flowInput);
+        syncSliderFill(tdsInput);
+        syncSliderFill(hardInput);
+
+        var lph = parseInt(flowInput.value, 10) || 5000;
+        var tds = parseInt(tdsInput.value, 10) || 1500;
+        var hard = parseInt(hardInput.value, 10) || 350;
+        var appUse = useInput.value;
+        var hasIron = ironInput.checked;
+
+        document.getElementById("calc-flow-val").textContent = formatFlow(lph);
+        document.getElementById("calc-tds-val").textContent = tds.toLocaleString("en-IN") + " ppm";
+        document.getElementById("calc-hardness-val").textContent = hard.toLocaleString("en-IN") + " ppm";
+
+        var train = ["PSF", "ACF"];
+        if (hasIron) train.unshift("Aeration + IRP");
+        if (hard > 250 || appUse === "cooling") train.push("Softener");
+
+        var systemId = "reverse-osmosis-ro-plants";
+        var systemTitle = formatFlow(lph).split(" (")[0] + " Reverse Osmosis (RO) Plant";
+        var recovery = tds > 3500 ? "50% – 60%" : tds > 2000 ? "60% – 68%" : "68% – 75%";
+        var outlet = "< 100 ppm TDS";
+        var moc = appUse === "drinking" || appUse === "boiler" ? "SS 304 / SS 316 Skid" : "SS 304 / FRP Vessels";
+
+        if (appUse === "boiler" && tds <= 600) {
+          systemId = "demineralization-dm-plants";
+          systemTitle = formatFlow(lph).split(" (")[0] + " DM + Mixed Bed Plant";
+          train.push("SAC", "SBA", "Mixed Bed Polisher");
+          recovery = "90% – 95%";
+          outlet = "< 0.1 µS/cm";
+        } else if (appUse === "boiler") {
+          systemId = "demineralization-dm-plants";
+          systemTitle = formatFlow(lph).split(" (")[0] + " RO + DM Polisher Skid";
+          train.push("RO System", "Mixed Bed Polisher");
+          recovery = "65% – 72%";
+          outlet = "< 0.1 µS/cm";
+        } else if (appUse === "cooling" && tds <= 700) {
+          systemId = "water-softeners";
+          systemTitle = formatFlow(lph).split(" (")[0] + " Industrial Water Softener";
+          recovery = "95%+";
+          outlet = "< 10 ppm Hardness";
+        } else if (tds <= 400 && hasIron) {
+          systemId = "iron-removal-plants";
+          systemTitle = formatFlow(lph).split(" (")[0] + " Iron Removal Plant (IRP)";
+          recovery = "92% – 96%";
+          outlet = "> 95% Iron Removed";
+        } else if (appUse === "drinking") {
+          systemId = "mineral-water-plants";
+          systemTitle = formatFlow(lph).split(" (")[0] + " Mineral Water RO + UV + Ozone";
+          train.push("Micron Filter", "RO", "UV + Ozone");
+          outlet = "BIS IS:14543";
+        } else {
+          train.push("Antiscalant Dosing", "Micron", "RO System");
+        }
+
+        document.getElementById("calc-title").textContent = systemTitle;
+        document.getElementById("calc-train").textContent = train.join(" → ");
+        document.getElementById("calc-daily").textContent = (lph * 12).toLocaleString("en-IN") + " L/day";
+        document.getElementById("calc-recovery").textContent = recovery;
+        document.getElementById("calc-outlet").textContent = outlet;
+        document.getElementById("calc-moc").textContent = moc;
+
+        calcState.id = systemId;
+        calcState.capacity = formatFlow(lph);
+        calcState.notes = "Sizing Estimate: Flow " + formatFlow(lph) + ", Feed TDS " + tds + " ppm, Hardness " + hard + " ppm, Iron/Odour: " + (hasIron ? "Yes" : "Normal") + ", Application: " + appUse + ". Recommended train: " + train.join(" -> ");
+      }
+
+      [flowInput, tdsInput, hardInput, useInput, ironInput].forEach(function (el) {
+        el.addEventListener("input", computeSizing);
+        el.addEventListener("change", computeSizing);
+      });
+
+      document.getElementById("calc-quote-btn")?.addEventListener("click", function () {
+        window.redirectToQuote(calcState.id, { capacity: calcState.capacity, notes: calcState.notes });
+      });
+      document.getElementById("calc-specs-btn")?.addEventListener("click", function () {
+        window.openProductModal(calcState.id);
+      });
+
+      computeSizing();
+    }
+  }
+
+  // 7. Interactive customer sector filter on Home page
+  function setupHomeCustomerFilters() {
+    var filterBar = document.getElementById("home-customer-filters");
+    var grid = document.getElementById("home-customer-grid");
+    var countEl = document.getElementById("home-customer-count");
+    if (!filterBar || !grid) return;
+
+    var pills = Array.prototype.slice.call(filterBar.querySelectorAll(".filter-pill"));
+    var items = Array.prototype.slice.call(grid.children);
+
+    pills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        var sector = pill.getAttribute("data-sector") || "all";
+        pills.forEach(function (p) { p.classList.remove("active"); });
+        pill.classList.add("active");
+
+        var visible = 0;
+        items.forEach(function (card) {
+          var match = sector === "all" || card.getAttribute("data-sector") === sector;
+          card.classList.toggle("hidden", !match);
+          if (match) visible++;
+        });
+        if (countEl) {
+          countEl.textContent = "Showing " + visible + " of " + items.length + " clients";
+        }
+      });
+    });
   }
 
   setupRotator();
@@ -242,4 +398,5 @@
   setupMarquee();
   setupReveal();
   setupFinder();
+  setupHomeCustomerFilters();
 })();

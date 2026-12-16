@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body class="kpt-dark-bg bg-white text-slate-900 font-sans antialiased selection:bg-[#0066cc] selection:text-white">
 
@@ -135,7 +135,21 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+      <!-- Interactive Client Search & Sector Filter -->
+      <div class="mb-6 bg-white rounded-2xl p-4 border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2" id="clients-filter-bar">
+          <button type="button" class="filter-pill active px-3.5 py-1.5 rounded-full text-xs font-bold" data-sector="all">All (24)</button>
+          <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold" data-sector="seafood">Seafood &amp; Marine</button>
+          <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold" data-sector="agro">Agro, Biotech &amp; Pharma</button>
+          <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold" data-sector="infra">Hospitality &amp; Infra</button>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="clients-match-count" class="text-[11px] font-bold text-slate-500 whitespace-nowrap">24 shown</span>
+          <input id="clients-search-input" type="search" placeholder="Search company or sector..." class="kpt-form-input w-full md:w-60 py-2" />
+        </div>
+      </div>
+
+      <div id="clients-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
         
         <!-- Left 12 Customers -->
         <div class="space-y-3">
@@ -625,6 +639,49 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-client.js?v=2"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
+  <script>
+    (function () {
+      const grid = document.getElementById("clients-cards-grid");
+      const filterBar = document.getElementById("clients-filter-bar");
+      const searchInput = document.getElementById("clients-search-input");
+      const countEl = document.getElementById("clients-match-count");
+      if (!grid || !filterBar || !searchInput) return;
+
+      const cards = Array.from(grid.querySelectorAll(".kpt-card"));
+      let activeSector = "all";
+
+      function getSectorGroup(card) {
+        const txt = (card.textContent || "").toLowerCase();
+        if (txt.includes("seafood") || txt.includes("marine") || txt.includes("aqua")) return "seafood";
+        if (txt.includes("hotel") || txt.includes("infrastructure") || txt.includes("gold")) return "infra";
+        return "agro";
+      }
+
+      function applyClientFilter() {
+        const q = searchInput.value.trim().toLowerCase();
+        let shown = 0;
+        cards.forEach(card => {
+          const matchesSector = activeSector === "all" || getSectorGroup(card) === activeSector;
+          const matchesQuery = !q || (card.textContent || "").toLowerCase().includes(q);
+          const visible = matchesSector && matchesQuery;
+          card.classList.toggle("hidden", !visible);
+          if (visible) shown++;
+        });
+        if (countEl) countEl.textContent = shown + " shown";
+      }
+
+      filterBar.querySelectorAll(".filter-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          filterBar.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+          pill.classList.add("active");
+          activeSector = pill.getAttribute("data-sector") || "all";
+          applyClientFilter();
+        });
+      });
+
+      searchInput.addEventListener("input", applyClientFilter);
+    })();
+  </script>
 </body>
 </html>

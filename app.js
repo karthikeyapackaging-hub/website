@@ -494,6 +494,7 @@ document.addEventListener("DOMContentLoaded", () => {
     
     renderProductsPage(filterFromUrl);
     setupProductFilterPills();
+    setupProductSearch();
   }
 
   // Setup Home Featured Products (if on index.html)
@@ -518,9 +519,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // Setup Navigation User State (Login / Admin / Public Profile)
   setupNavUserState();
 
-  // Header shadow on scroll + sticky mobile contact bar
+  // Header shadow on scroll + sticky mobile contact bar + interactive chrome
   setupHeaderScroll();
   setupStickyMobileCta();
+  setupInteractiveChrome();
 
   // Liquid glass tab bar + light text for copy sitting on dark water
   setupLiquidTabBar();
@@ -533,18 +535,68 @@ document.addEventListener("DOMContentLoaded", () => {
   syncProductsFromSupabase();
 });
 
-// 7. RENDER PRODUCTS PAGE
+// 7. RENDER PRODUCTS PAGE (Filter + Live Search + Side-by-Side Compare)
+let activeProductFilter = "all";
+let activeProductQuery = "";
+let compareProductIds = [];
+
+window.showKptToast = function(message) {
+  const existing = document.getElementById("kpt-toast");
+  if (existing) existing.remove();
+  const toast = document.createElement("div");
+  toast.id = "kpt-toast";
+  toast.className = "kpt-toast";
+  toast.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4 text-sky-300 flex-shrink-0"></i><span>${escapeHtml(message)}</span>`;
+  document.body.appendChild(toast);
+  if (window.lucide) window.lucide.createIcons();
+  setTimeout(() => toast.remove(), 2600);
+};
+
 function renderProductsPage(filterType) {
   const container = document.getElementById("products-page-container");
   if (!container) return;
 
+  if (typeof filterType === "string") activeProductFilter = filterType;
+
   const allProducts = getAllProducts();
-  let filtered = allProducts;
-  if (filterType !== "all") {
-    filtered = allProducts.filter(p => p.category === filterType || p.id === filterType);
+  const query = activeProductQuery.trim().toLowerCase();
+
+  const filtered = allProducts.filter(p => {
+    const matchesFilter = activeProductFilter === "all" || p.category === activeProductFilter || p.id === activeProductFilter;
+    if (!matchesFilter) return false;
+    if (!query) return true;
+    const haystack = [
+      p.name, p.overview, p.capacity, p.badge, p.material, p.applications,
+      ...(p.features || [])
+    ].join(" ").toLowerCase();
+    return haystack.includes(query);
+  });
+
+  const countLabel = document.getElementById("products-count-label");
+  if (countLabel) {
+    countLabel.textContent = `Showing ${filtered.length} of ${allProducts.length} systems`;
   }
 
   container.innerHTML = "";
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="col-span-full p-10 rounded-3xl bg-white border border-slate-200 text-center space-y-3">
+        <p class="text-base font-extrabold text-[#0f2b5c]">No matching treatment systems found</p>
+        <p class="text-xs text-slate-500">Try clearing your search or switching back to all systems.</p>
+        <button type="button" id="reset-product-filters-btn" class="px-5 py-2.5 rounded-xl text-xs font-bold text-white btn-primary-blue">Reset Filters</button>
+      </div>
+    `;
+    document.getElementById("reset-product-filters-btn")?.addEventListener("click", () => {
+      activeProductFilter = "all";
+      activeProductQuery = "";
+      const searchEl = document.getElementById("product-search-input");
+      if (searchEl) searchEl.value = "";
+      document.querySelectorAll(".filter-pill").forEach(p => p.classList.toggle("active", p.getAttribute("data-filter") === "all"));
+      renderProductsPage("all");
+    });
+    return;
+  }
 
   filtered.forEach(p => {
     const safeId = escapeHtml(p.id);
@@ -555,6 +607,7 @@ function renderProductsPage(filterType) {
     const safeOverview = escapeHtml(p.overview);
     const safeMaterial = escapeHtml(p.material || "SS 304 / FRP");
     const safePower = escapeHtml(p.power || "415V / 3 Phase / 50 Hz");
+    const isCompared = compareProductIds.includes(p.id);
 
     const card = document.createElement("div");
     card.className = "kpt-card rounded-2xl overflow-hidden flex flex-col justify-between group bg-white border border-slate-200";
@@ -571,6 +624,15 @@ function renderProductsPage(filterType) {
           <span class="absolute top-3 left-3 px-3 py-1 text-xs font-bold rounded-full badge-blue shadow-sm">
             ${safeBadge}
           </span>
+          <button
+            type="button"
+            data-action="compare"
+            data-product-id="${safeId}"
+            class="absolute top-3 right-3 px-2.5 py-1 text-[11px] font-bold rounded-full border transition-all ${isCompared ? "bg-[#0066cc] text-white border-[#0066cc]" : "bg-white/90 text-[#0f2b5c] border-slate-300 hover:border-[#0066cc]"}"
+            aria-pressed="${isCompared ? "true" : "false"}"
+          >
+            ${isCompared ? "✓ Comparing" : "+ Compare"}
+          </button>
           <span class="absolute bottom-3 right-3 px-3 py-1 text-xs font-bold rounded-lg bg-[#0f2b5c] text-white shadow-md">
             ${safeCapacity}
           </span>
@@ -630,10 +692,12 @@ function renderProductsPage(filterType) {
 
     card.querySelector('[data-action="specs"]').addEventListener("click", () => window.openProductModal(p.id));
     card.querySelector('[data-action="quote"]').addEventListener("click", () => window.redirectToQuote(p.id));
+    card.querySelector('[data-action="compare"]').addEventListener("click", () => toggleCompareProduct(p.id));
 
     container.appendChild(card);
   });
 
+  renderCompareBar();
   if (window.lucide) window.lucide.createIcons();
 }
 
@@ -647,6 +711,157 @@ function setupProductFilterPills() {
       renderProductsPage(filter);
     });
   });
+}
+
+function setupProductSearch() {
+  const input = document.getElementById("product-search-input");
+  if (!input) return;
+  input.addEventListener("input", () => {
+    activeProductQuery = input.value || "";
+    renderProductsPage(activeProductFilter);
+  });
+}
+
+function toggleCompareProduct(productId) {
+  const idx = compareProductIds.indexOf(productId);
+  if (idx >= 0) {
+    compareProductIds.splice(idx, 1);
+  } else {
+    if (compareProductIds.length >= 3) {
+      window.showKptToast("You can compare up to 3 systems at once.");
+      return;
+    }
+    compareProductIds.push(productId);
+  }
+  renderProductsPage(activeProductFilter);
+}
+
+function renderCompareBar() {
+  let bar = document.getElementById("kpt-compare-bar");
+  if (!document.getElementById("products-page-container")) return;
+
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.id = "kpt-compare-bar";
+    bar.className = "kpt-compare-bar";
+    document.body.appendChild(bar);
+  }
+
+  if (compareProductIds.length === 0) {
+    bar.classList.remove("is-visible");
+    return;
+  }
+
+  const all = getAllProducts();
+  const items = compareProductIds.map(id => all.find(p => p.id === id)).filter(Boolean);
+
+  bar.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center flex-wrap gap-2 text-xs">
+        <span class="font-extrabold text-sky-300 uppercase tracking-wider text-[10px]">Compare (${items.length}/3):</span>
+        ${items.map(p => `<span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/20 text-white font-bold text-[11px]">${escapeHtml(p.name.split("(")[0].trim())}</span>`).join("")}
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="clear-compare-btn" class="px-3 py-1.5 rounded-lg text-[11px] font-bold text-slate-300 hover:text-white">Clear</button>
+        <button type="button" id="open-compare-btn" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-[#0066cc] hover:bg-blue-500 text-white shadow">
+          Compare Specs →
+        </button>
+      </div>
+    </div>
+  `;
+
+  bar.classList.add("is-visible");
+  document.getElementById("clear-compare-btn")?.addEventListener("click", () => {
+    compareProductIds = [];
+    renderProductsPage(activeProductFilter);
+  });
+  document.getElementById("open-compare-btn")?.addEventListener("click", openCompareModal);
+}
+
+function openCompareModal() {
+  const all = getAllProducts();
+  const items = compareProductIds.map(id => all.find(p => p.id === id)).filter(Boolean);
+  if (items.length < 2) {
+    window.showKptToast("Select at least 2 systems to compare side-by-side.");
+    return;
+  }
+
+  let modal = document.getElementById("kpt-compare-modal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "kpt-compare-modal";
+    modal.className = "fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6";
+    document.body.appendChild(modal);
+  }
+
+  const rows = [
+    { label: "Capacity Range", get: p => p.capacity },
+    { label: "Recovery / Output", get: p => p.recovery || p.outletQuality || p.outletHardness || p.ironRemovalEfficiency || "Process Specific" },
+    { label: "Operating Pressure", get: p => p.operatingPressure || "Standard" },
+    { label: "Material (MOC)", get: p => p.material || "SS 304 / FRP" },
+    { label: "Control Panel", get: p => p.controlPanel || "PLC / Automatic" },
+    { label: "Power Supply", get: p => p.power || "415V / 3 Phase / 50 Hz" },
+    { label: "Best Applications", get: p => p.applications || "Industrial & Commercial" }
+  ];
+
+  modal.innerHTML = `
+    <div id="compare-modal-backdrop" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-white border-2 border-[#0f2b5c] rounded-3xl p-6 sm:p-8 shadow-2xl animate-popup">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-5">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0066cc]">Side-by-Side Technical Matrix</span>
+          <h3 class="text-xl sm:text-2xl font-black text-[#0f2b5c]">Compare KPT Systems</h3>
+        </div>
+        <button id="compare-modal-close" class="p-2 rounded-full bg-slate-100 text-slate-600 hover:text-[#0066cc]">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="border-b-2 border-slate-200">
+              <th class="py-3 px-3 text-left text-slate-500 font-bold w-40">Parameter</th>
+              ${items.map(p => `
+                <th class="py-3 px-3 text-left text-[#0f2b5c] font-black min-w-[200px]">
+                  <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" class="h-20 w-auto object-contain mb-2 rounded bg-slate-50 p-1.5 border border-slate-200" />
+                  ${escapeHtml(p.name)}
+                </th>
+              `).join("")}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            ${rows.map(r => `
+              <tr>
+                <td class="py-3 px-3 font-bold text-slate-600 bg-slate-50">${escapeHtml(r.label)}</td>
+                ${items.map(p => `<td class="py-3 px-3 text-slate-900 font-medium align-top">${escapeHtml(r.get(p))}</td>`).join("")}
+              </tr>
+            `).join("")}
+            <tr>
+              <td class="py-3 px-3 font-bold text-slate-600 bg-slate-50">Next Step</td>
+              ${items.map(p => `
+                <td class="py-3 px-3">
+                  <button type="button" data-compare-quote="${escapeHtml(p.id)}" class="px-4 py-2 rounded-xl text-xs font-bold text-white btn-primary-blue">Get Quote →</button>
+                </td>
+              `).join("")}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  document.body.style.overflow = "hidden";
+  const close = () => { modal.remove(); document.body.style.overflow = "auto"; };
+  document.getElementById("compare-modal-close")?.addEventListener("click", close);
+  document.getElementById("compare-modal-backdrop")?.addEventListener("click", close);
+  modal.querySelectorAll("[data-compare-quote]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-compare-quote");
+      close();
+      window.redirectToQuote(id);
+    });
+  });
+  if (window.lucide) window.lucide.createIcons();
 }
 
 function renderHomeFeaturedProducts() {
@@ -811,6 +1026,72 @@ window.openProductModal = function(productId) {
     modalDiagram.parentElement.classList.add("hidden");
   }
 
+  // Interactive process step pills + tabbed modal navigation
+  const overviewWrap = modalOverview ? modalOverview.parentElement : null;
+  const highlightsWrap = modalHighlights ? modalHighlights.parentElement : null;
+  const diagramWrap = modalDiagram ? modalDiagram.parentElement : null;
+  const specsWrap = modalSpecsTable ? modalSpecsTable.closest("div") : null;
+  const appsWrap = modalApplications ? modalApplications.parentElement : null;
+
+  if (overviewWrap) {
+    let tabBar = document.getElementById("kpt-modal-tabbar");
+    if (!tabBar) {
+      tabBar = document.createElement("div");
+      tabBar.id = "kpt-modal-tabbar";
+      tabBar.className = "kpt-modal-tabs";
+      overviewWrap.parentElement.insertBefore(tabBar, overviewWrap);
+    }
+
+    const hasFlow = Boolean(product.processDiagram || (product.processSteps && product.processSteps.length));
+    tabBar.innerHTML = `
+      <button type="button" class="kpt-modal-tab is-active" data-mtab="overview">Overview & Features</button>
+      ${hasFlow ? '<button type="button" class="kpt-modal-tab" data-mtab="flow">Process Flow</button>' : ""}
+      <button type="button" class="kpt-modal-tab" data-mtab="specs">Spec Matrix</button>
+    `;
+
+    let stepsBox = document.getElementById("kpt-modal-steps-box");
+    if (!stepsBox && diagramWrap) {
+      stepsBox = document.createElement("div");
+      stepsBox.id = "kpt-modal-steps-box";
+      stepsBox.className = "mt-3 space-y-2";
+      diagramWrap.appendChild(stepsBox);
+    }
+    if (stepsBox) {
+      const steps = product.processSteps || [];
+      stepsBox.innerHTML = steps.length
+        ? `<p class="text-[11px] font-bold text-[#0f2b5c]">Interactive Treatment Stages (click a stage):</p>
+           <div class="flex flex-wrap gap-1.5">
+             ${steps.map((s, idx) => `<button type="button" class="kpt-step-pill ${idx === 0 ? "is-active" : ""}" data-step-idx="${idx}"><span class="opacity-75">0${idx + 1}</span><span>${escapeHtml(s)}</span></button>`).join("")}
+           </div>
+           <p id="kpt-step-detail" class="text-[11px] text-[#0066cc] font-bold">Stage 1 of ${steps.length}: ${escapeHtml(steps[0])}</p>`
+        : "";
+
+      stepsBox.querySelectorAll(".kpt-step-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          stepsBox.querySelectorAll(".kpt-step-pill").forEach(b => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          const i = Number(btn.getAttribute("data-step-idx"));
+          const detail = document.getElementById("kpt-step-detail");
+          if (detail) detail.textContent = `Stage ${i + 1} of ${steps.length}: ${steps[i]}`;
+        });
+      });
+    }
+
+    const activateModalTab = (tabName) => {
+      tabBar.querySelectorAll(".kpt-modal-tab").forEach(b => b.classList.toggle("is-active", b.getAttribute("data-mtab") === tabName));
+      if (overviewWrap) overviewWrap.classList.toggle("hidden", tabName !== "overview");
+      if (highlightsWrap) highlightsWrap.classList.toggle("hidden", tabName !== "overview");
+      if (diagramWrap) diagramWrap.classList.toggle("hidden", tabName !== "flow" || !hasFlow);
+      if (specsWrap) specsWrap.classList.toggle("hidden", tabName !== "specs");
+      if (appsWrap) appsWrap.classList.toggle("hidden", tabName !== "specs");
+    };
+
+    tabBar.querySelectorAll(".kpt-modal-tab").forEach(btn => {
+      btn.addEventListener("click", () => activateModalTab(btn.getAttribute("data-mtab")));
+    });
+    activateModalTab("overview");
+  }
+
   if (modalInquireBtn) {
     modalInquireBtn.onclick = () => {
       document.getElementById("product-modal").classList.add("modal-hidden");
@@ -824,11 +1105,15 @@ window.openProductModal = function(productId) {
   if (window.lucide) window.lucide.createIcons();
 };
 
-window.redirectToQuote = function(productId) {
+window.redirectToQuote = function(productId, extraParams) {
   const allProducts = getAllProducts();
   const product = allProducts.find(p => p.id === productId);
   const productName = product ? product.name : "Water Treatment System";
-  window.location.href = `contact.html?product=${encodeURIComponent(productName)}#inquiry`;
+  const params = new URLSearchParams();
+  params.set("product", productName);
+  if (extraParams && extraParams.capacity) params.set("capacity", extraParams.capacity);
+  if (extraParams && extraParams.notes) params.set("notes", extraParams.notes);
+  window.location.href = `contact.html?${params.toString()}#inquiry`;
 };
 
 // 9. QUOTE FORM, EMAIL DELIVERY & WEB POPUP MODAL
@@ -838,6 +1123,8 @@ function setupQuoteForm() {
 
   const urlParams = new URLSearchParams(window.location.search);
   const prodParam = urlParams.get("product");
+  const capParam = urlParams.get("capacity");
+  const notesParam = urlParams.get("notes");
   const productSelect = document.getElementById("quote-product-select");
   if (prodParam && productSelect) {
     const hasOption = Array.from(productSelect.options).some(opt => opt.value === prodParam);
@@ -849,6 +1136,10 @@ function setupQuoteForm() {
     }
     productSelect.value = prodParam;
   }
+  const capInput = document.getElementById("quote-capacity");
+  if (capParam && capInput && !capInput.value) capInput.value = capParam;
+  const msgInput = document.getElementById("quote-message");
+  if (notesParam && msgInput && !msgInput.value) msgInput.value = notesParam;
 
   function prefillLoggedInClient() {
     if (!form) return;
@@ -1349,4 +1640,55 @@ function markTextOnWater() {
     if (el.closest(skip)) return;
     el.classList.add("kpt-on-water");
   });
+}
+
+// 16. INTERACTIVE CHROME (Scroll Progress, Back-to-Top, Card Spotlight)
+function setupInteractiveChrome() {
+  if (!document.body.classList.contains("kpt-dark-bg")) return;
+
+  // Top scroll progress bar
+  if (!document.getElementById("kpt-scroll-progress")) {
+    const bar = document.createElement("div");
+    bar.id = "kpt-scroll-progress";
+    bar.className = "kpt-scroll-progress";
+    document.body.appendChild(bar);
+  }
+
+  // Floating back-to-top button
+  if (!document.getElementById("kpt-back-top")) {
+    const btn = document.createElement("button");
+    btn.id = "kpt-back-top";
+    btn.type = "button";
+    btn.className = "kpt-back-top";
+    btn.setAttribute("aria-label", "Back to top");
+    btn.innerHTML = `<i data-lucide="arrow-up" class="w-4 h-4"></i>`;
+    btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    document.body.appendChild(btn);
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  const updateScrollUI = () => {
+    const doc = document.documentElement;
+    const max = Math.max(doc.scrollHeight - window.innerHeight, 1);
+    const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+    const bar = document.getElementById("kpt-scroll-progress");
+    const topBtn = document.getElementById("kpt-back-top");
+    if (bar) bar.style.width = pct.toFixed(1) + "%";
+    if (topBtn) topBtn.classList.toggle("is-visible", window.scrollY > 420);
+  };
+
+  window.addEventListener("scroll", updateScrollUI, { passive: true });
+  updateScrollUI();
+
+  // Subtle pointer spotlight on cards
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion) {
+    document.addEventListener("pointermove", (e) => {
+      const card = e.target.closest ? e.target.closest(".kpt-card") : null;
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    }, { passive: true });
+  }
 }

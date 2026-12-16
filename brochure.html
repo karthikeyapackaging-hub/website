@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body class="bg-slate-100 text-slate-900 font-sans antialiased selection:bg-[#0066cc] selection:text-white">
 
@@ -71,8 +71,32 @@
       </div>
     </div>
 
+    <!-- INTERACTIVE BROCHURE NAVIGATOR -->
+    <div id="brochure-toolbar" class="no-print bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200">
+          <button type="button" id="brochure-mode-flip" class="kpt-mode-btn is-active px-3.5 py-1.5">Flip View (1 Page)</button>
+          <button type="button" id="brochure-mode-all" class="kpt-mode-btn px-3.5 py-1.5">All 19 Pages</button>
+        </div>
+
+        <div id="brochure-flip-controls" class="flex items-center gap-2 text-xs">
+          <button type="button" id="brochure-prev-btn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-[#0f2b5c]">← Prev</button>
+          <span id="brochure-page-label" class="px-3 py-1.5 rounded-lg bg-blue-50 text-[#0066cc] font-black">Page 1 / 19</span>
+          <button type="button" id="brochure-next-btn" class="px-3 py-1.5 rounded-lg bg-[#0066cc] hover:bg-blue-700 font-bold text-white">Next →</button>
+        </div>
+
+        <div class="flex items-center gap-1.5 text-xs">
+          <button type="button" id="brochure-zoom-out" class="px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold text-slate-700 hover:bg-slate-50" aria-label="Zoom out">-</button>
+          <span id="brochure-zoom-label" class="px-2 font-bold text-slate-600">100%</span>
+          <button type="button" id="brochure-zoom-in" class="px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold text-slate-700 hover:bg-slate-50" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+
+      <div id="brochure-page-pills" class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100"></div>
+    </div>
+
     <!-- 19 PAGES DIGITAL CAROUSEL & FULL VIEWER -->
-    <div class="space-y-6">
+    <div id="brochure-pages-list" class="space-y-6">
       
       <!-- Page 1: Cover -->
       <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200">
@@ -267,6 +291,86 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-client.js?v=2"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
+  <script>
+    (function () {
+      const list = document.getElementById("brochure-pages-list");
+      const pillsBox = document.getElementById("brochure-page-pills");
+      const labelEl = document.getElementById("brochure-page-label");
+      const flipControls = document.getElementById("brochure-flip-controls");
+      const btnFlip = document.getElementById("brochure-mode-flip");
+      const btnAll = document.getElementById("brochure-mode-all");
+      const prevBtn = document.getElementById("brochure-prev-btn");
+      const nextBtn = document.getElementById("brochure-next-btn");
+      const zoomOutBtn = document.getElementById("brochure-zoom-out");
+      const zoomInBtn = document.getElementById("brochure-zoom-in");
+      const zoomLabel = document.getElementById("brochure-zoom-label");
+      if (!list || !pillsBox) return;
+
+      const pages = Array.from(list.children);
+      let currentIdx = 0;
+      let mode = "flip";
+      let zoomPct = 100;
+
+      function applyView() {
+        pages.forEach((card, idx) => {
+          const visible = mode === "all" || idx === currentIdx;
+          card.classList.toggle("hidden", !visible);
+          const img = card.querySelector("img");
+          if (img) {
+            img.style.width = zoomPct + "%";
+            img.style.margin = "0 auto";
+          }
+        });
+        if (labelEl) labelEl.textContent = "Page " + (currentIdx + 1) + " / " + pages.length;
+        if (flipControls) flipControls.classList.toggle("hidden", mode === "all");
+        if (btnFlip) btnFlip.classList.toggle("is-active", mode === "flip");
+        if (btnAll) btnAll.classList.toggle("is-active", mode === "all");
+        if (zoomLabel) zoomLabel.textContent = zoomPct + "%";
+        if (prevBtn) prevBtn.disabled = currentIdx === 0;
+        if (nextBtn) nextBtn.disabled = currentIdx === pages.length - 1;
+
+        pillsBox.querySelectorAll("button").forEach((b, idx) => {
+          const active = mode === "flip" && idx === currentIdx;
+          b.className = active
+            ? "px-2.5 py-1 rounded-lg text-[11px] font-black bg-[#0066cc] text-white"
+            : "px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200";
+        });
+      }
+
+      pages.forEach((_, idx) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.textContent = String(idx + 1);
+        pill.addEventListener("click", () => {
+          mode = "flip";
+          currentIdx = idx;
+          applyView();
+        });
+        pillsBox.appendChild(pill);
+      });
+
+      btnFlip?.addEventListener("click", () => { mode = "flip"; applyView(); });
+      btnAll?.addEventListener("click", () => { mode = "all"; applyView(); });
+      prevBtn?.addEventListener("click", () => { if (currentIdx > 0) { currentIdx--; applyView(); } });
+      nextBtn?.addEventListener("click", () => { if (currentIdx < pages.length - 1) { currentIdx++; applyView(); } });
+      zoomOutBtn?.addEventListener("click", () => { zoomPct = Math.max(60, zoomPct - 10); applyView(); });
+      zoomInBtn?.addEventListener("click", () => { zoomPct = Math.min(130, zoomPct + 10); applyView(); });
+
+      window.addEventListener("keydown", (e) => {
+        if (mode !== "flip") return;
+        if (e.key === "ArrowRight" && currentIdx < pages.length - 1) { currentIdx++; applyView(); }
+        if (e.key === "ArrowLeft" && currentIdx > 0) { currentIdx--; applyView(); }
+      });
+
+      window.addEventListener("beforeprint", () => {
+        mode = "all";
+        zoomPct = 100;
+        applyView();
+      });
+
+      applyView();
+    })();
+  </script>
 </body>
 </html>

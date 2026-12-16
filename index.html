@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body class="kpt-home kpt-dark-bg bg-white text-slate-900 font-sans antialiased selection:bg-[#0066cc] selection:text-white">
 
@@ -166,7 +166,7 @@
             </span>
             <p class="text-xs sm:text-[13px] font-semibold text-slate-700 leading-snug">
               Trusted by 24 major customers across India
-              <span class="block text-[11px] font-medium text-slate-500">Design · Supply · Installation · Commissioning · AMC</span>
+              <span class="block text-[11px] font-medium text-sky-100/80">Design · Supply · Installation · Commissioning · AMC</span>
             </p>
           </div>
         </div>
@@ -286,8 +286,17 @@
         <p class="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed">Start with your water problem. We will show the KPT system that solves it.</p>
       </div>
 
-      <div class="glass rounded-[2rem] p-4 sm:p-6 lg:p-8 reveal">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+      <div class="glass rounded-[2rem] p-4 sm:p-6 lg:p-8 reveal space-y-6">
+        <!-- Mode Switcher: Quick Goal vs Live Sizing Calculator -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-900/10 pb-4">
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200">
+            <button type="button" id="finder-tab-goal" class="kpt-mode-btn is-active px-4 py-2">Quick Goal Finder</button>
+            <button type="button" id="finder-tab-calc" class="kpt-mode-btn px-4 py-2">Live Plant Sizing Calculator</button>
+          </div>
+          <span class="text-[11px] font-bold text-[#0066cc]">Instant engineering estimate · 250 LPH to 1000 m³/hr</span>
+        </div>
+
+        <div id="finder-panel-goal" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
           <!-- Goal picker -->
           <div class="lg:col-span-5 space-y-2.5" role="group" aria-label="Choose your water goal">
@@ -360,6 +369,87 @@
             </p>
           </div>
 
+        </div>
+
+        <!-- Custom Plant Sizing Calculator Panel -->
+        <div id="finder-panel-calc" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <div>
+              <div class="flex justify-between text-xs font-bold text-[#0f2b5c] mb-2">
+                <label for="calc-flow">Required Plant Capacity (Flow Rate)</label>
+                <span id="calc-flow-val" class="text-[#0066cc] font-black">5,000 LPH (5 m³/hr)</span>
+              </div>
+              <input type="range" id="calc-flow" min="500" max="50000" step="500" value="5000" class="kpt-range" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold text-[#0f2b5c] mb-2">
+                <label for="calc-tds">Raw Water TDS (Dissolved Salts)</label>
+                <span id="calc-tds-val" class="text-[#0066cc] font-black">1,500 ppm</span>
+              </div>
+              <input type="range" id="calc-tds" min="200" max="6000" step="100" value="1500" class="kpt-range" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold text-[#0f2b5c] mb-2">
+                <label for="calc-hardness">Water Hardness (as CaCO₃)</label>
+                <span id="calc-hardness-val" class="text-[#0066cc] font-black">350 ppm</span>
+              </div>
+              <input type="range" id="calc-hardness" min="50" max="1200" step="50" value="350" class="kpt-range" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="block font-bold text-[#0f2b5c] mb-1.5">End-Use Application</label>
+                <select id="calc-use" class="kpt-form-input font-semibold">
+                  <option value="process">Process / Seafood / Food</option>
+                  <option value="drinking">Packaged Drinking / Staff</option>
+                  <option value="boiler">High-Pressure Boiler / Pharma</option>
+                  <option value="cooling">Cooling Tower / Commercial</option>
+                </select>
+              </div>
+              <div class="flex items-end">
+                <label class="w-full flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-300 cursor-pointer font-bold text-[#0f2b5c]">
+                  <input type="checkbox" id="calc-iron" class="w-4 h-4 accent-[#0066cc]" />
+                  <span>High Iron / Borewell Odour</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 lg:border-l lg:border-slate-900/10 lg:pl-8">
+            <div class="rounded-2xl bg-white/85 border border-white p-5 sm:p-6 shadow-sm space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="kpt-chip">Calculated Plant Configuration</span>
+                <span id="calc-moc" class="text-[11px] font-extrabold text-[#0f2b5c]">SS 304 / FRP Skid</span>
+              </div>
+              <div>
+                <h3 id="calc-title" class="text-xl font-black text-[#0f2b5c]">5,000 LPH Reverse Osmosis (RO) Plant</h3>
+                <p id="calc-train" class="text-xs font-bold text-[#0066cc] mt-1">PSF → ACF → Antiscalant Dosing → Micron → RO System</p>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
+                <div>
+                  <span class="text-[10px] text-slate-500 block font-semibold">12-Hr Output</span>
+                  <strong id="calc-daily" class="text-[#0f2b5c] font-black">60,000 L/day</strong>
+                </div>
+                <div>
+                  <span class="text-[10px] text-slate-500 block font-semibold">Est. Recovery</span>
+                  <strong id="calc-recovery" class="text-[#0f2b5c] font-black">65% – 72%</strong>
+                </div>
+                <div>
+                  <span class="text-[10px] text-slate-500 block font-semibold">Target Outlet</span>
+                  <strong id="calc-outlet" class="text-[#0066cc] font-black">&lt; 100 ppm TDS</strong>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="calc-quote-btn" class="flex-1 py-3 px-4 rounded-xl text-xs font-bold text-white btn-primary-blue flex items-center justify-center gap-1.5">
+                  <span>Request Quote with These Specs</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" id="calc-specs-btn" class="py-3 px-4 rounded-xl text-xs font-bold kpt-btn-soft">View Specs</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -604,102 +694,112 @@
         <a href="clients.html" class="text-sm font-bold text-[#0066cc] hover:underline whitespace-nowrap">Explore client sectors →</a>
       </div>
 
-      <div class="glass rounded-[2rem] p-5 sm:p-8 reveal">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4">
+      <div class="glass rounded-[2rem] p-5 sm:p-8 reveal space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-900/10 pb-4">
+          <div class="flex flex-wrap gap-2" id="home-customer-filters">
+            <button type="button" class="filter-pill active px-3.5 py-1.5 rounded-full text-xs font-bold" data-sector="all">All (24)</button>
+            <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold" data-sector="seafood">Seafood &amp; Marine (14)</button>
+            <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold" data-sector="agro">Agro, Biotech &amp; Pharma (7)</button>
+            <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold" data-sector="infra">Hospitality &amp; Infra (3)</button>
+          </div>
+          <span id="home-customer-count" class="text-[11px] font-bold text-slate-500">Showing 24 of 24 clients</span>
+        </div>
 
-          <div class="flex items-start gap-2.5">
+        <div id="home-customer-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4">
+
+          <div class="flex items-start gap-2.5" data-sector="seafood">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Avanthi Frozen Foods Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Seafood &amp; aquaculture</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="seafood">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Devi Sea Foods Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Seafood processing &amp; export</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="seafood">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Nekkanti Sea Foods Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Seafood &amp; cold chain</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="seafood">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Sai Marine Exports Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Marine food processing</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="seafood">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Penver Products Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Food &amp; seafood export</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="seafood">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">NK Marine Exports LLP<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Marine processing</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="seafood">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Gayatri Marine Exports Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Marine &amp; aqua processing</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="seafood">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Sandhya Aqua Exports Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Aquaculture &amp; seafood</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="seafood">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Nekkanti Mega Food Park Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Mega food park &amp; processing</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="seafood">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Neeli Aqua Exports Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Seafood processing</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="seafood">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Sathish Marine Exports Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Aqua &amp; marine products</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="seafood">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Cristal Sea Foods Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Marine exports</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="seafood">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Rajyalakshmi Marine Exports Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Seafood processing</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="seafood">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Siva Sai Charan Marine Exports Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Marine products</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="agro">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Highland Agro Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Agro &amp; food processing</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="agro">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Paramesu Biotech Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Biotechnology &amp; starch</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="agro">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Navabharat Agro<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Agro industries</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="infra">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Ritwik Projects Limited<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Infrastructure &amp; heavy engineering</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="agro">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Virbac Animal Feed Limited<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Animal health &amp; feed processing</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="infra">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Udayum Hotels (All Branches)<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Hotels &amp; hospitality</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="agro">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Synthite Industries Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Bio-ingredients &amp; spices</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="agro">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Vidya Herbs Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Herbal extracts &amp; pharmaceuticals</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="agro">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">NK Agro Exports Pvt. Ltd.<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Agro export products</span></p>
           </div>
-          <div class="flex items-start gap-2.5">
+          <div class="flex items-start gap-2.5" data-sector="infra">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0066cc] flex-shrink-0 mt-0.5"></i>
             <p class="text-xs font-bold text-[#0f2b5c] leading-snug">Malabar Gold &amp; Diamonds<span class="block text-[11px] font-medium text-slate-600 mt-0.5">Commercial &amp; retail infrastructure</span></p>
           </div>
@@ -850,7 +950,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-client.js?v=2"></script>
-  <script src="app.js?v=5"></script>
-  <script src="home.js?v=2"></script>
+  <script src="app.js?v=6"></script>
+  <script src="home.js?v=3"></script>
 </body>
 </html>

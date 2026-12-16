@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body class="kpt-dark-bg bg-white text-slate-900 font-sans antialiased selection:bg-[#0066cc] selection:text-white">
 
@@ -123,13 +123,32 @@
   <section class="py-12 bg-slate-50 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="mb-8">
-        <h2 class="text-2xl font-black text-[#0f2b5c]">Water Treatment Systems (Catalog Scope)</h2>
-        <p class="text-xs text-slate-600 mt-1">Click on "View Full Specs" for complete technical matrix, operating pressures, capacity ranges, and process flow diagrams.</p>
+      <div class="mb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-[#0f2b5c]">Water Treatment Systems (Catalog Scope)</h2>
+          <p class="text-xs text-slate-600 mt-1">Click "View Full Specs" for interactive process stages &amp; spec tabs, or "+ Compare" on 2–3 systems to compare side-by-side.</p>
+        </div>
+        <div class="w-full lg:w-72 relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+          <input id="product-search-input" type="search" placeholder="Search RO, UF, DM, LPH, pharma..." class="kpt-form-input pl-10" />
+        </div>
+      </div>
+
+      <!-- Interactive Category Filter Pills -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter catalog products">
+          <button type="button" class="filter-pill active px-4 py-2 rounded-full text-xs font-bold" data-filter="all">All Systems</button>
+          <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs font-bold" data-filter="water-treatment-plants">Water Treatment Plants</button>
+          <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs font-bold" data-filter="ion-exchange-plant">Ion Exchange (DM)</button>
+          <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs font-bold" data-filter="reverse-osmosis-ro-plants">RO Plants</button>
+          <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs font-bold" data-filter="water-softeners">Softeners</button>
+          <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs font-bold" data-filter="mineral-water-plants">Mineral Water</button>
+        </div>
+        <span id="products-count-label" class="text-xs font-bold text-slate-500">Showing all systems</span>
       </div>
 
       <div id="products-page-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <!-- Rendered dynamically by app.js -->
+        <!-- Rendered dynamically by app.js?v=6 -->
       </div>
 
     </div>
@@ -331,7 +350,7 @@
         </div>
 
         <!-- Process Diagram Box -->
-        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50">
+        <div class="hidden border border-slate-200 rounded-xl p-4 bg-slate-50">
           <h4 class="font-bold text-[#0f2b5c] uppercase mb-2 text-xs">Process Flow Diagram</h4>
           <img id="modal-diagram" src="" alt="Process Flow Diagram" class="w-full h-auto rounded" />
         </div>
@@ -402,6 +421,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-client.js?v=2"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

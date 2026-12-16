@@ -1345,7 +1345,7 @@ a.kpt-on-water {
     background: #ffffff;
     color: #000000;
   }
-  header, footer, #no-print-bar, .no-print, .kpt-mobile-cta, .kpt-header {
+  header, footer, #no-print-bar, .no-print, .kpt-mobile-cta, .kpt-header, .kpt-scroll-progress, .kpt-compare-bar, #kpt-back-top {
     display: none !important;
   }
   .print-page-break {
@@ -1354,5 +1354,236 @@ a.kpt-on-water {
   .kpt-card {
     box-shadow: none !important;
     border: 1px solid #cbd5e1 !important;
+  }
+}
+
+/* ==========================================================================
+   INTERACTIVE ENHANCEMENTS (Scroll Progress, Spotlight Cards, Sliders, Tabs)
+   ========================================================================== */
+.kpt-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  z-index: 60;
+  background: linear-gradient(90deg, #38bdf8, #0066cc, #67e8f9);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+.kpt-card,
+.glass {
+  position: relative;
+}
+
+.kpt-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 102, 204, 0.1), transparent 65%);
+  transition: opacity 0.25s ease;
+}
+
+.kpt-card:hover::after {
+  opacity: 1;
+}
+
+/* Range sliders for interactive plant sizing calculator */
+.kpt-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #bae6fd 0%, #0066cc var(--range-pct, 40%), #e2e8f0 var(--range-pct, 40%));
+  outline: none;
+  cursor: pointer;
+}
+
+.kpt-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #0066cc;
+  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.35);
+  cursor: grab;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kpt-range::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+  box-shadow: 0 6px 16px rgba(0, 102, 204, 0.45);
+}
+
+.kpt-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #0066cc;
+  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.35);
+  cursor: grab;
+}
+
+/* Interactive modal tabs & process steps */
+.kpt-modal-tabs {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 0.85rem;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+.kpt-modal-tab {
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #475569;
+  transition: all 0.2s ease;
+}
+
+.kpt-modal-tab:hover {
+  color: #0f2b5c;
+}
+
+.kpt-modal-tab.is-active {
+  background: #ffffff;
+  color: #0066cc;
+  box-shadow: 0 2px 8px -2px rgba(15, 43, 92, 0.16);
+}
+
+.kpt-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #0f2b5c;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.kpt-step-pill:hover,
+.kpt-step-pill.is-active {
+  background: #0066cc;
+  border-color: #0066cc;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px -10px rgba(0, 102, 204, 0.7);
+}
+
+/* Floating Comparison Tray */
+.kpt-compare-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%) translateY(130%);
+  z-index: 48;
+  width: min(92vw, 720px);
+  padding: 0.75rem 1rem;
+  border-radius: 1.25rem;
+  background: rgba(10, 27, 58, 0.95);
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  color: #ffffff;
+  box-shadow: 0 24px 50px -20px rgba(0, 8, 18, 0.85);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kpt-compare-bar.is-visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 1023px) {
+  .kpt-compare-bar {
+    bottom: 4.8rem;
+  }
+}
+
+/* Back to top floating button */
+.kpt-back-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 44;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 43, 92, 0.92);
+  color: #e0f2fe;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  box-shadow: 0 14px 30px -12px rgba(0, 8, 18, 0.75);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: all 0.25s ease;
+}
+
+.kpt-back-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.kpt-back-top:hover {
+  background: #0066cc;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1023px) {
+  .kpt-back-top {
+    bottom: 4.85rem;
+    right: 0.9rem;
+  }
+}
+
+/* Toast notifications */
+.kpt-toast {
+  position: fixed;
+  top: 5.5rem;
+  right: 1.25rem;
+  z-index: 70;
+  max-width: 340px;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  background: #0f2b5c;
+  color: #ffffff;
+  border: 1px solid rgba(125, 211, 252, 0.4);
+  box-shadow: 0 20px 44px -18px rgba(0, 8, 18, 0.8);
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  animation: popupIn 0.25s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kpt-card::after,
+  .kpt-scroll-progress {
+    display: none;
   }
 }
