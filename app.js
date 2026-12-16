@@ -1390,24 +1390,24 @@ function setupNavUserState() {
 
   if (user && user.role === "admin") {
     authContainer.innerHTML = `
-      <a href="admin.html" class="px-3 py-2 rounded-xl bg-white/15 border border-white/25 text-sky-50 text-xs font-bold flex items-center gap-1.5 hover:bg-white/25 transition-colors whitespace-nowrap">
-        <i data-lucide="shield" class="w-3.5 h-3.5 text-sky-300"></i>
+      <a href="admin.html" class="px-3 py-2 rounded-xl bg-white/90 hover:bg-white border border-blue-200 text-[#0f2b5c] text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm whitespace-nowrap">
+        <i data-lucide="shield" class="w-3.5 h-3.5 text-[#0066cc]"></i>
         <span>Admin Panel</span>
       </a>
-      <button onclick="handleLogout()" class="text-xs text-sky-200 hover:text-white font-semibold whitespace-nowrap">Logout</button>
+      <button onclick="handleLogout()" class="px-2.5 py-1.5 rounded-lg bg-white/80 hover:bg-white border border-blue-200/80 text-xs text-[#0f2b5c] hover:text-red-600 font-bold whitespace-nowrap transition-colors">Logout</button>
     `;
   } else if (user && (user.role === "customer" || user.role === "public")) {
     const firstName = escapeHtml(String(user.name || "Client").split(" ")[0]);
     authContainer.innerHTML = `
-      <a href="login.html#my-quotes" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-sky-50 flex items-center gap-1.5 whitespace-nowrap transition-colors">
-        <i data-lucide="user" class="w-3.5 h-3.5 text-sky-300"></i>
+      <a href="login.html#my-quotes" class="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white border border-blue-200 text-xs font-bold text-[#0f2b5c] flex items-center gap-1.5 whitespace-nowrap transition-colors shadow-sm">
+        <i data-lucide="user" class="w-3.5 h-3.5 text-[#0066cc]"></i>
         <span>Hi, ${firstName}</span>
       </a>
-      <button onclick="handleLogout()" class="text-xs text-sky-200 hover:text-white font-semibold whitespace-nowrap">Logout</button>
+      <button onclick="handleLogout()" class="px-2.5 py-1.5 rounded-lg bg-white/80 hover:bg-white border border-blue-200/80 text-xs text-[#0f2b5c] hover:text-red-600 font-bold whitespace-nowrap transition-colors">Logout</button>
     `;
   } else {
     authContainer.innerHTML = `
-      <a href="login.html" class="px-3.5 py-2 rounded-xl bg-white/90 hover:bg-white text-[#0f2b5c] text-xs font-bold flex items-center gap-1.5 transition-colors border border-white shadow-sm whitespace-nowrap">
+      <a href="login.html" class="px-3.5 py-2 rounded-xl bg-white/90 hover:bg-white text-[#0f2b5c] text-xs font-bold flex items-center gap-1.5 transition-colors border border-blue-200/80 shadow-sm whitespace-nowrap">
         <i data-lucide="user" class="w-3.5 h-3.5 text-[#0066cc]"></i>
         <span>Login</span>
       </a>
